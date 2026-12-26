@@ -569,6 +569,8 @@
               streamFinished = true;
               if (payload.latency) renderLatency(payload.latency);
               if (!isPlayingQueue && audioQueue.length === 0) setState("idle");
+            } else if (ev === "warning") {
+              setError(payload.message || "Warning: fell back to backup provider.");
             } else if (ev === "error") {
               setError(payload.message || "Something went wrong.");
               streamFinished = true;

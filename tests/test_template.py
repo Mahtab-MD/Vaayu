@@ -105,3 +105,25 @@ def test_text_fallback_mock_mode(tmp_path, monkeypatch):
     assert data["audio_base64"] is not None
     assert data["latency"]["stt_ms"] == 0.0
     assert data["latency"]["provider_used"] == "mock-offline"
+
+
+def test_deepgram_stt_request_and_fallback_to_sarvam(monkeypatch):
+    """Deepgram success returns transcript; Deepgram failure falls back to Sarvam with plain error."""
+    import speech
+
+    monkeypatch.setenv("STT_PROVIDER", "deepgram")
+    monkeypatch.setenv("DEEPGRAM_API_KEY", "dg-test-key")
+    monkeypatch.setenv("DEEPGRAM_MODEL", "nova-3")
+
+    monkeypatch.setattr(speech, "transcribe_deepgram", lambda b, f, l: ("నమస్కారం", "te-IN", 120.0))
+    t, lang, ms, used, err = speech.transcribe_with_provider(b"wav", "a.wav", "te-IN")
+    assert (t, lang, used, err) == ("నమస్కారం", "te-IN", "deepgram", "")
+
+    def fail_dg(b, f, l):
+        raise speech.SpeechError("Deepgram STT returned HTTP 429.")
+
+    monkeypatch.setattr(speech, "transcribe_deepgram", fail_dg)
+    monkeypatch.setattr(speech, "transcribe_audio", lambda b, f, l: ("నమస్కారం", "te-IN", 250.0))
+    t, lang, ms, used, err = speech.transcribe_with_provider(b"wav", "a.wav", "te-IN")
+    assert (t, lang, used) == ("నమస్కారం", "te-IN", "sarvam (fallback)")
+    assert "Deepgram" in err and "Sarvam" in err

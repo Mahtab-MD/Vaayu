@@ -284,12 +284,18 @@ async def voice_turn_stream(
             transcript = "Save a mock note for offline testing"
             lang = language_code if language_code in speech.SUPPORTED_LANGS else "en-IN"
             stt_ms = 10.0
+            stt_warning = ""
         else:
             try:
-                transcript, lang, stt_ms = speech.transcribe_audio(audio_bytes, filename, language_code)
+                transcript, lang, stt_ms, _stt_used, stt_warning = speech.transcribe_with_provider(
+                    audio_bytes, filename, language_code
+                )
             except speech.SpeechError as exc:
                 yield _sse("error", {"message": f"Speech recognition failed: {exc}"})
                 return
+
+        if stt_warning:
+            yield _sse("warning", {"message": stt_warning})
 
         if not transcript:
             yield _sse("error", {"message": "Empty transcript — could not catch speech. Please try again."})
