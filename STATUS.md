@@ -1,53 +1,47 @@
-# Project Status
+# Project Status — Toofan Mitra (AGENTRON 2026)
+
+> Last updated: `2026-12-28`
 
 ## Current Phase
-Pre-hackathon prep (Dec 24–28, 2026)
+Pre-hackathon final prep (Hackathon starts tomorrow, **Dec 29, 2026**).
 
 ## Done
-- Created planning & context docs (`tech_decisions.md`, `api_notes.md`, `template_notes.md`, `event_rules.md`, `idea.md`, `STATUS.md`)
-- Verified current Sarvam AI docs (`saaras:v4`, `bulbul:v4-flash`, `bulbul:v3`, deprecated Saarika)
-- Built starter `voice-template/` skeleton (FastAPI + plain HTML/JS + Sarvam + Groq + tool log + live JSON DB + text fallback)
-- Discarded Twilio phone streaming (failed in testing; switched to browser audio)
+- Synced official rules (`Vignan_Vizag_VoiceAI_Hackathon_Rules_Phase1_Phase2.docx` → `event_rules.md`)
+- Synced project plan (`Toofan_Mitra_Project_Plan.docx` → `idea.md`)
+- Reconciled all workspace docs (`AGENTS.md`, `tech_decisions.md`, `api_notes.md`, `template_notes.md`, `README.md`, `STATUS.md`): removed stale Twilio/`live.py`/`voice-template/` references, documented Deepgram `nova-3` fallback and tested `bulbul:v4-flash` speaker (`kavitha_te_conversation`), and aligned on the root FastAPI mobile-first web app path
+- Built root browser voice-agent starter (`server.py`, `llm.py`, `speech.py`, `tools.py`, `static/index.html`, `tests/test_template.py`) with `MOCK=1` offline mode, SSE sentence streaming, and env-driven LLM fallback chain
+- Verified Sarvam AI (`saaras:v4`, `bulbul:v3` / `shubh`, `bulbul:v4-flash` / `kavitha_te_conversation`) and generated test audio (`bulbul_v3.wav`, `bulbul_v4-flash.wav`)
+- Verified Gemini `ListModels` + tool calling (`gemini-helium` with `thinkingLevel: minimal`, `gemini-3.1-flash-lite`, `gemini-3.5-flash-lite`)
 
-## In Progress
-- Confirming exact Gemini model IDs & valid `bulbul:v4-flash` Telugu speaker ID
-- Planning VAD, sentence-by-sentence TTS, real voice barge-in, and Gemini-primary fallback chain
+## Open Decisions Before Kickoff (Dec 29)
+1. **Exact AP Govt Department Name:** Pick the exact department from the official 37-department list for the Phase 1 form.
+2. **Optional Android APK Wrap:** Build mobile-first web app on the root FastAPI starter first; only wrap as an Android WebView/TWA APK if time remains after core demo + dashboard + offline sync work.
 
-## Keys and quotas checked
-- [ ] **Sarvam AI (`SARVAM_API_KEY`)** — verified STT (`saaras:v4`) + TTS (`bulbul:v4-flash` / `bulbul:v3` Telugu speaker) + credits/quota
-- [ ] **Google Gemini (`GEMINI_API_KEY`)** — verified exact active model IDs + free-tier RPM/RPD quota (primary brain)
-- [ ] **Google Gemini Backup (`GEMINI_API_KEY_BACKUP` / secondary key)** — verified active & separate quota if applicable
-- [ ] **Groq (`GROQ_API_KEY`)** — verified ~100 RPD cap & active model ID (`BACKUP ONLY`)
-- [ ] **Provider 3 Fallback (e.g., OpenRouter `:free`)** — verified active key & daily cap
-- [ ] **Chrome `SpeechRecognition` & Windows `speechSynthesis` (`te-IN` voice)** — tested on demo laptop + backup laptop
-- [ ] **`.env` verified in `.gitignore` and `.env.example` committed with placeholders only**
+## Keys & Environment Checklist
+- [x] **`.env` excluded in `.gitignore`** (verified; never track or log `.env`)
+- [x] **Tests passing:** `python -m pytest -v tests/test_template.py` (6/6 passed)
+- [x] **Workspace cleaned:** removed duplicate `venv/` and legacy `voice-template/`; ignored `.vscode/`, `*.wav`, and `sarvamai_models_overview.py`
+- [ ] **Live Telugu end-to-end turn:** run `uvicorn server:app --port 8000` and test a full Telugu turn (check `[LATENCY]` log)
+- [ ] **Tests passing:** `python -m pytest -v tests/test_template.py`
+- [ ] **Backup laptop ready** + Windows `speechSynthesis` `te-IN` voice check
 
-## Team roles
-- **Member 1 (Mahtab):** [e.g., Backend, FastAPI, LLM fallback chain, tool integrations]
-- **Member 2:** [e.g., Voice UX, Sarvam STT/TTS tuning, VAD / barge-in, frontend]
-- **Member 3:** [e.g., Domain logic, mock data, prompt tuning, testing on backup laptop]
-- **Member 4:** [e.g., Demo script, pitch slides, Action Log storytelling, timing]
+## Phase 1 Deliverables (Due Dec 29, 4:00 PM HARD CUTOFF)
+- [ ] **Team Identity Info** (Team ID, Team Name, Lead, Email, WhatsApp, Member Names & Roll Numbers)
+- [ ] **Problem Statement** (<= 200 words, citizen pain point only, NO tech mentioned)
+- [ ] **Proposed Solution** (<= 200 words, Telugu/English voice workflow)
+- [ ] **Impact & Planned Tech Stack** + optional 20–25 word one-liner
+- [ ] **Phase 1 Pitch Deck** (Strictly **1–4 slides**, **PDF only**, **<= 1 MB**)
 
-## Deliverables
-- [ ] **Architecture diagram** — Owner: [TBD]
-- [ ] **End-to-end demo** — Owner: [TBD]
-- [ ] **Backup video** — Owner: [TBD]
-- [ ] **Demo deck** — Owner: [TBD]
-- [ ] **Repo and README** — Owner: [TBD]
-- [ ] **Submission** — Owner: [TBD]
-- [ ] **Pitch rehearsal** — Owner: [TBD]
+## Phase 2 Deliverables (Due Dec 30, 11:00 AM HARD CUTOFF)
+- [ ] **Working Prototype** (Toofan Mitra: Telugu/English voice flow, Agriculture + 8 sector modules, damage slip + Report ID, offline capture/sync, Official Dashboard)
+- [ ] **Final Pitch Deck** (Strictly **1–4 slides**, `.PPT`/`.PPTX`/`.PDF`, **<= 2 MB**)
+- [ ] **YouTube Demo Video** (Public or Unlisted, **team voiceover**, English subtitles)
+- [ ] **Public GitHub Repository Link** (verified accessible)
+- [ ] **Optional Live Demo URL** (or optional Android WebView APK)
+- [ ] **3-Minute Main Stage Rehearsal** (30s Problem / 30s Solution / 90s Live Demo / 30s Impact)
 
-## Twilio accounts (owner, minutes left; no secrets)
-- [ ] **Account 1 (Mahtab):** Owner: Mahtab | Verified phone: [TBD] | Minutes left: [TBD] | Trial Media Streams tested: [ ]
-- [ ] **Account 2:** Owner: [TBD] | Verified phone: [TBD] | Minutes left: [TBD] | Trial Media Streams tested: [ ]
-
-## Blocked / Issues
-- None (Twilio already discarded)
-- Need to confirm organisers' rules on pre-built starter templates (`event_rules.md`)
-- Need exact Telugu-specific `bulbul:v4-flash` persona speaker ID verified live via `test_keys.py`
-
-## Next Steps
-1. Ask user for exact active Gemini model IDs to lock into `api_notes.md`
-2. Run `voice-template/test_keys.py` on demo laptop + backup laptop and check remaining quotas
-3. Confirm Windows `speechSynthesis` voices (`te-IN`) and Chrome `SpeechRecognition` behavior on venue hotspot
-4. Update `event_rules.md` and `idea.md` immediately after PS release on Dec 29
+## Team Roles
+- **Member 1 (Mahtab):** Backend, FastAPI, LLM fallback chain, tool/dashboard architecture
+- **Member 2:** Voice UX, Sarvam STT/TTS tuning, frontend / offline capture
+- **Member 3:** Relief rules data, 9 sector templates, Telugu/English testing
+- **Member 4:** Phase 1 & Phase 2 1–4 slide deck, YouTube demo video, pitch timing

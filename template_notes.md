@@ -1,30 +1,29 @@
-# Voice Agent Template Architecture
+# Voice Agent Architecture — Root Starter to Toofan Mitra
 
-## Core Loop (Swap prompt/tools/data/UI labels on hackathon day)
-1. **Capture:** User taps "Talk" (or speaks with **Voice Activity Detection**) in the browser (`MediaRecorder`).
-2. **STT:** Audio sent to FastAPI backend → Sarvam **`saaras:v4`** (for Telugu/Hindi/English/mixed) or backup STT.
-3. **Agent Brain:** Transcript + capped conversation history + System Prompt + Tool Definitions sent to LLM (**Gemini primary** → **Groq backup** → **Provider 3 fallback**).
-4. **Action (Agentic Step):** If LLM returns a tool call → execute local Python function (e.g., lookup/save in `data/records.json`) → return result to LLM for the final short spoken response.
-5. **TTS:** Final short text response (1–2 sentences max) sent to Sarvam **`bulbul:v4-flash`** (or **`bulbul:v3`**) → browser plays audio.
+> Reconciled on `2026-12-28` to reflect the active root codebase (`server.py`, `llm.py`, `speech.py`, `tools.py`, `system_prompt.txt`, `mock_data.json`, `static/index.html`).
 
-## Built-in Must-Haves (and Target Upgrades)
-- **UI States:** Clear visual badge for `Idle` / `Listening...` / `Thinking...` / `Speaking...`.
-- **Voice Activity Detection (VAD):** Auto-stop recording when the user stops talking (silence threshold + max clip cap of ~30s for Sarvam REST) so conversations feel natural without extra clicks.
-- **Sentence-by-Sentence TTS:** Split the agent's reply on sentence boundaries and synthesize/speak the **first sentence immediately** while the remaining sentence(s) are generated in parallel to cut perceived latency.
-- **Real Barge-In by Voice:** Monitor mic energy while `Speaking...` (with echo cancellation enabled); when sustained user speech is detected, immediately pause playback, abort active `fetch` via `AbortController`, and switch back to `Listening...`. *(Button click interruption is already the fallback.)*
-- **Text-Input Fallback:** Always-accessible chat input box that skips STT and hits `/api/text` directly (saves the demo if venue mic/Wi-Fi acts up).
-- **Action Log Panel:** Live side panel showing every tool call (`tool_name`, `arguments`, `result`) and live database state so judges see real agentic action.
+## Core Voice Loop (Already Built in Root)
+1. **Capture:** User taps Talk or speaks with **Voice Activity Detection (VAD)** in `static/index.html` (`MediaRecorder`).
+2. **STT:** Audio clip sent to FastAPI (`server.py`) → Sarvam **`saaras:v4`** (or optional Deepgram **`nova-3`** with auto-fallback to Sarvam via `speech.py`).
+3. **Agent Brain:** Transcript + capped conversation history (`MAX_HISTORY = 12`) + `system_prompt.txt` + `TOOL_SCHEMAS` sent through `llm.run_with_fallback()` (`gemini-helium` → `gemini-3.1-flash-lite` → `gemini-3.5-flash-lite` → Groq).
+4. **Action (Agentic Step):** When the LLM emits a tool call, `tools.execute_tool()` runs the registered Python function against `mock_data.json` (atomic writes) and feeds the result back for a short spoken confirmation.
+5. **Sentence-by-Sentence SSE TTS:** `server.py` splits the reply on sentence boundaries (`llm.split_sentences`), synthesizes sentence 1 immediately via Sarvam **`bulbul:v3`** / **`bulbul:v4-flash`**, and streams SSE events so playback starts while remaining sentences synthesize.
+
+## Built-In Resilience & UX Features
+- **UI States:** Clear status badges for `Idle` / `Listening...` / `Thinking...` / `Speaking...`.
+- **Voice Activity Detection (VAD) & Barge-In:** Auto-stops recording on silence and lets the user interrupt playback (`AbortController` + audio stop).
+- **Text-Input Fallback:** Always-accessible chat bar hitting `POST /api/text` (skips STT if mic/noise fails).
+- **Offline Mock Mode (`MOCK=1`):** Fakes STT, LLM, and TTS while still running real tools against `mock_data.json`.
+- **Action Log & Live Data Panel:** Displays every tool call (`tool_name`, `arguments`, `result`) and live JSON records so judges see real agentic execution.
 
 ## Error Handling Rules
-- **Empty STT result:** Do not send an empty string to the LLM. Respond briefly in UI/voice ("I couldn't catch that, please try again.") and return cleanly to `Idle`.
-- **HTTP `429` (rate limit):** Immediately step down the **Fallback Chain** (Gemini primary → Groq backup → Provider 3 / backup key). Show a subtle status note in the log; never crash or leave the UI stuck on `Thinking...`.
-- **Timeout / Network drop:** Apply request timeouts (`AbortController` on frontend, SDK/HTTP timeouts on backend). Surface a clear error banner with a retry hint and keep the **text-input box** ready.
-- **TTS failure:** Return `audio_base64: null` instead of HTTP `500` so the transcript still renders and `speechSynthesis` can attempt last-resort fallback (if a voice exists for the language).
+- **Empty STT result:** Never send empty text to the LLM; inform the user plainly and return to `Idle`.
+- **HTTP `429` / `503` / timeout:** Step down `LLM_CHAIN` automatically and log the fallback without crashing or hanging in `Thinking...`.
+- **TTS failure:** Return `audio_base64: null` instead of HTTP `500` so the transcript still renders and `window.speechSynthesis` can attempt fallback.
 
-## Two Audio Paths (Shared Brain & Tools)
-- **Browser path (main):** `MediaRecorder` / AudioWorklet mic capture + sentence-by-sentence TTS playback + voice barge-in + text fallback.
-- **Twilio phone path (second):** Media Streams over **`wss://<ngrok-domain>/ws/twilio`**, converting Twilio's 8 kHz mu-law audio to/from 16 kHz PCM for STT/TTS. Both browser and phone share the **exact same LLM brain, prompt, and tools**.
-- **Live link:** public HTTPS link via **`ngrok` (`python live.py`)** protected by `ACCESS_CODE`.
-
-## What Changes Per Problem Statement
-- **Mostly edit:** `config/prompt.py`, `config/tools.py`, and `data/records.json` (plus light UI text/labels in `static/index.html` for the chosen problem statement). Do not rewrite the core audio loop unless the PS requires it.
+## Adapting the Root Starter for Toofan Mitra (తుఫాను మిత్ర)
+Keep the core audio/SSE/fallback loop untouched and customize these 4 files:
+1. **`system_prompt.txt`** — Add Toofan Mitra's Telugu/English cyclone-intake persona, one-question-at-a-time flow, readback confirmation, and safety guardrails (`155251`, `112`/`1070`, "may be eligible", no Aadhaar/bank details, consent).
+2. **`tools.py`** — Replace the demo `save_note`/`lookup_record` tools with Toofan Mitra domain tools (e.g., `create_damage_report`, `get_relief_guidance`, `list_reports`, `update_report_status`).
+3. **`mock_data.json`** — Seed realistic AP coastal village/sector sample reports and checked relief rules (starting with Agriculture + the other 8 sectors).
+4. **`static/index.html`** — Add the language + 9-sector picker (with picture buttons), damage slip + Report ID card, **My Reports** view, **Official Dashboard** tab (grouped by village/sector with `Received` / `Under review` / `Closed` status updates), and browser offline capture + reconnect sync queue.

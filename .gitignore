@@ -6,3 +6,6 @@ venv/
 .pytest_cache/
 *.tmp
 *.db
+.vscode/
+*.wav
+sarvamai_models_overview.py

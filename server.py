@@ -42,7 +42,10 @@ STATIC_DIR = BASE_DIR / "static"
 PROMPT_PATH = BASE_DIR / "system_prompt.txt"
 MAX_HISTORY = 12
 
-load_dotenv(BASE_DIR / ".env")
+try:
+    load_dotenv(BASE_DIR / ".env")
+except PermissionError:
+    pass
 
 app = FastAPI(title="Generic Voice-Agent Starter Template")
 sessions: dict[str, list[dict]] = {}
