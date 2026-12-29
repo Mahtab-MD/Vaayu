@@ -1,4 +1,8 @@
 .env
+.env.*
+!.env.example
+sessions.json
+mock_data.backup-*.json
 __pycache__/
 *.py[cod]
 .venv/
@@ -8,4 +12,7 @@ venv/
 *.db
 .vscode/
 *.wav
+!static/audio/safety_guide_*.wav
+*.mpeg
+stitch_toofan_mitra_voice_recovery/
 sarvamai_models_overview.py

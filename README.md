@@ -1,6 +1,6 @@
-# Toofan Mitra (తుఫాను మిత్ర) — Voice Agent Workspace (AGENTRON 2026)
+# Vaayu (వాయు) — Voice Agent Workspace (AGENTRON 2026)
 
-Telugu + English voice-agent starter for **AGENTRON 2026 (Vignan Vizag Voice AI Hackathon, Dec 29–30, 2026)**, currently being adapted for **Toofan Mitra (తుఫాను మిత్ర)** — post-cyclone recovery reporting and relief guidance for coastal Andhra Pradesh.
+Telugu + English voice-agent starter for **AGENTRON 2026 (Vignan Vizag Voice AI Hackathon, Dec 29–30, 2026)**, currently being adapted for **Vaayu (వాయు)** — post-cyclone recovery reporting and relief guidance for coastal Andhra Pradesh.
 
 ```
 Microphone (MediaRecorder + VAD) -> Sarvam STT (saaras:v4) [or Deepgram nova-3 -> Sarvam fallback]
@@ -13,7 +13,7 @@ Stack: **FastAPI (Python)** backend + **plain HTML/CSS/JS** frontend (no build s
 
 ## Reference Docs
 - [event_rules.md](event_rules.md) — Official Phase 1 & Phase 2 rules, deadlines, disqualification triggers, and 50-mark rubric
-- [idea.md](idea.md) — Toofan Mitra project plan, 9 sector modules, safety guardrails, 19-hour plan, and 3-minute demo script
+- [idea.md](idea.md) — Vaayu project plan, 9 sector modules, safety guardrails, 19-hour plan, and 3-minute demo script
 - [tech_decisions.md](tech_decisions.md) — Stack choices, constraints, and platform notes
 - [api_notes.md](api_notes.md) — Verified Sarvam, Deepgram, and Gemini/Groq API notes
 - [template_notes.md](template_notes.md) — Core voice loop and 4-file customization guide
@@ -59,20 +59,25 @@ uvicorn server:app --port 8000
 ```
 Fakes STT, LLM, and TTS while still executing real tools against `mock_data.json`.
 
-## 4. Run Tests
+## 4. Run Tests & Reset Demo Data
 
 ```powershell
-python -m pytest -v tests/test_template.py
+.\.venv\Scripts\python.exe -m pytest -v tests/test_template.py
 ```
 
-Covers: provider fallback on HTTP `429`, all-providers-failed error handling, `save_note` & `lookup_record` tools, `MOCK=1` end-to-end voice streaming, and text-input fallback.
+Covers: 9-sector `relief_rules.json` structure and owner/tenant CCRC guidance, natural-language English/Telugu sector matching, server-owned 6-state readback & confirmation machine (`classify_reply`, `"ok"` excluded, `"know"`/`"now"`/`"yesterday"` safe, targeted corrections), verbatim readback override, `photo_attached` blocking from LLM, `create_damage_report` server-only submission, `X-Session-Token` & `X-Official-Code` gating, memory-only transcript history, Sarvam temp-file deletion in `finally:`, LLM fallback on `429`/timeout, PWA service worker + offline safety audio, and `MOCK=1` end-to-end streaming.
 
-## 5. Customize for Toofan Mitra
+To reset `mock_data.json` to the 6 clean seed reports and clear `sessions.json` after rehearsals:
+```powershell
+.\.venv\Scripts\python.exe scripts\reset_demo_data.py
+```
 
-1. **Prompt:** edit [system_prompt.txt](system_prompt.txt)
-2. **Data:** edit [mock_data.json](mock_data.json)
-3. **Tools:** register domain tools in [tools.py](tools.py) with `@register_tool`
-4. **UI & Dashboard:** update [static/index.html](static/index.html)
+## 5. Key Files (v2 Architecture)
+
+1. **Prompt & Rules:** [system_prompt.txt](system_prompt.txt) and [relief_rules.json](relief_rules.json)
+2. **State Machine & Tools:** [session.py](session.py) and [tools.py](tools.py)
+3. **Speech & LLM:** [speech.py](speech.py) and [llm.py](llm.py)
+4. **Server & UI/PWA:** [server.py](server.py), [static/index.html](static/index.html), and [static/sw.js](static/sw.js)
 
 ## 6. Verification Notes (`VERIFY`)
 

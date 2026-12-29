@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaayu (వాయు) — AGENTRON 2026 Pitch Deck (4 Slides)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B3D5C;
+      --navy-mid: #1E4A6A;
+      --navy-tint: #E7F2FF;
+      --teal: #0F766E;
+      --teal-tint: #E6F7F5;
+      --amber: #D97706;
+      --amber-bright: #F59E0B;
+      --amber-bg: #FEF3C7;
+      --amber-text: #92400E;
+      --red: #DC2626;
+      --red-bg: #FFEDEA;
+      --canvas: #F8FAFC;
+      --border: #E2E8F0;
+      --ink: #0F172A;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
+      background: #0B1520;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 24px 16px 60px;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      background: rgba(11, 61, 92, 0.96);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .toolbar button {
+      background: var(--amber-bright);
+      color: #2F1500;
+      border: none;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .toolbar button:hover { background: #FBBF24; }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: var(--canvas);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+      page-break-after: always;
+      break-after: page;
+    }
+    .slide:last-of-type { page-break-after: auto; break-after: auto; }
+
+    /* Top Brand Bar */
+    .topbar {
+      height: 58px;
+      background: var(--navy);
+      color: #fff;
+      padding: 0 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-name { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-te { font-family: "Noto Sans Telugu", sans-serif; color: #5EEAD4; font-weight: 700; font-size: 15px; }
+    .slide-pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .body {
+      flex: 1;
+      padding: 34px 44px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 36px;
+      line-height: 1.16;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.4;
+      max-width: 1020px;
+    }
+
+    .footer {
+      height: 36px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 0 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748B;
+      flex-shrink: 0;
+    }
+    .footer strong { color: var(--navy); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 12px rgba(11, 61, 92, 0.05);
+    }
+    .card.navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .card.teal-tint { background: var(--teal-tint); border: 1.5px solid #99F6E4; }
+    .card.navy-tint { background: var(--navy-tint); border: 1.5px solid #BFDBFE; }
+    .card.amber { background: var(--amber-bg); border: 1.5px solid var(--amber-bright); color: var(--amber-text); }
+    .card.red { background: var(--red-bg); border: 1.5px solid #FCA5A5; }
+
+    .card h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .card.navy h3 { color: #FCD34D; }
+    .card.red h3 { color: #991B1B; }
+    .card.amber h3 { color: #92400E; }
+    .card p, .card li { font-size: 14px; line-height: 1.48; color: var(--muted); }
+    .card.navy p, .card.navy li { color: #E2E8F0; }
+    .card.amber p { color: #78350F; }
+    .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #fff;
+      border: 1px solid #CBD5E1;
+      color: var(--navy);
+    }
+    .chip.teal { background: var(--teal-tint); border-color: #5EEAD4; color: #115E59; }
+    .chip.amber { background: var(--amber-bg); border-color: var(--amber-bright); color: var(--amber-text); }
+    .chip.red { background: var(--red-bg); border-color: #F87171; color: #991B1B; }
+    .chip.navy { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+    .big-num { font-size: 38px; font-weight: 800; line-height: 1; color: var(--navy); letter-spacing: -0.02em; }
+    .card.navy .big-num { color: var(--amber-bright); }
+    .kpi-lbl { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-top: 6px; }
+    .card.navy .kpi-lbl { color: #CBD5E1; }
+
+    .flow {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+    }
+    .flow-step {
+      flex: 1;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-top: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 14px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .flow-step.navy-top { border-top-color: var(--navy); }
+    .flow-step.amber-top { border-top-color: var(--amber); }
+    .flow-step.red-top { border-top-color: var(--red); }
+    .step-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .flow-step.navy-top .step-num { color: var(--navy); }
+    .flow-step.amber-top .step-num { color: var(--amber); }
+    .flow-step.red-top .step-num { color: var(--red); }
+    .flow-step strong { font-size: 14px; color: var(--ink); }
+    .flow-step span { font-size: 12px; color: var(--muted); line-height: 1.38; }
+    .arrow { display: flex; align-items: center; color: var(--navy); font-size: 20px; font-weight: 800; flex-shrink: 0; }
+
+    .quote-banner {
+      background: linear-gradient(90deg, var(--navy) 0%, #0F5B6B 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .quote-banner p { font-size: 15px; line-height: 1.45; }
+    .quote-banner .te { font-family: "Noto Sans Telugu", sans-serif; color: #FCD34D; font-weight: 700; font-size: 18px; margin-bottom: 3px; }
+
+    /* Print to exact 4-page 16:9 PDF */
+    @page { size: 13.333in 7.5in; margin: 0; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #fff; padding: 0; gap: 0; display: block; }
+      .toolbar { display: none !important; }
+      .slide {
+        width: 13.333in;
+        height: 7.5in;
+        border-radius: 0;
+        box-shadow: none;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span>Vaayu (వాయు) — 4-Slide Phase 2 Pitch Deck (16:9)</span>
+    <button onclick="window.print()">Export PDF (Ctrl+P · Landscape · No Margins)</button>
+  </div>
+
+  <!-- ================= SLIDE 1: PROBLEM STATEMENT ================= -->
+  <section class="slide">
+    <div class="topbar">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+          <defs><clipPath id="s1c"><path d="M12 12 C12 8.7 14.7 6 18 6 H46 C49.3 6 52 8.7 52 12 V31 C52 47.5 32 60 32 60 C32 60 12 47.5 12 31 Z"/></clipPath></defs>
+          <path d="M12 12 C12 8.7 14.7 6 18 6 H46 C49.3 6 52 8.7 52 12 V31 C52 47.5 32 60 32 60 C32 60 12 47.5 12 31 Z" fill="#1E4A6A"/>
+          <path d="M6 41 Q20 34 32 39 T58 36 V64 H6 Z" fill="#0F766E" clip-path="url(#s1c)"/>
+          <rect x="27.5" y="14" width="9" height="15" rx="4.5" fill="#F59E0B"/>
+          <path d="M23.5 24.5 A8.5 8.5 0 0 0 40.5 24.5" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M32 33 V37 M27 37 H37" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Vaayu</span>
+        <span class="brand-te">వాయు</span>
+      </div>
+      <span class="slide-pill">Slide 1 / 4 · Problem Statement</span>
+    </div>
+
+    <div class="body">
+      <div>
+        <div class="eyebrow">Coastal Andhra Pradesh · AP Govt. Dept. #16 (Revenue — Cyclone Relief)</div>
+        <h1>After a cyclone, the hardest part starts:<br/>reporting loss without power, forms, or internet.</h1>
+        <p class="subtitle">In coastal mandals like Gajuwaka, Duvvada, Bheemunipatnam, Anakapalli, and Kalingapatnam, a family or tenant farmer stands in floodwater — not sure which office to visit, what documents to carry, or how to log damage while networks are down.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card red">
+          <h3>1. Paperwork &amp; Literacy Barrier</h3>
+          <p>Post-cyclone relief spans <strong>9 different sectors</strong> (crops, houses, boats, livestock, power, water, roads, aquaculture, health). Citizens face English forms, unclear department handoffs, and missed steps like <strong>CCRC verification</strong> for tenant farmers or <strong>VAS post-mortems</strong> for livestock.</p>
+        </div>
+        <div class="card amber">
+          <h3>2. Blackouts &amp; Zero Connectivity</h3>
+          <p>The first 24–72 hours after landfall bring downed cell towers, wet screens, and weak 2G signals. Standard cloud portals simply show a blank error page — leaving stranded citizens unable to locate shelters, record evidence, or relay urgent hazards like snapped live wires.</p>
+        </div>
+        <div class="card navy-tint">
+          <h3>3. Trust, Scams &amp; Overload</h3>
+          <p>Relief rumors spread fast ("guaranteed payout dates"), citizens fear sharing sensitive <strong>Aadhaar / bank details</strong> on unverified links, and Village Secretariats / VROs get overwhelmed sorting unverified, duplicate, and non-urgent reports manually.</p>
+        </div>
+      </div>
+
+      <div class="quote-banner">
+        <div>
+          <div class="te">“తుఫాను తర్వాత ఏ ఆఫీసుకు వెళ్లాలి? ఏ పేపర్లు తీసుకువెళ్లాలి? నెట్ లేదు…”</div>
+          <p><strong>Our Human Hook:</strong> A coastal citizen shouldn’t have to type English forms, guess relief rules, or risk sharing Aadhaar numbers just to report a blown-off roof or submerged paddy field after a storm.</p>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <div style="font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#99F6E4; font-weight:700;">AGENTRON 2026</div>
+          <div style="font-size:14px; font-weight:800; color:#FCD34D;">Team Submission</div>
+          <div style="font-size:11px; color:#CBD5E1; margin-top:2px;">Pre-Claim Intake · Not Official Portal</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span><strong>Vaayu (వాయు)</strong> · Coastal AP Post-Cyclone Voice Recovery</span>
+      <span>Helplines referenced: 112 · 108 · 1070 · 1912 · 155251 · 104 · 1902</span>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 2: SOLUTION & ARCHITECTURE ================= -->
+  <section class="slide">
+    <div class="topbar">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+          <defs><clipPath id="s2c"><path d="M12 12 C12 8.7 14.7 6 18 6 H46 C49.3 6 52 8.7 52 12 V31 C52 47.5 32 60 32 60 C32 60 12 47.5 12 31 Z"/></clipPath></defs>
+          <path d="M12 12 C12 8.7 14.7 6 18 6 H46 C49.3 6 52 8.7 52 12 V31 C52 47.5 32 60 32 60 C32 60 12 47.5 12 31 Z" fill="#1E4A6A"/>
+          <path d="M6 41 Q20 34 32 39 T58 36 V64 H6 Z" fill="#0F766E" clip-path="url(#s2c)"/>
+          <rect x="27.5" y="14" width="9" height="15" rx="4.5" fill="#F59E0B"/>
+          <path d="M23.5 24.5 A8.5 8.5 0 0 0 40.5 24.5" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M32 33 V37 M27 37 H37" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Vaayu</span>
+        <span class="brand-te">వాయు</span>
+      </div>
+      <span class="slide-pill">Slide 2 / 4 · Solution &amp; Architecture</span>
+    </div>
+
+    <div class="body">
+      <div>
+        <div class="eyebrow">Voice-First + Offline-First Installable PWA · Telugu · English · Hindi</div>
+        <h1>Speak once in your language. Works online <em>and</em> off-grid.</h1>
+        <p class="subtitle">Vaayu guides citizens through a calm, hands-free voice intake across <strong>9 fixed sectors &amp; 28 sub-cases</strong>, reads details back verbatim before saving, gives grounded AP relief guidance, and keeps working during full internet blackouts.</p>
+      </div>
+
+      <!-- Architecture Pipeline -->
+      <div class="flow">
+        <div class="flow-step navy-top">
+          <div class="step-num">1 · Hands-Free Voice</div>
+          <strong>Browser VAD + Sarvam STT</strong>
+          <span>Auto-listens continuously; mutes strictly during playback. Zero audio stored (temp file deleted in <code>finally:</code>).</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flow-step">
+          <div class="step-num">2 · Grounded Reasoning</div>
+          <strong>Env-Driven LLM Chain</strong>
+          <span>Fast-paths skip LLM on taps. Gemini Flash-Lite primary → Groq backup. Structured tool calls grounded in <code>relief_rules.json</code>.</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flow-step amber-top">
+          <div class="step-num">3 · Safety Gate</div>
+          <strong>6-State Readback Machine</strong>
+          <span><code>readback_pending → ack → readback_sent → confirm</code>. LLM cannot submit or alter fields. Zero Aadhaar/bank fields.</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flow-step red-top">
+          <div class="step-num">4 · Fast Speech + Slip</div>
+          <strong>Sarvam TTS + Official Triage</strong>
+          <span>Concurrent sentence TTS over SSE. Generates <code>VY-AP-2026-XXXX</code> slip with checked steps, helplines &amp; official triage flags.</span>
+        </div>
+      </div>
+
+      <!-- 9 Sectors Bar -->
+      <div class="card" style="padding:14px 18px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+          <strong style="font-size:13px; color:var(--navy); text-transform:uppercase; letter-spacing:0.05em;">9 Equal Damage Sectors · 28 Grounded Sub-Cases (“May Be Eligible” Only — Zero Promised ₹ Amounts)</strong>
+          <span class="chip teal">Rythu Seva Kendra (RSK) · CCRC Verified</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span class="chip">🌾 Agriculture (4)</span>
+          <span class="chip">🏠 Housing (4)</span>
+          <span class="chip red">🏥 Health &amp; Relief (3 · 0 Docs)</span>
+          <span class="chip">🦐 Aquaculture (3)</span>
+          <span class="chip">⛵ Fisheries (3)</span>
+          <span class="chip">🐄 Livestock (4)</span>
+          <span class="chip">💧 Water Supply (2)</span>
+          <span class="chip">🛣️ Roads &amp; Infra (2)</span>
+          <span class="chip amber">⚡ Electricity &amp; Comm (3)</span>
+        </div>
+      </div>
+
+      <!-- 4 Offline-First Breakthroughs -->
+      <div class="grid-4">
+        <div class="card teal-tint" style="padding:15px 16px;">
+          <h3>Evidence Vault (IndexedDB)</h3>
+          <p>Offline voice note + photo stamped with <strong>GPS · IST time · #SHA-256 hash</strong> (≤ 60 KB). Transcribes &amp; syncs on reconnect.</p>
+        </div>
+        <div class="card teal-tint" style="padding:15px 16px;">
+          <h3>Offline Shelter Finder</h3>
+          <p>In-browser Haversine distance &amp; bearing to <strong>24 AP cyclone shelters, PHCs &amp; Secretariats</strong>. Dropdown fallback indoors.</p>
+        </div>
+        <div class="card teal-tint" style="padding:15px 16px;">
+          <h3>2G SMS Packet Bridge</h3>
+          <p>Compresses report to <strong>≤ 155 chars</strong> (<code>VAAYU|HOU|...</code>) for 1-tap 2G SMS &amp; Official Dashboard import.</p>
+        </div>
+        <div class="card teal-tint" style="padding:15px 16px;">
+          <h3>Zero-CDN Volunteer QR</h3>
+          <p>Custom pure-JS QR slip works offline. Officials scan via native <code>BarcodeDetector</code> into real triage tickets.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span><strong>Tech Stack:</strong> FastAPI (Python) · Zero-Build PWA (HTML/JS + <code>vaayu-v15</code> SW) · Sarvam AI (<code>saaras:v4</code> + <code>bulbul:v4-flash</code>) · Gemini + Groq</span>
+      <span>DPDP Act 2023 Ready · Consent Discloses AI Processors</span>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 3: LIVE DEMO & VERIFIED PROOF ================= -->
+  <section class="slide">
+    <div class="topbar">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+          <defs><clipPath id="s3c"><path d="M12 12 C12 8.7 14.7 6 18 6 H46 C49.3 6 52 8.7 52 12 V31 C52 47.5 32 60 32 60 C32 60 12 47.5 12 31 Z"/></clipPath></defs>
+          <path d="M12 12 C12 8.7 14.7 6 18 6 H46 C49.3 6 52 8.7 52 12 V31 C52 47.5 32 60 32 60 C32 60 12 47.5 12 31 Z" fill="#1E4A6A"/>
+          <path d="M6 41 Q20 34 32 39 T58 36 V64 H6 Z" fill="#0F766E" clip-path="url(#s3c)"/>
+          <rect x="27.5" y="14" width="9" height="15" rx="4.5" fill="#F59E0B"/>
+          <path d="M23.5 24.5 A8.5 8.5 0 0 0 40.5 24.5" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M32 33 V37 M27 37 H37" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Vaayu</span>
+        <span class="brand-te">వాయు</span>
+      </div>
+      <span class="slide-pill">Slide 3 / 4 · Demo &amp; Build Proof</span>
+    </div>
+
+    <div class="body">
+      <div>
+        <div class="eyebrow">90-Second End-to-End Prototype Flow · Installable Standalone App</div>
+        <h1>Working end-to-end: voice intake → offline survival → official triage.</h1>
+        <p class="subtitle">Every screen runs live on localhost or HTTPS (ngrok) as an installable PWA — with server-verified auth, deterministic fallbacks, and real Sarvam AI Telugu/English/Hindi offline safety audio.</p>
+      </div>
+
+      <!-- 4-Step Demo Storyboard -->
+      <div class="grid-4">
+        <div class="card" style="border-top:5px solid var(--navy);">
+          <span class="chip navy" style="margin-bottom:10px;">0:00 – 0:25</span>
+          <h3>1 · Consent &amp; Voice Q&amp;A</h3>
+          <ul>
+            <li>Plain-language DPDP consent (no Aadhaar/bank).</li>
+            <li>Tap <strong>Agriculture</strong> → <em>Tenant Farmer</em>.</li>
+            <li>Speak Telugu/English: gets grounded <strong>CCRC + 155251</strong> guidance.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:5px solid var(--teal);">
+          <span class="chip teal" style="margin-bottom:10px;">0:25 – 0:45</span>
+          <h3>2 · Verbatim Readback &amp; Slip</h3>
+          <ul>
+            <li>Server builds exact readback summary.</li>
+            <li>Explicit <strong>Yes / Confirm</strong> required.</li>
+            <li>Emits <strong>VY-AP-2026-XXXX</strong> slip with documents, steps &amp; timeline.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:5px solid var(--amber);">
+          <span class="chip amber" style="margin-bottom:10px;">0:45 – 1:10</span>
+          <h3>3 · Demo: Offline Mode</h3>
+          <ul>
+            <li>Plays real cached <strong>Sarvam safety WAV</strong>.</li>
+            <li>Finds Top 3 <strong>Shelters / PHCs</strong> locally.</li>
+            <li>Saves voice note + <strong>watermarked photo</strong> → generates <strong>QR &amp; 2G SMS</strong>.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:5px solid var(--red);">
+          <span class="chip red" style="margin-bottom:10px;">1:10 – 1:30</span>
+          <h3>4 · Official Triage &amp; Import</h3>
+          <ul>
+            <li>Protected by server-side <code>X-Official-Code</code>.</li>
+            <li>Imports 2G SMS / QR packet into live table.</li>
+            <li>KPI cards + flags: <strong>Urgent</strong>, <strong>Duplicate</strong>, <strong>No Photo</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Engineering Proof Strip -->
+      <div class="grid-4">
+        <div class="card navy" style="text-align:center; padding:18px 14px;">
+          <div class="big-num">59 / 59</div>
+          <div class="kpi-lbl">Pytest Verified Passing</div>
+        </div>
+        <div class="card" style="text-align:center; padding:18px 14px; border-color:#5EEAD4;">
+          <div class="big-num" style="color:var(--teal);">610 ms</div>
+          <div class="kpi-lbl">Sector Fast-Path TTFA</div>
+        </div>
+        <div class="card" style="text-align:center; padding:18px 14px; border-color:#FCD34D;">
+          <div class="big-num" style="color:var(--amber);">0</div>
+          <div class="kpi-lbl">Aadhaar / Bank Fields</div>
+        </div>
+        <div class="card" style="text-align:center; padding:18px 14px; border-color:#BFDBFE;">
+          <div class="big-num">24 + 28</div>
+          <div class="kpi-lbl">Offline Shelters · Sub-Cases</div>
+        </div>
+      </div>
+
+      <div class="card amber" style="padding:13px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px;">
+        <p style="font-size:13px;"><strong>Security &amp; QA Verified:</strong> 20-agent adversarial audit + fix sprint completed · <code>X-Session-Token</code> + <code>X-Official-Code</code> + optional <code>ACCESS_CODE</code> · No <code>EventSource</code> · Zero secrets in HTML · All 59 tests green</p>
+        <span class="chip" style="flex-shrink:0;">Zero-Build · Free Tier</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span><strong>Offline Assets Precached:</strong> <code>vaayu-v15</code> SW · <code>qr_minimal.js</code> · TE/EN/HI Sarvam WAVs · <code>/api/rules</code> · <code>manifest.json</code></span>
+      <span>YouTube Demo &amp; Public GitHub Repo Attached in Submission Form</span>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 4: IMPACT, SCALABILITY & COMPLIANCE ================= -->
+  <section class="slide">
+    <div class="topbar">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+          <defs><clipPath id="s4c"><path d="M12 12 C12 8.7 14.7 6 18 6 H46 C49.3 6 52 8.7 52 12 V31 C52 47.5 32 60 32 60 C32 60 12 47.5 12 31 Z"/></clipPath></defs>
+          <path d="M12 12 C12 8.7 14.7 6 18 6 H46 C49.3 6 52 8.7 52 12 V31 C52 47.5 32 60 32 60 C32 60 12 47.5 12 31 Z" fill="#1E4A6A"/>
+          <path d="M6 41 Q20 34 32 39 T58 36 V64 H6 Z" fill="#0F766E" clip-path="url(#s4c)"/>
+          <rect x="27.5" y="14" width="9" height="15" rx="4.5" fill="#F59E0B"/>
+          <path d="M23.5 24.5 A8.5 8.5 0 0 0 40.5 24.5" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M32 33 V37 M27 37 H37" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Vaayu</span>
+        <span class="brand-te">వాయు</span>
+      </div>
+      <span class="slide-pill">Slide 4 / 4 · Impact &amp; Scale</span>
+    </div>
+
+    <div class="body">
+      <div>
+        <div class="eyebrow">Built for Real Coastal AP Scale · Rubric-Aligned Deployment</div>
+        <h1>Faster triage for officials. Safer recovery for every citizen.</h1>
+        <p class="subtitle">Designed as a lightweight, legally safe pre-claim layer that plugs straight into existing Grama/Ward Sachivalayam &amp; VRO workflows — without replacing official government portals or storing sensitive citizen IDs.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card navy-tint">
+          <h3>Why Vaayu Stands Out (AGENTRON 2026 Rubric)</h3>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px;">
+            <div style="background:#fff; border-radius:10px; padding:12px; border:1px solid #BFDBFE;">
+              <strong style="color:var(--navy); font-size:13px;">Buildability (10/10)</strong>
+              <p style="font-size:12px; margin-top:3px;">Live FastAPI + Sarvam + Gemini/Groq PWA with 59 passing automated tests &amp; zero build steps.</p>
+            </div>
+            <div style="background:#fff; border-radius:10px; padding:12px; border:1px solid #BFDBFE;">
+              <strong style="color:var(--teal); font-size:13px;">Speed to Scale (10/10)</strong>
+              <p style="font-size:12px; margin-top:3px;">1 JSON file (<code>relief_rules.json</code>) extends to all 13 coastal districts or any Indian state language.</p>
+            </div>
+            <div style="background:#fff; border-radius:10px; padding:12px; border:1px solid #BFDBFE;">
+              <strong style="color:var(--amber); font-size:13px;">Whitespace (10/10)</strong>
+              <p style="font-size:12px; margin-top:3px;">No mainstream cyclone portal pairs Telugu voice + 2G SMS/QR relay + offline shelter Haversine finder.</p>
+            </div>
+            <div style="background:#fff; border-radius:10px; padding:12px; border:1px solid #BFDBFE;">
+              <strong style="color:var(--red); font-size:13px;">Regulatory Ease (10/10)</strong>
+              <p style="font-size:12px; margin-top:3px;">Pre-claim only. Zero Aadhaar/bank collection, DPDP notice, no State Emblem misuse, “may be eligible” only.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Real-World Impact Across Stakeholders</h3>
+          <ul style="margin-top:8px; gap:10px;">
+            <li><strong>Citizens &amp; Tenant Farmers:</strong> Speak naturally in Telugu/English/Hindi, get exact checklists (<em>CCRC, Adangal/e-Crop, VAS post-mortem, ReALCraft</em>), and locate shelters offline.</li>
+            <li><strong>Elderly &amp; Low-Literacy Users:</strong> Volunteer Mode (with explicit permission checkbox) + hands-free continuous voice + offline QR relay slip.</li>
+            <li><strong>Village Secretariats / VROs:</strong> Receive structured, GPS-tagged, duplicate-checked, urgency-ranked intake slips instead of chaotic handwritten notes.</li>
+            <li><strong>Privacy &amp; Legal Safety:</strong> Audited against <strong>DPDP Act 2023</strong>, <strong>Aadhaar Act 2016</strong>, <strong>IT (SPDI) Rules</strong>, and <strong>State Emblem Act 2005</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Deployment Roadmap -->
+      <div class="card teal-tint" style="padding:18px 22px;">
+        <div style="font-size:12px; font-weight:800; color:#115E59; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">Phase-by-Phase Roadmap to Coastal AP Deployment</div>
+        <div class="grid-3">
+          <div>
+            <strong style="color:var(--navy); font-size:14px;">Now · Hackathon Pilot</strong>
+            <p style="font-size:12.5px; margin-top:3px;">Visakhapatnam &amp; Anakapalli coastal mandals; HTTPS PWA + ngrok mobile demo; 24 reference shelters &amp; 28 sub-cases.</p>
+          </div>
+          <div>
+            <strong style="color:var(--navy); font-size:14px;">30 Days · Field Verification</strong>
+            <p style="font-size:12.5px; margin-top:3px;">Replace <code>verify: true</code> rules &amp; shelter coordinates with APSDMA / District Collector verified datasets + dedicated grievance email.</p>
+          </div>
+          <div>
+            <strong style="color:var(--navy); font-size:14px;">90 Days · Statewide Scale</strong>
+            <p style="font-size:12.5px; margin-top:3px;">Integrate official AP Seva / PGRS 1902 webhooks, native Hindi/Odia/Tamil packs, and zero-data 2G SMS gateway ingest.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-banner">
+        <p><strong>One-Liner:</strong> Coastal AP citizens struggle with English forms, rumors, and blackouts after cyclones — so we built <strong>Vaayu (వాయు)</strong>, a Telugu-first, offline-capable voice recovery app delivering safe intake, shelter finding, and checked relief guidance.</p>
+        <div style="text-align:right; flex-shrink:0; font-size:12px; color:#5EEAD4; font-weight:700;">
+          Thank You · Q&amp;A<br/>
+          <span style="color:#fff;">Vaayu · AGENTRON 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span><strong>Disclaimer:</strong> Pre-claim intake &amp; checked relief guidance only — not an official AP government claim portal. Reference shelter coordinates &amp; GO norms marked <code>verify: true</code>.</span>
+      <span>Slide 4 / 4</span>
+    </div>
+  </section>
+
+</body>
+</html>

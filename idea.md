@@ -1,11 +1,11 @@
-# Project Plan — Toofan Mitra (తుఫాను మిత్ర)
+# Project Plan — Vaayu (వాయు)
 
 > Synced from `Toofan_Mitra_Project_Plan.docx` on `2026-12-28`.
 
 ## Summary
-- **Working Name:** Toofan Mitra (తుఫాను మిత్ర)
-- **One-Line Concept:** A Telugu and English voice app for post-cyclone recovery in Andhra Pradesh.
-- **Target AP Government Department:** Disaster Management / Revenue & Agriculture *(select exact matching name from the official 37-department list during Phase 1 form entry)*.
+- **Working Name:** Vaayu (వాయు)
+- **One-Line Concept:** A Telugu and English mobile-first web app for post-cyclone recovery in Andhra Pradesh (FastAPI backend + plain HTML/JS frontend; Android APK moved to Future Scope).
+- **Target AP Government Department:** **#16 Revenue** (AP State Disaster Management / Cyclone Relief — confirmed on official 37-department poster).
 
 ## Problem Statement
 After a cyclone, families in coastal Andhra Pradesh may not know what relief applies to their loss, which documents to carry, where to report, or what happens next. Typed forms are difficult for people with limited literacy, and power and mobile networks can fail. Tenant farmers face an added difficulty because they often lack land records.

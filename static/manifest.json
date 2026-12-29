@@ -1,0 +1,72 @@
+{
+  "name": "Vaayu (వాయు) — AP Cyclone Recovery",
+  "short_name": "Vaayu",
+  "description": "Voice-first, offline-ready post-cyclone damage intake, shelter finder, and checked relief guide for coastal Andhra Pradesh.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0B3D5C",
+  "theme_color": "#0B3D5C",
+  "lang": "te-IN",
+  "dir": "ltr",
+  "categories": ["utilities", "government", "weather"],
+  "icons": [
+    {
+      "src": "/static/icons/vaayu-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Report Damage",
+      "short_name": "Report",
+      "description": "Report post-cyclone damage across 9 sectors",
+      "url": "/#home",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Relief Guide",
+      "short_name": "Guide",
+      "description": "9-sector relief categories, documents & process guide",
+      "url": "/#relief_guide",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Offline FAQ & Shelters",
+      "short_name": "Offline",
+      "description": "Nearest cyclone shelters, safety audio & offline drafts",
+      "url": "/#offline_faq",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "My Reports",
+      "short_name": "Reports",
+      "description": "View queued drafts, SMS/QR slips & submitted reports",
+      "url": "/#my_reports",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

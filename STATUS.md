@@ -1,17 +1,16 @@
-# Project Status — Toofan Mitra (AGENTRON 2026)
+# Project Status — Vaayu (AGENTRON 2026)
 
-> Last updated: `2026-12-28`
+> Last updated: `2026-12-29`
 
 ## Current Phase
-Pre-hackathon final prep (Hackathon starts tomorrow, **Dec 29, 2026**).
+Hackathon Day 1 (**Dec 29, 2026**) — v2 prototype & security/demo audit fixes complete.
 
 ## Done
-- Synced official rules (`Vignan_Vizag_VoiceAI_Hackathon_Rules_Phase1_Phase2.docx` → `event_rules.md`)
-- Synced project plan (`Toofan_Mitra_Project_Plan.docx` → `idea.md`)
-- Reconciled all workspace docs (`AGENTS.md`, `tech_decisions.md`, `api_notes.md`, `template_notes.md`, `README.md`, `STATUS.md`): removed stale Twilio/`live.py`/`voice-template/` references, documented Deepgram `nova-3` fallback and tested `bulbul:v4-flash` speaker (`kavitha_te_conversation`), and aligned on the root FastAPI mobile-first web app path
-- Built root browser voice-agent starter (`server.py`, `llm.py`, `speech.py`, `tools.py`, `static/index.html`, `tests/test_template.py`) with `MOCK=1` offline mode, SSE sentence streaming, and env-driven LLM fallback chain
-- Verified Sarvam AI (`saaras:v4`, `bulbul:v3` / `shubh`, `bulbul:v4-flash` / `kavitha_te_conversation`) and generated test audio (`bulbul_v3.wav`, `bulbul_v4-flash.wav`)
-- Verified Gemini `ListModels` + tool calling (`gemini-helium` with `thinkingLevel: minimal`, `gemini-3.1-flash-lite`, `gemini-3.5-flash-lite`)
+- Locked v2 specification in `PROJECT_BRIEF.md` and generated unified Word document (`Toofan_Mitra_Project_Document.docx`)
+- Built full v2 Vaayu prototype (`server.py`, `session.py`, `tools.py`, `llm.py`, `speech.py`, `relief_rules.json`, `mock_data.json`, `system_prompt.txt`, `static/index.html`, `static/sw.js`, `static/audio/`, `scripts/make_safety_audio.py`, `scripts/reset_demo_data.py`)
+- Implemented all 9 fixed damage sectors, server-owned 6-state readback/confirmation gate (`POST /api/readback/ack`), verbatim readback TTS override, owner + tenant CCRC relief guidance, `X-Session-Token` & `X-Official-Code` gating, memory-only transcript history, and tap-based Offline FAQ + local sync queue
+- Verified Sarvam AI (`saaras:v4`, `bulbul:v3` / `priya` for `te-IN`; `en-IN`/`hi-IN` marked `VERIFY`) and Gemini `ListModels` + tool calling
+- Offline test suite passing (`tests/test_template.py`: 39/39 passed, zero paid API calls)
 
 ## Open Decisions Before Kickoff (Dec 29)
 1. **Exact AP Govt Department Name:** Pick the exact department from the official 37-department list for the Phase 1 form.
@@ -19,10 +18,9 @@ Pre-hackathon final prep (Hackathon starts tomorrow, **Dec 29, 2026**).
 
 ## Keys & Environment Checklist
 - [x] **`.env` excluded in `.gitignore`** (verified; never track or log `.env`)
-- [x] **Tests passing:** `python -m pytest -v tests/test_template.py` (6/6 passed)
-- [x] **Workspace cleaned:** removed duplicate `venv/` and legacy `voice-template/`; ignored `.vscode/`, `*.wav`, and `sarvamai_models_overview.py`
-- [ ] **Live Telugu end-to-end turn:** run `uvicorn server:app --port 8000` and test a full Telugu turn (check `[LATENCY]` log)
-- [ ] **Tests passing:** `python -m pytest -v tests/test_template.py`
+- [x] **Tests passing:** `.\.venv\Scripts\python.exe -m pytest -v tests/test_template.py` (39/39 passed)
+- [x] **Demo reset script ready:** `.\.venv\Scripts\python.exe scripts\reset_demo_data.py`
+- [ ] **Live Telugu end-to-end turn:** run `uvicorn server:app --port 8000` and test a full Telugu turn + live `LLM_CHAIN` providers
 - [ ] **Backup laptop ready** + Windows `speechSynthesis` `te-IN` voice check
 
 ## Phase 1 Deliverables (Due Dec 29, 4:00 PM HARD CUTOFF)
@@ -33,7 +31,7 @@ Pre-hackathon final prep (Hackathon starts tomorrow, **Dec 29, 2026**).
 - [ ] **Phase 1 Pitch Deck** (Strictly **1–4 slides**, **PDF only**, **<= 1 MB**)
 
 ## Phase 2 Deliverables (Due Dec 30, 11:00 AM HARD CUTOFF)
-- [ ] **Working Prototype** (Toofan Mitra: Telugu/English voice flow, Agriculture + 8 sector modules, damage slip + Report ID, offline capture/sync, Official Dashboard)
+- [ ] **Working Prototype** (Vaayu: Telugu/English voice flow, Agriculture + 8 sector modules, damage slip + Report ID, offline capture/sync, Official Dashboard)
 - [ ] **Final Pitch Deck** (Strictly **1–4 slides**, `.PPT`/`.PPTX`/`.PDF`, **<= 2 MB**)
 - [ ] **YouTube Demo Video** (Public or Unlisted, **team voiceover**, English subtitles)
 - [ ] **Public GitHub Repository Link** (verified accessible)

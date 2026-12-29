@@ -1,0 +1,1592 @@
+{
+  "_meta": {
+    "version": "2.0",
+    "department": "Department #16 (Revenue)",
+    "department_verify": true,
+    "disclaimer": "Pre-claim citizen intake and checked relief guidance only. Not an official government claim. Always uses 'may be eligible' wording and never promises amounts or dates.",
+    "generic_office": "Village Secretariat / VRO"
+  },
+  "emergency_helplines": {
+    "crop_loss": "155251",
+    "disaster_control": "1070",
+    "emergency": "112",
+    "apsdma_tollfree": "1800-425-0101",
+    "electricity": "1912",
+    "ambulance": "108",
+    "health_advice": "104",
+    "pgrs_grievance": "1902"
+  },
+  "disambiguation_rules": {
+    "aquatic_fish": {
+      "triggers": ["aquatic", "fish", "fishes", "fishery", "prawn", "shrimp", "చేప", "చేపలు", "రొయ్యలు", "మత్స్య", "మత్స్యకారుడు", "मछली", "झींगा", "जलीय"],
+      "options": ["aquaculture", "fisheries"],
+      "question": {
+        "en": "Do you mean Aquaculture (ponds and stock) or Fisheries (boats and nets)?",
+        "te": "మీరు ఆక్వాకల్చర్ (చెరువులు మరియు స్టాక్) గురించి చెబుతున్నారా లేక మత్స్యకారులు (పడవలు, వలలు) గురించా?",
+        "hi": "क्या आपका मतलब एक्वाकल्चर (तालाब और स्टॉक) है या मत्स्य पालन (नाव और जाल)?",
+        "hi_verify": true
+      }
+    }
+  },
+  "stt_keyterms": [
+    "Gajuwaka",
+    "Duvvada",
+    "Pendurthi",
+    "Bheemunipatnam",
+    "Pedagantyada",
+    "Gopalapatnam",
+    "Simhachalam",
+    "Kurmannapalem",
+    "Seethammadhara",
+    "Mulagada",
+    "Maharanipeta",
+    "Anandapuram",
+    "Padmanabham",
+    "Visakhapatnam Rural",
+    "Anakapalli",
+    "Sabbavaram",
+    "Elamanchili",
+    "Narsipatnam",
+    "Cheedikada",
+    "Madugula",
+    "Golugonda",
+    "Kotauratla",
+    "Kakinada Rural",
+    "Amalapuram",
+    "Kalingapatnam",
+    "Visakhapatnam",
+    "Konaseema",
+    "Kakinada",
+    "Srikakulam",
+    "Vizianagaram",
+    "Machilipatnam",
+    "Bapatla",
+    "Nellore",
+    "Ongole",
+    "Razole",
+    "Bhimavaram",
+    "Narsapur",
+    "Chirala",
+    "Vaayu",
+    "cyclone",
+    "tufan",
+    "flood",
+    "waterlogging",
+    "crop loss",
+    "house damage",
+    "paddy",
+    "aquaculture",
+    "mandal",
+    "village secretariat",
+    "VRO"
+  ],
+  "known_localities": [
+    {"name": "Gajuwaka", "mandal": "Gajuwaka", "district": "Visakhapatnam", "verify": false},
+    {"name": "Duvvada", "mandal": "Gajuwaka", "district": "Visakhapatnam", "verify": false},
+    {"name": "Pendurthi", "mandal": "Pendurthi", "district": "Visakhapatnam", "verify": false},
+    {"name": "Bheemunipatnam", "mandal": "Bheemunipatnam", "district": "Visakhapatnam", "verify": false},
+    {"name": "Pedagantyada", "mandal": "Pedagantyada", "district": "Visakhapatnam", "verify": false},
+    {"name": "Gopalapatnam", "mandal": "Gopalapatnam", "district": "Visakhapatnam", "verify": false},
+    {"name": "Simhachalam", "mandal": "Gopalapatnam", "district": "Visakhapatnam", "verify": false},
+    {"name": "Kurmannapalem", "mandal": "Gajuwaka", "district": "Visakhapatnam", "verify": false},
+    {"name": "Seethammadhara", "mandal": "Seethammadhara", "district": "Visakhapatnam", "verify": true},
+    {"name": "Mulagada", "mandal": "Mulagada", "district": "Visakhapatnam", "verify": false},
+    {"name": "Maharanipeta", "mandal": "Maharanipeta", "district": "Visakhapatnam", "verify": false},
+    {"name": "Anandapuram", "mandal": "Anandapuram", "district": "Visakhapatnam", "verify": false},
+    {"name": "Padmanabham", "mandal": "Padmanabham", "district": "Visakhapatnam", "verify": false},
+    {"name": "Visakhapatnam Rural", "mandal": "Visakhapatnam Rural", "district": "Visakhapatnam", "verify": false},
+    {"name": "Anakapalli", "mandal": "Anakapalli", "district": "Anakapalli", "verify": false},
+    {"name": "Sabbavaram", "mandal": "Sabbavaram", "district": "Anakapalli", "verify": false},
+    {"name": "Elamanchili", "mandal": "Elamanchili", "district": "Anakapalli", "verify": false},
+    {"name": "Narsipatnam", "mandal": "Narsipatnam", "district": "Anakapalli", "verify": false},
+    {"name": "Cheedikada", "mandal": "Cheedikada", "district": "Anakapalli", "verify": false},
+    {"name": "Madugula", "mandal": "Madugula", "district": "Anakapalli", "verify": false},
+    {"name": "Golugonda", "mandal": "Golugonda", "district": "Anakapalli", "verify": false},
+    {"name": "Kotauratla", "mandal": "Kotauratla", "district": "Anakapalli", "verify": false},
+    {"name": "Kakinada Rural", "mandal": "Kakinada Rural", "district": "Kakinada", "verify": true},
+    {"name": "Amalapuram", "mandal": "Amalapuram", "district": "Dr. B. R. Ambedkar Konaseema", "verify": true},
+    {"name": "Kalingapatnam", "mandal": "Gara", "district": "Srikakulam", "verify": false},
+    {"name": "Machilipatnam", "mandal": "Machilipatnam", "district": "Krishna", "verify": true},
+    {"name": "Bapatla", "mandal": "Bapatla", "district": "Bapatla", "verify": true},
+    {"name": "Nellore", "mandal": "Nellore", "district": "SPSR Nellore", "verify": true}
+  ],
+  "locality_aliases": {
+    "gajuwaka": "Gajuwaka",
+    "gaju vaka": "Gajuwaka",
+    "gajuwada": "Gajuwaka",
+    "గాజువాక": "Gajuwaka",
+    "गाजुवाका": "Gajuwaka",
+    "duvvada": "Duvvada",
+    "duvada": "Duvvada",
+    "దువ్వాడ": "Duvvada",
+    "दुव्वाडा": "Duvvada",
+    "pendurthi": "Pendurthi",
+    "pendurti": "Pendurthi",
+    "పెందుర్తి": "Pendurthi",
+    "पेंदुर्ती": "Pendurthi",
+    "पेंदुर्ति": "Pendurthi",
+    "bheemunipatnam": "Bheemunipatnam",
+    "bheemili": "Bheemunipatnam",
+    "bhimili": "Bheemunipatnam",
+    "భీమునిపట్నం": "Bheemunipatnam",
+    "భీమిలి": "Bheemunipatnam",
+    "भीमुनिपट्टनम": "Bheemunipatnam",
+    "भीमुनिपटनम": "Bheemunipatnam",
+    "भीमिली": "Bheemunipatnam",
+    "pedagantyada": "Pedagantyada",
+    "పెదగంట్యాడ": "Pedagantyada",
+    "पेदगंट्याडा": "Pedagantyada",
+    "gopalapatnam": "Gopalapatnam",
+    "గోపాలపట్నం": "Gopalapatnam",
+    "गोपालपट्टनम": "Gopalapatnam",
+    "गोपालपटनम": "Gopalapatnam",
+    "simhachalam": "Simhachalam",
+    "సింహాచలం": "Simhachalam",
+    "सिंहाचलम": "Simhachalam",
+    "kurmannapalem": "Kurmannapalem",
+    "కూర్మన్నపాలెం": "Kurmannapalem",
+    "कुर्मन्नपालम": "Kurmannapalem",
+    "seethammadhara": "Seethammadhara",
+    "సీతమ్మధార": "Seethammadhara",
+    "सीतम्मधारा": "Seethammadhara",
+    "mulagada": "Mulagada",
+    "ములగాడ": "Mulagada",
+    "मुलगाडा": "Mulagada",
+    "maharanipeta": "Maharanipeta",
+    "మహారాణిపేట": "Maharanipeta",
+    "महारानीपेटा": "Maharanipeta",
+    "anandapuram": "Anandapuram",
+    "ఆనందపురం": "Anandapuram",
+    "आनंदपुरम": "Anandapuram",
+    "padmanabham": "Padmanabham",
+    "పద్మనాభం": "Padmanabham",
+    "पद्मनाभम": "Padmanabham",
+    "visakhapatnam rural": "Visakhapatnam Rural",
+    "vizag rural": "Visakhapatnam Rural",
+    "విశాఖపట్నం రూరల్": "Visakhapatnam Rural",
+    "विशाखापत्तनम ग्रामीण": "Visakhapatnam Rural",
+    "anakapalli": "Anakapalli",
+    "anakapalle": "Anakapalli",
+    "అనకాపల్లి": "Anakapalli",
+    "अनाकापल्ली": "Anakapalli",
+    "sabbavaram": "Sabbavaram",
+    "సబ్బవరం": "Sabbavaram",
+    "सब्बवरम": "Sabbavaram",
+    "elamanchili": "Elamanchili",
+    "yelamanchili": "Elamanchili",
+    "యలమంచిలి": "Elamanchili",
+    "ఎలమంచిలి": "Elamanchili",
+    "एलमंचिली": "Elamanchili",
+    "narsipatnam": "Narsipatnam",
+    "నర్సీపట్నం": "Narsipatnam",
+    "नरसीपट्टनम": "Narsipatnam",
+    "नरसीपटनम": "Narsipatnam",
+    "cheedikada": "Cheedikada",
+    "చీడికాడ": "Cheedikada",
+    "चीडिकाडा": "Cheedikada",
+    "madugula": "Madugula",
+    "మాడుగుల": "Madugula",
+    "माडुगुला": "Madugula",
+    "golugonda": "Golugonda",
+    "గొలుగొండ": "Golugonda",
+    "गोलुगोंडा": "Golugonda",
+    "kotauratla": "Kotauratla",
+    "కోటవురట్ల": "Kotauratla",
+    "कोटाउरटला": "Kotauratla",
+    "kakinada rural": "Kakinada Rural",
+    "కాకినాడ రూరల్": "Kakinada Rural",
+    "काकीनाडा ग्रामीण": "Kakinada Rural",
+    "amalapuram": "Amalapuram",
+    "అమలాపురం": "Amalapuram",
+    "अमलापुरम": "Amalapuram",
+    "kalingapatnam": "Kalingapatnam",
+    "కళింగపట్నం": "Kalingapatnam",
+    "कलिंगपट्टनम": "Kalingapatnam",
+    "कलिंगपटनम": "Kalingapatnam",
+    "machilipatnam": "Machilipatnam",
+    "మచిలీపట్నం": "Machilipatnam",
+    "मछलीपट्टनम": "Machilipatnam",
+    "मछलीपटनम": "Machilipatnam",
+    "bapatla": "Bapatla",
+    "బాపట్ల": "Bapatla",
+    "बापटला": "Bapatla",
+    "nellore": "Nellore",
+    "నెల్లూరు": "Nellore",
+    "नेल्लोर": "Nellore",
+    "नेल्लूर": "Nellore"
+  },
+  "sectors": {
+    "agriculture": {
+      "labels": {"en": "Agriculture", "te": "వ్యవసాయం (పంట నష్టం)", "hi": "कृषि (फसल नुकसान)", "hi_verify": true},
+      "aliases": {
+        "en": ["agriculture", "crop", "crops", "paddy", "farm", "farming", "field", "tenant farmer"],
+        "te": ["వ్యవసాయం", "పంట", "వరి", "పొలం", "రైతు", "కౌలు రైతు"],
+        "hi": ["कृषि", "फसल", "धान", "खेत", "किसान", "बटाईदार", "किरायेदार किसान", "पट्टा"]
+      },
+      "urgent_default": false,
+      "address_questions": {
+        "house_no": {"en": "What is your house or door number?", "te": "మీ ఇంటి నంబర్ ఏమిటి?", "hi": "आपका मकान या दरवाजा नंबर क्या है?", "hi_verify": true},
+        "area_locality": {"en": "What is your area or street name?", "te": "మీ ప్రాంతం లేదా వీధి పేరు ఏమిటి?", "hi": "आपके इलाके या गली का नाम क्या है?", "hi_verify": true},
+        "village_mandal": {"en": "What is your village and mandal name?", "te": "మీ గ్రామం మరియు మండలం పేరు ఏమిటి?", "hi": "आपके गांव और मंडल का नाम क्या है?", "hi_verify": true}
+      },
+      "damage_questions": [
+        {"field": "damage_details", "en": "Which crop was damaged and how did it happen?", "te": "ఏ పంట దెబ్బతింది మరియు ఎలా జరిగింది?", "hi": "कौन सी फसल खराब हुई और यह कैसे हुआ?", "hi_verify": true},
+        {"field": "affected_area", "en": "How many acres were affected?", "te": "ఎన్ని ఎకరాల్లో నష్టం జరిగింది?", "hi": "कितने एकड़ फसल प्रभावित हुई है?", "hi_verify": true},
+        {"field": "is_tenant_farmer", "en": "Is this owned land or leased land (tenant farmer)?", "te": "ఇది స్వంత భూమా లేక కౌలు భూమా?", "hi": "क्या यह अपनी जमीन है या पट्टे (किरायेदार किसान) की जमीन है?", "hi_verify": true}
+      ],
+      "relief_guidance": {
+        "eligibility_note": {
+          "en": "You may be eligible for state cyclone crop-loss relief after official field inspection. No amount or date is guaranteed.",
+          "te": "అధికారిక క్షేత్రస్థాయి పరిశీలన తర్వాత రాష్ట్ర తుఫాను పంట నష్ట పరిహారానికి మీరు అర్హత ఉండవచ్చు. ఎలాంటి మొత్తం లేదా తేదీకి హామీ లేదు.",
+          "hi": "आधिकारिक स्थल निरीक्षण के बाद आप राज्य चक्रवात फसल नुकसान राहत के लिए पात्र हो सकते हैं। किसी राशि या तारीख की गारंटी नहीं है।",
+          "hi_verify": true
+        },
+        "office": "Village Secretariat / VRO / Rythu Seva Kendra (RSK) / MAO",
+        "helplines": ["155251"],
+        "documents_owner": [
+          "Adangal / 1-B / Pattadar Passbook copy for official inspection (do not share Aadhaar or bank details here)",
+          "e-Crop / e-Panta booking acknowledgement if available",
+          "Clear damage photos before floodwater drains"
+        ],
+        "documents_tenant": [
+          {"text": "CCRC (Crop Cultivator Rights Card) or lease proof / VRO local verification", "verify": true},
+          "e-Crop / e-Panta cultivator entry if available",
+          "Clear damage photos before floodwater drains"
+        ],
+        "immediate_action": {
+          "en": "Call 155251 as soon as possible to report crop loss officially.",
+          "te": "పంట నష్టాన్ని అధికారికంగా నమోదు చేయడానికి వీలైనంత త్వరగా 155251 కి కాల్ చేయండి.",
+          "hi": "फसल नुकसान की आधिकारिक सूचना देने के लिए जल्द से जल्द 155251 पर कॉल करें।",
+          "hi_verify": true
+        }
+      },
+      "sub_cases": [
+        {
+          "id": "crop_loss_owner",
+          "title": {"en": "Crop submergence / loss (Owner farmer)", "te": "పంట ముంపు / నష్టం (స్వంత భూమి రైతు)", "hi": "फसल जलमग्न / नुकसान (भू-स्वामी किसान)"},
+          "keywords": ["crop", "paddy", "submerged", "owner", "pattadar", "harvest", "పంట", "వరి", "మునిగింది", "స్వంత", "फसल", "धान", "मालिक"],
+          "govt_relief_type": {
+            "en": "You may be eligible for SDRF/State agricultural input subsidy relief after official field inspection and e-Crop verification. Final eligibility, amount, and timeline depend on the active Andhra Pradesh Government Order (GO).",
+            "te": "అధికారిక క్షేత్ర పరిశీలన మరియు e-Crop ధృవీకరణ తర్వాత మీరు SDRF/రాష్ట్ర వ్యవసాయ ఇన్‌పుట్ సబ్సిడీ సహాయానికి అర్హత ఉండవచ్చు. తుది అర్హత, మొత్తం మరియు గడువు ప్రభుత్వ ఉత్తర్వు (GO) పై ఆధారపడి ఉంటాయి.",
+            "hi": "आधिकारिक स्थल निरीक्षण और e-Crop सत्यापन के बाद आप SDRF/राज्य कृषि इनपुट सब्सिडी राहत के लिए पात्र हो सकते हैं। अंतिम पात्रता, राशि और समय सीमा सक्रिय आंध्र प्रदेश सरकारी आदेश (GO) पर निर्भर करती है।"
+          },
+          "required_documents": {
+            "en": ["Adangal / 1-B / Pattadar Passbook copy (carry to office only — never enter Aadhaar/bank here)", "e-Crop / e-Panta booking acknowledgement if available", "Clear damage photos before water recedes"],
+            "te": ["అడంగల్ / 1-B / పట్టాదార్ పాస్‌బుక్ నకలు (కార్యాలయానికి మాత్రమే తీసుకువెళ్ళండి — యాప్‌లో ఆధార్/బ్యాంక్ వివరాలు ఇవ్వవద్దు)", "అందుబాటులో ఉంటే e-Crop / e-Panta నమోదు రశీదు", "నీరు తగ్గకముందు తీసిన స్పష్టమైన పంట నష్ట ఫోటోలు"],
+            "hi": ["अडंगल / 1-B / पट्टादार पासबुक की प्रति (केवल कार्यालय ले जाएं — ऐप में आधार/बैंक न भरें)", "उपलब्ध होने पर e-Crop / e-Panta रसीद", "पानी उतरने से पहले ली गई स्पष्ट फसल नुकसान की फोटो"]
+          },
+          "citizen_steps": {
+            "en": ["Take clear geotagged photos of damaged crops once safe.", "Call 155251 and submit your pre-claim intake in Vaayu.", "Visit your Village Secretariat / VRO / Rythu Seva Kendra (RSK) with land record copies.", "Cooperate during the MAO/VRO joint field enumeration."],
+            "te": ["సురక్షితంగా ఉన్నప్పుడు దెబ్బతిన్న పంటల ఫోటోలు తీయండి.", "155251 కి కాల్ చేసి Vaayu లో ప్రాథమిక నివేదిక నమోదు చేయండి.", "భూమి రికార్డులతో మీ గ్రామ సచివాలయం / VRO / రైతు సేవా కేంద్రం (RSK) ను సందర్శించండి.", "MAO/VRO సంయుక్త క్షేత్ర పరిశీలనలో సహకరించండి."],
+            "hi": ["सुरक्षित होने पर खराब फसल की स्पष्ट फोटो लें।", "155251 पर कॉल करें और Vaayu में प्रारंभिक रिपोर्ट दर्ज करें।", "जमीन के कागजों के साथ ग्राम सचिवालय / VRO / रायथु सेवा केंद्र (RSK) जाएं।", "MAO/VRO संयुक्त स्थल सर्वेक्षण में सहयोग करें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / VRO / Rythu Seva Kendra (RSK) — AP Department of Agriculture", "te": "గ్రామ సచివాలయం / VRO / రైతు సేవా కేంద్రం (RSK) — AP వ్యవసాయ శాఖ", "hi": "ग्राम सचिवालय / VRO / रायथु सेवा केंद्र (RSK) — AP कृषि विभाग"},
+          "helplines": ["155251", "1070", "1800-425-0101"],
+          "typical_process_timeline": {
+            "en": "Immediate intake triage → VRO/MAO field inspection & e-Crop check → Mandal/District sanction; exact timelines vary by district and active AP GO.",
+            "te": "తక్షణ నమోదు → VRO/MAO క్షేత్ర పరిశీలన & e-Crop తనిఖీ → మండల/జిల్లా మంజూరు; ఖచ్చితమైన గడువు జిల్లా మరియు AP GO ను బట్టి మారుతుంది.",
+            "hi": "तुरंत रिपोर्ट दर्ज → VRO/MAO स्थल निरीक्षण और e-Crop जांच → मंडल/जिला स्वीकृति; सटीक समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "Avoid entering deep or fast-moving floodwater; wait until safe to photograph fields before clearing.", "te": "లోతైన లేదా వేగంగా ప్రవహించే వరద నీటిలోకి వెళ్ళవద్దు; సురక్షితంగా ఉన్నప్పుడే ఫోటోలు తీయండి.", "hi": "गहरे या तेज बहते बाढ़ के पानी में न उतरें; सुरक्षित होने पर ही फोटो लें।"},
+          "auto_urgent": false,
+          "source": "AP Department of Agriculture / APSDMA / e-Crop",
+          "verify": true
+        },
+        {
+          "id": "crop_loss_tenant",
+          "title": {"en": "Crop loss (Tenant / leased land farmer)", "te": "పంట నష్టం (కౌలు రైతు / లీజు భూమి)", "hi": "फसल नुकसान (किरायेदार / पट्टा किसान)"},
+          "keywords": ["tenant", "lease", "leased", "ccrc", "sharecropper", "koulu", "కౌలు", "లీజు", "కౌలు రైతు", "किरायेदार", "बटाईदार", "पट्टा"],
+          "govt_relief_type": {
+            "en": "You may be eligible for state crop-loss input subsidy relief through cultivator verification under the AP CCRC framework. Final eligibility, amount, and timeline depend on official inspection and the active AP GO.",
+            "te": "AP CCRC విధానం ప్రకారం సాగుదారుల ధృవీకరణ తర్వాత మీరు పంట నష్ట ఇన్‌పుట్ సబ్సిడీ సహాయానికి అర్హత ఉండవచ్చు. తుది అర్హత, మొత్తం మరియు గడువు అధికారిక పరిశీలన మరియు AP GO పై ఆధారపడి ఉంటాయి.",
+            "hi": "AP CCRC व्यवस्था के तहत वास्तविक काश्तकार सत्यापन के बाद आप फसल नुकसान इनपुट सब्सिडी राहत के लिए पात्र हो सकते हैं। अंतिम पात्रता, राशि और समय सीमा आधिकारिक निरीक्षण और सक्रिय AP GO पर निर्भर करती है।"
+          },
+          "required_documents": {
+            "en": ["CCRC (Crop Cultivator Rights Card) or lease proof / VRO local verification (confirm locally with VRO)", "e-Crop / e-Panta cultivator entry if available", "Clear damage photos before floodwater drains (carry ID only to office)"],
+            "te": ["CCRC (కౌలు రైతు గుర్తింపు కార్డు) లేదా కౌలు ఆధారం / VRO స్థానిక ధృవీకరణ", "అందుబాటులో ఉంటే e-Crop / e-Panta సాగుదారుని నమోదు", "వరద నీరు తగ్గకముందు తీసిన పంట నష్ట ఫోటోలు (గుర్తింపు పత్రాలు కార్యాలయానికి మాత్రమే)"],
+            "hi": ["CCRC (फसल काश्तकार अधिकार कार्ड) या पट्टा प्रमाण / VRO स्थानीय सत्यापन", "उपलब्ध होने पर e-Crop / e-Panta काश्तकार प्रविष्टि", "पानी उतरने से पहले ली गई फसल नुकसान की फोटो (पहचान पत्र केवल कार्यालय ले जाएं)"]
+          },
+          "citizen_steps": {
+            "en": ["Keep safe photos of damaged leased crop plots.", "Call 155251 and mark 'Tenant Farmer' in Vaayu.", "Report at your Village Secretariat / RSK / VRO with CCRC or lease proof.", "Ensure your name as actual cultivator is checked during field enumeration."],
+            "te": ["కౌలు పంట నష్టపోయిన ఫోటోలను భద్రపరుచుకోండి.", "155251 కి కాల్ చేసి Vaayu లో 'కౌలు రైతు' ఎంపిక చేయండి.", "CCRC లేదా కౌలు ఆధారంతో గ్రామ సచివాలయం / RSK / VRO కు తెలియజేయండి.", "క్షేత్ర పరిశీలనలో సాగుదారునిగా మీ పేరు సరిగా నమోదైందో నిర్ధారించుకోండి."],
+            "hi": ["पट्टे की खराब फसल की सुरक्षित फोटो लें।", "155251 पर कॉल करें और Vaayu में 'किरायेदार किसान' चुनें।", "CCRC या पट्टा प्रमाण के साथ ग्राम सचिवालय / RSK / VRO को सूचित करें।", "स्थल सर्वेक्षण में वास्तविक काश्तकार के रूप में अपना नाम जांचवाएं।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / VRO / Rythu Seva Kendra (RSK) / MAO — AP Department of Agriculture", "te": "గ్రామ సచివాలయం / VRO / రైతు సేవా కేంద్రం (RSK) / MAO — AP వ్యవసాయ శాఖ", "hi": "ग्राम सचिवालय / VRO / रायथु सेवा केंद्र (RSK) / MAO — AP कृषि विभाग"},
+          "helplines": ["155251", "1070", "1902"],
+          "typical_process_timeline": {
+            "en": "Intake & 155251 log → VRO/MAO cultivator & CCRC verification → Mandal/District sanction; timelines vary by district and AP GO.",
+            "te": "నమోదు & 155251 లాగ్ → VRO/MAO సాగుదారు & CCRC పరిశీలన → మండల/జిల్లా మంజూరు; గడువు జిల్లా మరియు AP GO బట్టి మారుతుంది.",
+            "hi": "रिपोर्ट और 155251 दर्ज → VRO/MAO काश्तकार व CCRC सत्यापन → मंडल/जिला स्वीकृति; समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "Never share Aadhaar or bank passbook numbers inside apps or over unverified calls — show originals only at the office.", "te": "యాప్‌లో లేదా గుర్తుతెలియని ఫోన్ కాల్స్‌లో ఆధార్ లేదా బ్యాంక్ నంబర్లు చెప్పవద్దు — కార్యాలయంలో మాత్రమే చూపించండి.", "hi": "ऐप या अनजान कॉल पर आधार या बैंक विवरण कभी न दें — केवल आधिकारिक कार्यालय में दिखाएं।"},
+          "auto_urgent": false,
+          "source": "AP Department of Agriculture (CCRC / e-Crop)",
+          "verify": true
+        },
+        {
+          "id": "land_sand_casting",
+          "title": {"en": "Agricultural land sand-casting / silting / bund erosion", "te": "వ్యవసాయ భూమిలో ఇసుక మేట / గట్లు తెగడం", "hi": "कृषि भूमि पर रेत जमाव / गाद / मेड़ कटाव"},
+          "keywords": ["sand", "silt", "silting", "erosion", "bund", "soil", "ఇసుక", "మేట", "గట్టు", "రేత", "रेत", "गाद", "मेड़"],
+          "govt_relief_type": {
+            "en": "You may be eligible for SDRF/State land restoration assistance (such as sand/silt removal support) after Revenue and Agriculture joint assessment. Final eligibility and timelines depend on the active AP GO.",
+            "te": "రెవెన్యూ మరియు వ్యవసాయ శాఖల సంయుక్త పరిశీలన తర్వాత ఇసుక/మట్టి తొలగింపు సహాయానికి మీరు అర్హత ఉండవచ్చు. తుది అర్హత మరియు గడువు AP GO పై ఆధారపడి ఉంటాయి.",
+            "hi": "राजस्व और कृषि विभाग के संयुक्त निरीक्षण के बाद रेत/गाद हटाने की राहत सहायता के लिए आप पात्र हो सकते हैं। अंतिम पात्रता और समय सीमा सक्रिय AP GO पर निर्भर करती है।"
+          },
+          "required_documents": {
+            "en": ["Land record / Adangal / 1-B copy (carry to office only)", "Before/after photos of sand-cast or eroded field", "Approximate affected area note for VRO inspection"],
+            "te": ["భూమి రికార్డు / అడంగల్ / 1-B నకలు (కార్యాలయానికి మాత్రమే)", "ఇసుక మేట వేసిన లేదా గట్టు తెగిన పొలం ఫోటోలు", "VRO పరిశీలన కోసం ప్రభావిత ఎకరాల వివరం"],
+            "hi": ["भूमि रिकॉर्ड / अडंगल / 1-B प्रति (केवल कार्यालय ले जाएं)", "रेत जमाव या कटाव वाले खेत की फोटो", "VRO निरीक्षण हेतु प्रभावित क्षेत्रफल का विवरण"]
+          },
+          "citizen_steps": {
+            "en": ["Photograph the sand-casting depth and broken bunds with GPS if possible.", "Do not bulldoze or clear sand before official measurement unless urgent for safety.", "Report via Vaayu and call 155251 / 1070.", "Request joint VRO/MAO inspection at the Village Secretariat / RSK."],
+            "te": ["ఇసుక మేట మరియు తెగిన గట్లను GPS తో ఫోటో తీయండి.", "అధికారిక కొలతకు ముందు ఇసుకను తొలగించవద్దు.", "Vaayu ద్వారా నివేదించి 155251 / 1070 కి కాల్ చేయండి.", "గ్రామ సచివాలయం / RSK లో సంయుక్త VRO/MAO పరిశీలన కోరండి."],
+            "hi": ["हो सके तो GPS के साथ रेत जमाव और टूटी मेड़ की फोटो लें।", "सरकारी माप से पहले रेत साफ न करें (जब तक सुरक्षा के लिए जरूरी न हो)।", "Vaayu में दर्ज करें और 155251 / 1070 पर कॉल करें।", "ग्राम सचिवालय / RSK में संयुक्त VRO/MAO निरीक्षण का अनुरोध करें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / VRO / MAO / Tahsildar — AP Revenue & Agriculture Depts.", "te": "గ్రామ సచివాలయం / VRO / MAO / తహశీల్దార్ — AP రెవెన్యూ & వ్యవసాయ శాఖలు", "hi": "ग्राम सचिवालय / VRO / MAO / तहसीलदार — AP राजस्व एवं कृषि विभाग"},
+          "helplines": ["155251", "1070"],
+          "typical_process_timeline": {
+            "en": "Report intake → Joint Revenue/Agriculture field measurement → Mandal/District sanction; timelines vary by district and AP GO.",
+            "te": "నమోదు → రెవెన్యూ/వ్యవసాయ సంయుక్త కొలత → మండల/జిల్లా మంజూరు; గడువు జిల్లా మరియు AP GO బట్టి మారుతుంది.",
+            "hi": "रिपोर्ट दर्ज → संयुक्त राजस्व/कृषि माप → मंडल/जिला स्वीकृति; समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "Watch for unstable eroded canal banks and concealed deep pits after floodwater drains.", "te": "నీరు తగ్గిన తర్వాత బలహీనమైన గట్లు మరియు కనిపించని గుంతల పట్ల జాగ్రత్తగా ఉండండి.", "hi": "पानी उतरने के बाद कमजोर तटबंधों और छिपे गहरे गड्ढों से सावधान रहें।"},
+          "auto_urgent": false,
+          "source": "SDRF Norms / AP Revenue & Agriculture Dept.",
+          "verify": true
+        },
+        {
+          "id": "farm_equipment_loss",
+          "title": {"en": "Damaged farm implements / pump sets / polyhouse", "te": "వ్యవసాయ యంత్రాలు / పంప్‌సెట్లు / పాలీహౌస్ నష్టం", "hi": "कृषि उपकरण / पंप सेट / पॉलीहाउस नुकसान"},
+          "keywords": ["equipment", "pump", "motor", "tractor", "polyhouse", "implement", "యంత్రం", "మోటార్", "పాలీహౌస్", "పంపు", "उपकरण", "पंप", "पॉलीहाउस"],
+          "govt_relief_type": {
+            "en": "You may be eligible for departmental restoration or equipment-loss assistance subject to active AP Government/Horticulture/Agriculture relief norms and field verification. No amount or date is guaranteed.",
+            "te": "సక్రియ AP వ్యవసాయ/ఉద్యానవన శాఖ నిబంధనలు మరియు క్షేత్ర పరిశీలనకు లోబడి పరికరాల నష్ట సహాయానికి మీరు అర్హత ఉండవచ్చు. ఎలాంటి మొత్తం లేదా తేదీకి హామీ లేదు.",
+            "hi": "सक्रिय AP कृषि/बागवानी विभाग के मानदंडों और स्थल सत्यापन के अधीन आप उपकरण नुकसान सहायता के लिए पात्र हो सकते हैं। किसी राशि या तारीख की गारंटी नहीं है।"
+          },
+          "required_documents": {
+            "en": ["Purchase invoice/bill or registration copy if available (carry to office only)", "Photos of damaged pump set, implements, or polyhouse frame", "Land/cultivator record copy for official verification"],
+            "te": ["అందుబాటులో ఉంటే కొనుగోలు బిల్లు లేదా రిజిస్ట్రేషన్ నకలు (కార్యాలయానికి మాత్రమే)", "దెబ్బతిన్న పంప్‌సెట్, యంత్రాలు లేదా పాలీహౌస్ ఫోటోలు", "అధికారిక పరిశీలన కోసం భూమి/సాగుదారుని రికార్డు నకలు"],
+            "hi": ["उपलब्ध होने पर खरीद बिल या पंजीकरण प्रति (केवल कार्यालय ले जाएं)", "क्षतिग्रस्त पंप सेट, उपकरण या पॉलीहाउस की फोटो", "सत्यापन हेतु भूमि/काश्तकार रिकॉर्ड प्रति"]
+          },
+          "citizen_steps": {
+            "en": ["Switch off electric power before checking wet pump sets or motors.", "Take safe photos of damaged machinery or polyhouse sheets.", "Notify 155251 and log your pre-claim slip in Vaayu.", "Submit verification copies at your Village Secretariat / RSK / Horticulture Office."],
+            "te": ["తడి పంప్‌సెట్లు లేదా మోటార్లను పరిశీలించే ముందు కరెంట్ ఆపండి.", "దెబ్బతిన్న యంత్రాలు లేదా పాలీహౌస్ ఫోటోలు తీయండి.", "155251 కి తెలియజేసి Vaayu లో నివేదిక నమోదు చేయండి.", "గ్రామ సచివాలయం / RSK / ఉద్యానవన కార్యాలయంలో ధృవీకరణ పత్రాలు ఇవ్వండి."],
+            "hi": ["गीले पंप सेट या मोटर को छूने से पहले बिजली बंद करें।", "क्षतिग्रस्त मशीन या पॉलीहाउस की सुरक्षित फोटो लें।", "155251 पर सूचना दें और Vaayu में रिपोर्ट दर्ज करें।", "ग्राम सचिवालय / RSK / बागवानी कार्यालय में सत्यापन प्रतियां दें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / RSK / MAO or Horticulture Officer — AP Agriculture / Horticulture Dept.", "te": "గ్రామ సచివాలయం / RSK / MAO లేదా ఉద్యానవన అధికారి — AP వ్యవసాయ / ఉద్యానవన శాఖ", "hi": "ग्राम सचिवालय / RSK / MAO या बागवानी अधिकारी — AP कृषि / बागवानी विभाग"},
+          "helplines": ["155251", "1070", "1912"],
+          "typical_process_timeline": {
+            "en": "Intake & helpline log → MAO/Horticulture inspection → Departmental review & sanction; timelines vary by district and active AP GO.",
+            "te": "నమోదు → MAO/ఉద్యానవన పరిశీలన → శాఖాపరమైన సమీక్ష & మంజూరు; గడువు జిల్లా మరియు AP GO బట్టి మారుతుంది.",
+            "hi": "रिपोर्ट दर्ज → MAO/बागवानी निरीक्षण → विभागीय समीक्षा और स्वीकृति; समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "Do not plug in or test flooded electric motors until inspected by a qualified electrician.", "te": "నీటిలో తడిసిన విద్యుత్ మోటార్లను ఎలక్ట్రీషియన్ తనిఖీ చేసే వరకు ఆన్ చేయవద్దు.", "hi": "भीगी हुई बिजली मोटर को इलेक्ट्रीशियन की जांच से पहले चालू न करें।"},
+          "auto_urgent": false,
+          "source": "AP Department of Agriculture / Horticulture",
+          "verify": true
+        }
+      ]
+    },
+    "housing": {
+      "labels": {"en": "Housing", "te": "గృహ నష్టం", "hi": "आवास (घर नुकसान)", "hi_verify": true},
+      "aliases": {
+        "en": ["housing", "house", "home", "roof", "wall", "hut"],
+        "te": ["ఇల్లు", "గృహం", "పైకప్పు", "గోడ"],
+        "hi": ["घर", "आवास", "छत", "दीवार"]
+      },
+      "urgent_default": false,
+      "address_questions": {
+        "house_no": {"en": "What is your house or door number?", "te": "మీ ఇంటి నంబర్ ఏమిటి?", "hi": "आपका मकान या दरवाजा नंबर क्या है?", "hi_verify": true},
+        "area_locality": {"en": "What is your area or street name?", "te": "మీ ప్రాంతం లేదా వీధి పేరు ఏమిటి?", "hi": "आपके इलाके या गली का नाम क्या है?", "hi_verify": true},
+        "village_mandal": {"en": "What is your village and mandal name?", "te": "మీ గ్రామం మరియు మండలం పేరు ఏమిటి?", "hi": "आपके गांव और मंडल का नाम क्या है?", "hi_verify": true}
+      },
+      "damage_questions": [
+        {"field": "damage_details", "en": "What type of house is it (pucca, kutcha, or roof sheets) and what damage occurred?", "te": "ఇల్లు ఏ రకమైనది (పక్కా/కచ్చా/రేకులు) మరియు ఏ నష్టం జరిగింది?", "hi": "यह घर किस प्रकार का है (पक्का, कच्चा, या छत की चादरें) और क्या नुकसान हुआ?", "hi_verify": true},
+        {"field": "affected_area", "en": "Is the house partially damaged or collapsed?", "te": "ఇల్లు పాక్షికంగా దెబ్బతిన్నదా లేక పూర్తిగా కూలిపోయిందా?", "hi": "क्या घर आंशिक रूप से क्षतिग्रस्त हुआ है या पूरी तरह गिर गया है?", "hi_verify": true}
+      ],
+      "relief_guidance": {
+        "eligibility_note": {
+          "en": "You may be eligible for house-damage relief after official Revenue/VRO field verification.",
+          "te": "అధికారిక రెవెన్యూ/వీఆర్ఓ పరిశీలన తర్వాత ఇంటి నష్ట పరిహారానికి మీరు అర్హత ఉండవచ్చు.",
+          "hi": "आधिकारिक राजस्व/वीआरओ निरीक्षण के बाद आप घर नुकसान राहत के लिए पात्र हो सकते हैं।",
+          "hi_verify": true
+        },
+        "office": "Village Secretariat / VRO (escalation: Tahsildar / Revenue)",
+        "helplines": ["1070", "112"],
+        "documents_owner": [
+          "Clear photos of roof, wall, or structural damage",
+          "Household proof for VRO inspection (do not enter Aadhaar or bank details here)"
+        ],
+        "immediate_action": {
+          "en": "If the structure is unsafe, move to a relief shelter and call 112 or 1070.",
+          "te": "ఇల్లు సురక్షితంగా లేకపోతే సహాయ శిబిరానికి వెళ్లి 112 లేదా 1070 కి కాల్ చేయండి.",
+          "hi": "यदि मकान असुरक्षित है, तो राहत शिविर में जाएं और 112 या 1070 पर कॉल करें।",
+          "hi_verify": true
+        }
+      },
+      "sub_cases": [
+        {
+          "id": "pucca_partial",
+          "title": {"en": "Pucca house partial damage", "te": "పక్కా ఇల్లు పాక్షిక నష్టం", "hi": "पक्का मकान आंशिक क्षति"},
+          "keywords": ["pucca", "concrete", "slab", "wall crack", "partial", "పక్కా", "గోడ", "పగుళ్లు", "పాక్షిక", "पक्का", "दीवार", "दरार"],
+          "govt_relief_type": {
+            "en": "You may be eligible for partial house-damage relief under SDRF/State norms after official Revenue/VRO field assessment. Final eligibility, amount, and timeline depend on the active AP GO.",
+            "te": "అధికారిక రెవెన్యూ/VRO పరిశీలన తర్వాత SDRF/రాష్ట్ర నిబంధనల ప్రకారం పాక్షిక గృహ నష్ట సహాయానికి మీరు అర్హత ఉండవచ్చు. తుది అర్హత మరియు గడువు AP GO పై ఆధారపడి ఉంటాయి.",
+            "hi": "आधिकारिक राजस्व/VRO निरीक्षण के बाद SDRF/राज्य मानदंडों के तहत आंशिक मकान क्षति राहत के लिए आप पात्र हो सकते हैं। अंतिम पात्रता, राशि और समय सीमा सक्रिय AP GO पर निर्भर करती है।"
+          },
+          "required_documents": {
+            "en": ["Clear photos of wall cracks, doors, or concrete damage", "Household / residence proof for VRO inspection (carry to office only — no Aadhaar/bank in app)"],
+            "te": ["గోడ పగుళ్లు లేదా తలుపులు/స్లాబ్ నష్ట ఫోటోలు", "VRO పరిశీలన కోసం నివాస ధృవీకరణ (కార్యాలయానికి మాత్రమే — యాప్‌లో ఆధార్/బ్యాంక్ ఇవ్వవద్దు)"],
+            "hi": ["दीवार दरार या छत/दरवाजे की क्षति की स्पष्ट फोटो", "VRO निरीक्षण हेतु निवास प्रमाण (केवल कार्यालय ले जाएं — ऐप में आधार/बैंक नहीं)"]
+          },
+          "citizen_steps": {
+            "en": ["Photograph structural cracks from a safe distance.", "Record your report in Vaayu or call 1070.", "Request a VRO enumeration visit via your Village Secretariat.", "Keep repair bills if temporary emergency bracing is needed."],
+            "te": ["సురక్షిత దూరం నుండి పగుళ్ల ఫోటోలు తీయండి.", "Vaayu లో నివేదిక నమోదు చేయండి లేదా 1070 కి కాల్ చేయండి.", "గ్రామ సచివాలయం ద్వారా VRO పరిశీలన కోరండి.", "తాత్కాలిక మరమ్మతులు చేస్తే రశీదులను భద్రపరుచుకోండి."],
+            "hi": ["सुरक्षित दूरी से दरारों की फोटो लें।", "Vaayu में रिपोर्ट दर्ज करें या 1070 पर कॉल करें।", "ग्राम सचिवालय के माध्यम से VRO सर्वेक्षण का अनुरोध करें।", "अस्थायी मरम्मत के बिल संभालकर रखें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / VRO (escalation: Tahsildar) — AP Revenue / Disaster Management", "te": "గ్రామ సచివాలయం / VRO (తహశీల్దార్) — AP రెవెన్యూ / విపత్తు నిర్వహణ", "hi": "ग्राम सचिवालय / VRO (तहसीलदार) — AP राजस्व / आपदा प्रबंधन"},
+          "helplines": ["1070", "112", "1800-425-0101"],
+          "typical_process_timeline": {
+            "en": "Intake → VRO enumeration & photo verification → Tahsildar/District sanction; timelines vary by district and active AP GO.",
+            "te": "నమోదు → VRO పరిశీలన & ఫోటో ధృవీకరణ → తహశీల్దార్/జిల్లా మంజూరు; గడువు జిల్లా మరియు AP GO బట్టి మారుతుంది.",
+            "hi": "रिपोर्ट दर्ज → VRO सर्वेक्षण और फोटो सत्यापन → तहसीलदार/जिला स्वीकृति; समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "Avoid sleeping near visibly leaning or cracked load-bearing walls until checked.", "te": "వంగిపోయిన లేదా పగుళ్లు ఉన్న ప్రధాన గోడల దగ్గర నిద్రించవద్దు.", "hi": "झुकी हुई या दरार वाली मुख्य दीवारों के पास न सोएं।"},
+          "auto_urgent": false,
+          "source": "APSDMA / SDRF Norms / AP Revenue Dept.",
+          "verify": true
+        },
+        {
+          "id": "kutcha_hut_damage",
+          "title": {"en": "Kutcha house / hut damage", "te": "కచ్చా ఇల్లు / గుడిసె నష్టం", "hi": "कच्चा मकान / झोपड़ी क्षति"},
+          "keywords": ["kutcha", "hut", "thatched", "mud", "kacha", "కచ్చా", "గుడిసె", "పూరిల్లు", "కప్పి", "कच्चा", "झोपड़ी", "मिट्टी"],
+          "govt_relief_type": {
+            "en": "You may be eligible for kutcha house / hut damage assistance under SDRF/State norms following VRO verification. Final eligibility, amount, and timeline depend on the active AP GO.",
+            "te": "VRO పరిశీలన తర్వాత SDRF/రాష్ట్ర నిబంధనల ప్రకారం కచ్చా ఇల్లు/గుడిసె నష్ట సహాయానికి మీరు అర్హత ఉండవచ్చు. తుది అర్హత మరియు గడువు AP GO పై ఆధారపడి ఉంటాయి.",
+            "hi": "VRO सत्यापन के बाद SDRF/राज्य मानदंडों के तहत आप कच्चा मकान/झोपड़ी क्षति राहत के लिए पात्र हो सकते हैं। अंतिम पात्रता, राशि और समय सीमा सक्रिय AP GO पर निर्भर करती है।"
+          },
+          "required_documents": {
+            "en": ["Clear photos of damaged mud walls, thatch, or hut frame", "Residence / household proof (carry to VRO office only — never upload Aadhaar/bank in app)"],
+            "te": ["దెబ్బతిన్న మట్టి గోడలు లేదా పూరిల్లు/గుడిసె ఫోటోలు", "నివాస ధృవీకరణ పత్రం (VRO కార్యాలయానికి మాత్రమే)"],
+            "hi": ["क्षतिग्रस्त मिट्टी की दीवार या झोपड़ी की स्पष्ट फोटो", "निवास प्रमाण (केवल VRO कार्यालय ले जाएं)"]
+          },
+          "citizen_steps": {
+            "en": ["Move family to a safer pucca building or cyclone shelter if the hut is weakened.", "Take clear damage photos in daylight.", "Submit a report via Vaayu or call 1070.", "Complete verification at your Village Secretariat / VRO."],
+            "te": ["గుడిసె బలహీనంగా ఉంటే కుటుంబాన్ని సురక్షిత భవనం లేదా శిబిరానికి తరలించండి.", "పగలు స్పష్టమైన నష్ట ఫోటోలు తీయండి.", "Vaayu ద్వారా నివేదిక పంపండి లేదా 1070 కి కాల్ చేయండి.", "గ్రామ సచివాలయం / VRO వద్ద పరిశీలన పూర్తి చేయండి."],
+            "hi": ["झोपड़ी कमजोर हो तो परिवार को पक्के भवन या राहत शिविर में ले जाएं।", "दिन के उजाले में स्पष्ट फोटो लें।", "Vaayu में रिपोर्ट दर्ज करें या 1070 पर कॉल करें।", "ग्राम सचिवालय / VRO में सत्यापन पूरा करें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / VRO / Tahsildar — AP Revenue Dept.", "te": "గ్రామ సచివాలయం / VRO / తహశీల్దార్ — AP రెవెన్యూ శాఖ", "hi": "ग्राम सचिवालय / VRO / तहसीलदार — AP राजस्व विभाग"},
+          "helplines": ["1070", "112"],
+          "typical_process_timeline": {
+            "en": "Intake → VRO field enumeration → Mandal/District approval; exact timelines vary by district and active AP GO.",
+            "te": "నమోదు → VRO క్షేత్ర పరిశీలన → మండల/జిల్లా ఆమోదం; గడువు జిల్లా మరియు AP GO బట్టి మారుతుంది.",
+            "hi": "रिपोर्ट दर्ज → VRO स्थल सर्वेक्षण → मंडल/जिला स्वीकृति; समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "Switch off temporary wiring before entering a soaked hut.", "te": "తడిసిన గుడిసెలోకి వెళ్ళే ముందు కరెంట్ వైర్లను ఆపండి.", "hi": "भीगी झोपड़ी में जाने से पहले बिजली के तार बंद करें।"},
+          "auto_urgent": false,
+          "source": "APSDMA / SDRF Norms / AP Revenue Dept.",
+          "verify": true
+        },
+        {
+          "id": "roof_sheet_loss",
+          "title": {"en": "Roof sheets / tiles blown off", "te": "పైకప్పు రేకులు / పెంకులు ఎగిరిపోవడం", "hi": "छत की चादरें / टाइलें उड़ना"},
+          "keywords": ["roof", "sheet", "sheets", "asbestos", "tin", "tiles", "blown", "పైకప్పు", "రేకులు", "పెంకులు", "ఎగిరిపోయింది", "छत", "चादर", "टिन", "टाइल"],
+          "govt_relief_type": {
+            "en": "You may be eligible for partial/roof damage relief after official field inspection under SDRF/State norms. Final eligibility, amount, and timeline depend on the active AP GO.",
+            "te": "అధికారిక క్షేత్ర పరిశీలన తర్వాత SDRF/రాష్ట్ర నిబంధనల ప్రకారం పైకప్పు నష్ట సహాయానికి మీరు అర్హత ఉండవచ్చు. తుది అర్హత మరియు గడువు AP GO పై ఆధారపడి ఉంటాయి.",
+            "hi": "आधिकारिक स्थल निरीक्षण के बाद SDRF/राज्य मानदंडों के तहत आप छत नुकसान राहत के लिए पात्र हो सकते हैं। अंतिम पात्रता, राशि और समय सीमा सक्रिय AP GO पर निर्भर करती है।"
+          },
+          "required_documents": {
+            "en": ["Clear photos of missing roof sheets/tiles and interior rain exposure", "Household proof for VRO inspection (carry to office only)"],
+            "te": ["ఎగిరిపోయిన రేకులు/పెంకులు మరియు ఇంట్లో పడిన వర్షపు నీటి ఫోటోలు", "VRO పరిశీలన కోసం నివాస ధృవీకరణ (కార్యాలయానికి మాత్రమే)"],
+            "hi": ["उड़ी हुई चादरों/टाइलों और अंदर पानी के नुकसान की फोटो", "VRO निरीक्षण हेतु निवास प्रमाण (केवल कार्यालय ले जाएं)"]
+          },
+          "citizen_steps": {
+            "en": ["Do not climb onto wet roofs during strong winds.", "Cover essentials and take safe ground-level photos.", "Report via Vaayu or call 1070 for tarpaulin/relief requests.", "Show photos during VRO field inspection."],
+            "te": ["బలమైన గాలుల్లో తడి పైకప్పు పైకి ఎక్కవద్దు.", "ముఖ్యమైన వస్తువులను కప్పి ఉంచి, కింద నుండే సురక్షితంగా ఫోటోలు తీయండి.", "టార్పాలిన్/సహాయం కోసం Vaayu లో నమోదు చేసి 1070 కి కాల్ చేయండి.", "VRO పరిశీలనలో ఫోటోలను చూపించండి."],
+            "hi": ["तेज हवा में गीली छत पर न चढ़ें।", "जरूरी सामान ढकें और नीचे से सुरक्षित फोटो लें।", "तिरपाल/राहत के लिए Vaayu में दर्ज करें या 1070 पर कॉल करें।", "VRO निरीक्षण के समय फोटो दिखाएं।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / VRO — AP Revenue / Disaster Management", "te": "గ్రామ సచివాలయం / VRO — AP రెవెన్యూ / విపత్తు నిర్వహణ", "hi": "ग्राम सचिवालय / VRO — AP राजस्व / आपदा प्रबंधन"},
+          "helplines": ["1070", "112"],
+          "typical_process_timeline": {
+            "en": "Intake → VRO enumeration & temporary shelter/tarpaulin triage → Mandal/District sanction; timelines vary by district and AP GO.",
+            "te": "నమోదు → VRO పరిశీలన & తాత్కాలిక టార్పాలిన్ సహాయం → మండల/జిల్లా మంజూరు; గడువు జిల్లా మరియు AP GO బట్టి మారుతుంది.",
+            "hi": "रिपोर्ट दर्ज → VRO सर्वेक्षण और अस्थायी सहायता → मंडल/जिला स्वीकृति; समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "Keep children away from sharp broken asbestos or metal sheets on the ground.", "te": "నేలపై పడిన పదునైన రేకులు లేదా సిమెంట్ ముక్కల నుండి పిల్లలను దూరంగా ఉంచండి.", "hi": "जमीन पर पड़ी नुकीली टूटी टिन/एस्बेस्टस चादरों से बच्चों को दूर रखें।"},
+          "auto_urgent": false,
+          "source": "APSDMA / SDRF Norms",
+          "verify": true
+        },
+        {
+          "id": "severe_collapse",
+          "title": {"en": "Severe damage or total collapse", "te": "తీవ్ర నష్టం లేదా పూర్తిగా కూలిపోవడం", "hi": "गंभीर क्षति या मकान पूरी तरह गिरना"},
+          "keywords": ["collapse", "collapsed", "fallen", "destroyed", "severe", "total loss", "కూలిపోయింది", "పడిపోయింది", "పూర్తిగా", "ढह", "गिर गया", "नष्ट"],
+          "govt_relief_type": {
+            "en": "You may be eligible for priority emergency shelter support and severe/fully damaged house relief under SDRF/State norms after official verification. Final eligibility, amount, and timeline depend on the active AP GO.",
+            "te": "అధికారిక పరిశీలన తర్వాత మీరు తక్షణ సహాయ శిబిరం మరియు పూర్తిగా కూలిన ఇంటి నష్ట సహాయానికి అర్హత ఉండవచ్చు. తుది అర్హత మరియు గడువు AP GO పై ఆధారపడి ఉంటాయి.",
+            "hi": "आधिकारिक सत्यापन के बाद आप तत्काल राहत शिविर सहायता और गंभीर/पूर्णतः क्षतिग्रस्त मकान राहत के लिए पात्र हो सकते हैं। अंतिम पात्रता, राशि और समय सीमा सक्रिय AP GO पर निर्भर करती है।"
+          },
+          "required_documents": {
+            "en": ["No documents needed to move to an emergency relief camp right now", "Later for VRO office verification: exterior safe-distance photos & household proof (carry to office only)"],
+            "te": ["తక్షణ సహాయ శిబిరానికి వెళ్ళడానికి పత్రాలు అవసరం లేదు", "తర్వాత VRO కార్యాలయానికి: సురక్షిత దూరం నుండి తీసిన ఫోటోలు & నివాస ధృవీకరణ"],
+            "hi": ["तुरंत राहत शिविर में जाने के लिए कोई दस्तावेज जरूरी नहीं", "बाद में VRO कार्यालय के लिए: सुरक्षित दूरी से ली गई फोटो और निवास प्रमाण"]
+          },
+          "citizen_steps": {
+            "en": ["Evacuate immediately and call 112 / 108 if anyone is trapped or injured.", "Move to the nearest cyclone shelter (check Vaayu's Offline Shelter Finder).", "Report in Vaayu — flagged URGENT automatically.", "Cooperate with Revenue/SDRF enumeration team after the area is declared safe."],
+            "te": ["వెంటనే బయటకు రండి; ఎవరైనా చిక్కుకుంటే 112 / 108 కి కాల్ చేయండి.", "సమీప తుఫాను శిబిరానికి వెళ్ళండి (Vaayu ఆఫ్‌లైన్ షెల్టర్ ఫైండర్ చూడండి).", "Vaayu లో నమోదు చేయండి — ఇది తక్షణమే URGENT గా గుర్తించబడుతుంది.", "సురక్షితంగా ఉన్నప్పుడు రెవెన్యూ/SDRF బృందం పరిశీలనకు సహకరించండి."],
+            "hi": ["तुरंत सुरक्षित बाहर निकलें; कोई फंसा हो तो 112 / 108 पर कॉल करें।", "निकटतम चक्रवात आश्रय में जाएं (Vaayu ऑफ़लाइन शेल्टर फ़ाइंडर देखें)।", "Vaayu में दर्ज करें — यह अपने आप URGENT चिह्नित होगा।", "सुरक्षित होने के बाद राजस्व/SDRF सर्वेक्षण टीम का सहयोग करें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / VRO / Tahsildar / District Collectorate — AP Revenue & APSDMA", "te": "గ్రామ సచివాలయం / VRO / తహశీల్దార్ / కలెక్టరేట్ — AP రెవెన్యూ & APSDMA", "hi": "ग्राम सचिवालय / VRO / तहसीलदार / कलेक्टरेट — AP राजस्व एवं APSDMA"},
+          "helplines": ["112", "108", "1070", "1800-425-0101"],
+          "typical_process_timeline": {
+            "en": "Immediate rescue/shelter triage → Urgent Revenue/Tahsildar spot panchanama → District sanction; exact timelines vary by district and AP GO.",
+            "te": "తక్షణ రక్షణ/శిబిరం → అత్యవసర రెవెన్యూ/తహశీల్దార్ పంచనామా → జిల్లా మంజూరు; గడువు జిల్లా మరియు AP GO బట్టి మారుతుంది.",
+            "hi": "तुरंत बचाव/आश्रय → अत्यावश्यक राजस्व/तहसीलदार पंचनामा → जिला स्वीकृति; समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "Do NOT re-enter a collapsed or cracking house for belongings — risk of secondary collapse and live wires.", "te": "వస్తువుల కోసం కూలిపోయిన లేదా పగుళ్లు ఉన్న ఇంట్లోకి మళ్ళీ వెళ్ళవద్దు.", "hi": "सामान के लिए ढह चुके या चटकते मकान में दोबारा प्रवेश बिल्कुल न करें।"},
+          "auto_urgent": true,
+          "source": "APSDMA / SDRF Norms / AP Revenue Dept.",
+          "verify": true
+        }
+      ]
+    },
+    "health_relief": {
+      "labels": {"en": "Health & Relief", "te": "ఆరోగ్యం మరియు సహాయం", "hi": "स्वास्थ्य और राहत", "hi_verify": true},
+      "aliases": {
+        "en": ["health", "medical", "relief", "hospital", "medicine", "food", "injury", "doctor", "shelter"],
+        "te": ["ఆరోగ్యం", "వైద్యం", "మందులు", "ఆహారం", "సహాయం", "గాయం"],
+        "hi": ["स्वास्थ्य", "इलाज", "दवाई", "भोजन", "राहत"]
+      },
+      "urgent_default": true,
+      "address_questions": {
+        "house_no": {"en": "What is your house number or camp name?", "te": "మీ ఇంటి నంబర్ లేదా శిబిరం పేరు ఏమిటి?", "hi": "आपका मकान नंबर या राहत शिविर का नाम क्या है?", "hi_verify": true},
+        "area_locality": {"en": "What is your area or landmark?", "te": "మీ ప్రాంతం లేదా ల్యాండ్‌మార్క్ ఏమిటి?", "hi": "आपका इलाका या कोई पहचान चिह्न क्या है?", "hi_verify": true},
+        "village_mandal": {"en": "Which village or mandal are you in right now?", "te": "మీరు ఇప్పుడు ఏ గ్రామం లేదా మండలంలో ఉన్నారు?", "hi": "आप इस समय किस गांव या मंडल में हैं?", "hi_verify": true}
+      },
+      "damage_questions": [
+        {"field": "damage_details", "en": "Do you need medical help, medicines, food, or shelter?", "te": "మీకు వైద్య సహాయం, మందులు, ఆహారం లేదా ఆశ్రయం అవసరమా?", "hi": "क्या आपको चिकित्सा सहायता, दवाइयां, भोजन या आश्रय की जरूरत है?", "hi_verify": true},
+        {"field": "affected_area", "en": "How many people are affected?", "te": "ఎంతమంది ప్రభావితమయ్యారు?", "hi": "कितने लोग प्रभावित हैं?", "hi_verify": true}
+      ],
+      "relief_guidance": {
+        "eligibility_note": {
+          "en": "You may be eligible for emergency health and relief support from local officials.",
+          "te": "స్థానిక అధికారుల ద్వారా అత్యవసర ఆరోగ్య మరియు సహాయ సేవలకు మీరు అర్హత ఉండవచ్చు.",
+          "hi": "स्थानीय अधिकारियों से आपातकालीन स्वास्थ्य और राहत सहायता के लिए आप पात्र हो सकते हैं।",
+          "hi_verify": true
+        },
+        "office": "Village Secretariat / VRO",
+        "helplines": ["108", "112", "1070", "104"],
+        "documents_owner": [
+          "No documents required for immediate emergency health or shelter help"
+        ],
+        "immediate_action": {
+          "en": "For immediate danger or medical emergencies, call 108 (ambulance), 112, or 1070 right now. Call 104 for medical advice. State only the help needed — do not upload patient photos or medical records.",
+          "te": "తక్షణ ప్రమాదం లేదా వైద్య అత్యవసర పరిస్థితిలో వెంటనే 108 (అంబులెన్స్), 112 లేదా 1070 కి కాల్ చేయండి. వైద్య సలహా కోసం 104 కి కాల్ చేయండి. అవసరమైన సహాయం మాత్రమే చెప్పండి — రోగుల ఫోటోలు లేదా మెడికల్ రికార్డులు అప్‌లోడ్ చేయవద్దు.",
+          "hi": "तुरंत खतरे या चिकित्सा आपात स्थिति में अभी 108 (एम्बुलेंस), 112 या 1070 पर कॉल करें। चिकित्सा सलाह के लिए 104 पर कॉल करें। केवल आवश्यक मदद बताएं — मरीज की फोटो या मेडिकल रिकॉर्ड अपलोड न करें।",
+          "hi_verify": true
+        }
+      },
+      "sub_cases": [
+        {
+          "id": "medical_emergency",
+          "title": {"en": "Injury / urgent medical emergency", "te": "గాయం / అత్యవసర వైద్య సహాయం", "hi": "चोट / अत्यावश्यक चिकित्सा सहायता"},
+          "keywords": ["injury", "injured", "ambulance", "bleeding", "snakebite", "emergency", "accident", "doctor", "గాయం", "అంబులెన్స్", "రక్తస్రావం", "పాము", "चोट", "खून", "एम्बुलेंस", "आपात"],
+          "govt_relief_type": {
+            "en": "You may be eligible for immediate emergency rescue, ambulance dispatch, and stabilization care at government PHCs/hospitals with zero waiting for paperwork.",
+            "te": "ఎలాంటి పత్రాలు లేకుండానే తక్షణ రక్షణ, 108 అంబులెన్స్ మరియు ప్రభుత్వ ఆసుపత్రిలో అత్యవసర చికిత్సకు మీరు అర్హత ఉండవచ్చు.",
+            "hi": "बिना किसी कागजात के आप तुरंत बचाव, 108 एम्बुलेंस और सरकारी पीएचसी/अस्पताल में आपातकालीन उपचार के लिए पात्र हो सकते हैं।"
+          },
+          "required_documents": {
+            "en": ["None required for immediate emergency aid"],
+            "te": ["తక్షణ అత్యవసర వైద్య సహాయానికి ఎలాంటి పత్రాలు అవసరం లేదు"],
+            "hi": ["तुरंत आपातकालीन सहायता के लिए कोई दस्तावेज आवश्यक नहीं है"]
+          },
+          "citizen_steps": {
+            "en": ["Call 108 (ambulance) or 112 immediately.", "Share your exact village, landmark, or offline GPS coordinates.", "State only the immediate help needed — do not upload patient photos or medical records.", "Use Vaayu's Offline Shelter Finder to locate the nearest PHC."],
+            "te": ["వెంటనే 108 (అంబులెన్స్) లేదా 112 కి కాల్ చేయండి.", "మీ గ్రామం, ల్యాండ్‌మార్క్ లేదా ఆఫ్‌లైన్ GPS చెప్పండి.", "అవసరమైన సహాయం మాత్రమే చెప్పండి — రోగుల ఫోటోలు అప్‌లోడ్ చేయవద్దు.", "సమీప పీహెచ్‌సీ కోసం Vaayu ఆఫ్‌లైన్ షెల్టర్ ఫైండర్ చూడండి."],
+            "hi": ["तुरंत 108 (एम्बुलेंस) या 112 पर कॉल करें।", "अपना सटीक गांव, पहचान चिह्न या ऑफ़लाइन GPS बताएं।", "केवल आवश्यक मदद बताएं — मरीज की फोटो या मेडिकल रिकॉर्ड अपलोड न करें।", "निकटतम PHC के लिए Vaayu ऑफ़लाइन शेल्टर फ़ाइंडर देखें।"]
+          },
+          "office_and_dept": {"en": "Nearest PHC / Area Hospital / 108 Emergency Response — AP Dept. of Health, Medical & Family Welfare", "te": "సమీప పీహెచ్‌సీ / ఏరియా ఆసుపత్రి / 108 — AP వైద్య మరియు ఆరోగ్య శాఖ", "hi": "निकटतम PHC / क्षेत्र अस्पताल / 108 — AP स्वास्थ्य एवं परिवार कल्याण विभाग"},
+          "helplines": ["108", "112", "1070", "104"],
+          "typical_process_timeline": {
+            "en": "Immediate emergency dispatch → Stabilization at nearest PHC/hospital; exact response times depend on road access and weather conditions.",
+            "te": "తక్షణ అంబులెన్స్ సేవ → సమీప పీహెచ్‌సీ/ఆసుపత్రిలో చికిత్స; రహదారి మరియు వాతావరణ పరిస్థితులను బట్టి సమయం మారుతుంది.",
+            "hi": "तुरंत आपातकालीन सहायता → निकटतम PHC/अस्पताल में उपचार; सड़क व मौसम के अनुसार समय बदल सकता है।"
+          },
+          "safety_note": {"en": "Do not upload patient photos or medical records in this app — call 108 immediately for life-threatening injuries.", "te": "ఈ యాప్‌లో రోగుల ఫోటోలు లేదా మెడికల్ రికార్డులు అప్‌లోడ్ చేయవద్దు — వెంటనే 108 కి కాల్ చేయండి.", "hi": "इस ऐप में मरीज की फोटो या मेडिकल रिकॉर्ड अपलोड न करें — जानलेवा चोट में तुरंत 108 पर कॉल करें।"},
+          "auto_urgent": true,
+          "source": "AP Health Dept. / 108 & 104 Services / APSDMA",
+          "verify": false
+        },
+        {
+          "id": "medicine_chronic_care",
+          "title": {"en": "Medicine / chronic-care / maternal-care shortage", "te": "మందులు / దీర్ఘకాలిక వ్యాధులు / గర్భిణీ సంరక్షణ కొరత", "hi": "दवाई / पुरानी बीमारी / मातृत्व देखभाल की कमी"},
+          "keywords": ["medicine", "medicines", "tablet", "insulin", "pregnant", "maternal", "dialysis", "fever", "104", "మందులు", "గర్భిణీ", "షుగర్", "बीमार", "दवाई", "गर्भवती"],
+          "govt_relief_type": {
+            "en": "You may be eligible for emergency medicine support, health-camp care, or maternal/chronic-care referral through 104 and local PHCs.",
+            "te": "104 మరియు స్థానిక పీహెచ్‌సీల ద్వారా అత్యవసర మందులు, వైద్య శిబిరం లేదా గర్భిణీ/దీర్ఘకాలిక సంరక్షణకు మీరు అర్హత ఉండవచ్చు.",
+            "hi": "104 और स्थानीय PHC के माध्यम से आप आपातकालीन दवा, स्वास्थ्य शिविर या मातृत्व/पुरानी बीमारी सहायता के लिए पात्र हो सकते हैं।"
+          },
+          "required_documents": {
+            "en": ["None required for immediate emergency aid (carry existing prescription directly to PHC/doctor if safe, never upload here)"],
+            "te": ["తక్షణ అత్యవసర సహాయానికి ఎలాంటి పత్రాలు అవసరం లేదు (పాత ప్రిస్క్రిప్షన్ ఉంటే నేరుగా పీహెచ్‌సీకి తీసుకెళ్ళండి)"],
+            "hi": ["तुरंत सहायता के लिए कोई दस्तावेज जरूरी नहीं (पुराना पर्चा हो तो सीधे PHC ले जाएं, ऐप में अपलोड न करें)"]
+          },
+          "citizen_steps": {
+            "en": ["Call 104 for free medical advice and medicine availability.", "Alert your ANM / ASHA worker or Village Secretariat.", "If an urgent delivery or medical crisis arises, call 108 immediately.", "Log location need only in Vaayu (no personal medical records)."],
+            "te": ["ఉచిత వైద్య సలహా మరియు మందుల వివరాల కోసం 104 కి కాల్ చేయండి.", "మీ ANM / ఆశా కార్యకర్త లేదా గ్రామ సచివాలయానికి తెలియజేయండి.", "అత్యవసర పరిస్థితి అయితే వెంటనే 108 కి కాల్ చేయండి.", "Vaayu లో కేవలం ప్రాంతం మరియు సహాయం అవసరం మాత్రమే నమోదు చేయండి."],
+            "hi": ["निःशुल्क चिकित्सा सलाह व दवा जानकारी के लिए 104 पर कॉल करें।", "अपनी ANM / आशा कार्यकर्ता या ग्राम सचिवालय को सूचित करें।", "आपात स्थिति में तुरंत 108 पर कॉल करें।", "Vaayu में केवल लोकेशन व आवश्यकता दर्ज करें (मेडिकल रिकॉर्ड नहीं)।"]
+          },
+          "office_and_dept": {"en": "Local PHC / ANM / ASHA / 104 Health Helpline — AP Health, Medical & Family Welfare", "te": "స్థానిక పీహెచ్‌సీ / ANM / ఆశా / 104 — AP వైద్య మరియు ఆరోగ్య శాఖ", "hi": "स्थानीय PHC / ANM / आशा / 104 — AP स्वास्थ्य एवं परिवार कल्याण विभाग"},
+          "helplines": ["104", "108", "1070", "112"],
+          "typical_process_timeline": {
+            "en": "Immediate 104 triage → ANM/PHC outreach or emergency 108 transfer; timelines depend on local access and AP district health deployment.",
+            "te": "తక్షణ 104 సలహా → ANM/పీహెచ్‌సీ సహాయం లేదా 108 తరలింపు; స్థానిక పరిస్థితులను బట్టి సమయం మారుతుంది.",
+            "hi": "तुरंत 104 परामर्श → ANM/PHC सहायता या 108 सेवा; स्थानीय पहुंच के अनुसार समय निर्भर करता है।"
+          },
+          "safety_note": {"en": "Keep essential medicines dry and sealed in clean bags away from floodwater.", "te": "ముఖ్యమైన మందులను వరద నీరు తగలకుండా శుభ్రమైన కవర్లలో పొడిగా ఉంచండి.", "hi": "जरूरी दवाइयों को बाढ़ के पानी से बचाकर सूखे और साफ बैग में रखें।"},
+          "auto_urgent": true,
+          "source": "AP Health Dept. (104 / 108)",
+          "verify": true
+        },
+        {
+          "id": "food_shelter_camp",
+          "title": {"en": "Food / drinking water / relief-camp shelter need", "te": "ఆహారం / తాగునీరు / సహాయ శిబిరం ఆశ్రయం", "hi": "भोजन / पेयजल / राहत शिविर आश्रय"},
+          "keywords": ["food", "ration", "shelter", "camp", "water", "hungry", "blanket", "ఆహారం", "రేషన్", "శిబిరం", "ఆశ్రయం", "భోజనం", "भोजन", "राशन", "शिविर", "आश्रय"],
+          "govt_relief_type": {
+            "en": "You may be eligible for emergency cooked food, safe drinking water, and temporary cyclone relief-camp shelter coordinated by district authorities.",
+            "te": "జిల్లా అధికారుల ద్వారా అత్యవసర ఆహారం, సురక్షిత తాగునీరు మరియు తాత్కాలిక తుఫాను సహాయ శిబిర ఆశ్రయానికి మీరు అర్హత ఉండవచ్చు.",
+            "hi": "जिला प्रशासन द्वारा आप आपातकालीन भोजन, सुरक्षित पेयजल और अस्थायी राहत शिविर आश्रय के लिए पात्र हो सकते हैं।"
+          },
+          "required_documents": {
+            "en": ["None required for immediate emergency aid"],
+            "te": ["తక్షణ అత్యవసర సహాయానికి ఎలాంటి పత్రాలు అవసరం లేదు"],
+            "hi": ["तुरंत आपातकालीन सहायता के लिए कोई दस्तावेज आवश्यक नहीं है"]
+          },
+          "citizen_steps": {
+            "en": ["Call 1070 or 112 with your village/camp location and headcount.", "Check Vaayu's Offline Shelter Finder for the nearest cyclone shelter.", "Report via Vaayu stating only number of people needing food/shelter.", "Proceed safely to the nearest designated camp or Village Secretariat."],
+            "te": ["మీ గ్రామం మరియు ఎంతమంది ఉన్నారో తెలియజేస్తూ 1070 లేదా 112 కి కాల్ చేయండి.", "సమీప శిబిరం కోసం Vaayu ఆఫ్‌లైన్ షెల్టర్ ఫైండర్ చూడండి.", "ఆహారం/ఆశ్రయం అవసరమైన వారి సంఖ్య మాత్రమే Vaayu లో నమోదు చేయండి.", "సురక్షితంగా సమీప సహాయ శిబిరం లేదా గ్రామ సచివాలయానికి వెళ్ళండి."],
+            "hi": ["अपने गांव/स्थान और लोगों की संख्या बताकर 1070 या 112 पर कॉल करें।", "निकटतम आश्रय के लिए Vaayu ऑफ़लाइन शेल्टर फ़ाइंडर देखें।", "Vaayu में केवल आवश्यक लोगों की संख्या दर्ज करें।", "सुरक्षित रूप से निकटतम राहत शिविर या ग्राम सचिवालय पहुंचें।"]
+          },
+          "office_and_dept": {"en": "Nearest Relief Camp / Village Secretariat / Tahsildar — APSDMA & AP Civil Supplies/Revenue", "te": "సమీప సహాయ శిబిరం / గ్రామ సచివాలయం / తహశీల్దార్ — APSDMA & AP రెవెన్యూ", "hi": "निकटतम राहत शिविर / ग्राम सचिवालय / तहसीलदार — APSDMA व AP राजस्व"},
+          "helplines": ["1070", "112", "1800-425-0101"],
+          "typical_process_timeline": {
+            "en": "Immediate camp/control-room dispatch → Local relief ration/shelter allocation; timelines vary by district and active AP GO.",
+            "te": "తక్షణ కంట్రోల్ రూమ్ స్పందన → స్థానిక ఆహారం/ఆశ్రయ పంపిణీ; జిల్లా మరియు AP GO బట్టి సమయం మారుతుంది.",
+            "hi": "तुरंत कंट्रोल रूम समन्वय → स्थानीय भोजन/आश्रय वितरण; समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "Boil or chlorinate water before drinking and keep elderly/children together near relief coordinators.", "te": "తాగే ముందు నీటిని మరిగించండి మరియు వృద్ధులు, పిల్లలను శిబిరం అధికారుల దగ్గర ఉంచండి.", "hi": "पीने से पहले पानी उबालें और बुजुर्गों/बच्चों को शिविर समन्वयकों के पास रखें।"},
+          "auto_urgent": true,
+          "source": "APSDMA / AP Revenue Dept.",
+          "verify": false
+        }
+      ]
+    },
+    "aquaculture": {
+      "labels": {"en": "Aquaculture", "te": "ఆక్వాకల్చర్ (చెరువులు)", "hi": "एक्वाकल्चर (तालाब)", "hi_verify": true},
+      "aliases": {
+        "en": ["aquaculture", "pond", "ponds", "shrimp pond", "fish pond", "saline water"],
+        "te": ["ఆక్వాకల్చర్", "చెరువు", "చెరువులు", "ఉప్పునీరు"],
+        "hi": ["एक्वाकल्चर", "तालाब", "झींगा तालाब"]
+      },
+      "urgent_default": false,
+      "address_questions": {
+        "house_no": {"en": "What is your house or pond plot number?", "te": "మీ ఇంటి లేదా చెరువు నంబర్ ఏమిటి?", "hi": "आपका मकान या तालाब प्लॉट नंबर क्या है?", "hi_verify": true},
+        "area_locality": {"en": "What is your area or locality?", "te": "మీ ప్రాంతం పేరు ఏమిటి?", "hi": "आपके इलाके या जगह का नाम क्या है?", "hi_verify": true},
+        "village_mandal": {"en": "What is your village and mandal name?", "te": "మీ గ్రామం మరియు మండలం పేరు ఏమిటి?", "hi": "आपके गांव और मंडल का नाम क्या है?", "hi_verify": true}
+      },
+      "damage_questions": [
+        {"field": "damage_details", "en": "Was there pond flooding, bund breach, saline water, or stock loss?", "te": "చెరువు మునిగిందా, గట్లు తెగాయా, ఉప్పునీరు చేరిందా లేదా స్టాక్ పోయిందా?", "hi": "क्या तालाब में बाढ़ आई, मेड़ टूटी, खारा पानी घुसा या स्टॉक का नुकसान हुआ?", "hi_verify": true},
+        {"field": "affected_area", "en": "How many acres of ponds were affected?", "te": "ఎన్ని ఎకరాల చెరువులు దెబ్బతిన్నాయి?", "hi": "कितने एकड़ तालाब प्रभावित हुए हैं?", "hi_verify": true}
+      ],
+      "relief_guidance": {
+        "eligibility_note": {
+          "en": "You may be eligible for aquaculture cyclone relief after official verification.",
+          "te": "అధికారిక పరిశీలన తర్వాత ఆక్వాకల్చర్ తుఫాను సహాయానికి మీరు అర్హత ఉండవచ్చు.",
+          "hi": "आधिकारिक सत्यापन के बाद आप एक्वाकल्चर चक्रवात राहत के लिए पात्र हो सकते हैं।",
+          "hi_verify": true
+        },
+        "office": "Village Secretariat / VRO / District Fisheries Officer (DFO) — APSADA / CAA",
+        "helplines": ["1070", "155251"],
+        "documents_owner": [
+          {"text": "APSADA / CAA pond registration or registered lease record for official verification", "verify": true},
+          "Clear photos of breached bunds or flooded ponds"
+        ],
+        "immediate_action": {
+          "en": "Document bund and pond damage with photos and inform the Village Secretariat / VRO or DFO.",
+          "te": "తెగిన గట్లు మరియు మునిగిన చెరువుల ఫోటోలు తీసి గ్రామ సచివాలయం / వీఆర్ఓ లేదా డీఎఫ్ఓకు తెలియజేయండి.",
+          "hi": "टूटी मेड़ और बाढ़ प्रभावित तालाबों की फोटो लें और ग्राम सचिवालय / वीआरओ या डीएफओ को सूचित करें।",
+          "hi_verify": true
+        }
+      },
+      "sub_cases": [
+        {
+          "id": "pond_flooding_bund",
+          "title": {"en": "Pond flooding / bund breach / saline intrusion", "te": "చెరువు ముంపు / గట్టు తెగడం / ఉప్పునీరు చేరడం", "hi": "तालाब में बाढ़ / मेड़ टूटना / खारा पानी घुसना"},
+          "keywords": ["pond", "bund", "breach", "saline", "flood", "embankment", "చెరువు", "గట్టు", "ఉప్పునీరు", "మునిగింది", "तालाब", "मेड़", "खारा"],
+          "govt_relief_type": {
+            "en": "You may be eligible for aquaculture restoration/input relief after official Fisheries/APSADA verification. Final eligibility, amount, and timeline depend on the active AP GO.",
+            "te": "అధికారిక మత్స్యశాఖ/APSADA పరిశీలన తర్వాత మీరు ఆక్వాకల్చర్ పునరుద్ధరణ సహాయానికి అర్హత ఉండవచ్చు. తుది అర్హత మరియు గడువు AP GO పై ఆధారపడి ఉంటాయి.",
+            "hi": "आधिकारिक मत्स्य विभाग/APSADA सत्यापन के बाद आप एक्वाकल्चर पुनर्बहाली सहायता के लिए पात्र हो सकते हैं। अंतिम पात्रता, राशि और समय सीमा सक्रिय AP GO पर निर्भर करती है।"
+          },
+          "required_documents": {
+            "en": ["APSADA / CAA pond registration or registered lease record (carry to office only)", "Clear photos of breached bunds or flooded ponds with GPS if available"],
+            "te": ["APSADA / CAA చెరువు రిజిస్ట్రేషన్ లేదా రిజిస్టర్డ్ లీజు రికార్డు (కార్యాలయానికి మాత్రమే)", "తెగిన గట్లు లేదా మునిగిన చెరువుల GPS ఫోటోలు"],
+            "hi": ["APSADA / CAA तालाब पंजीकरण या पट्टा रिकॉर्ड (केवल कार्यालय ले जाएं)", "टूटी मेड़ या बाढ़ प्रभावित तालाबों की GPS फोटो"]
+          },
+          "citizen_steps": {
+            "en": ["Photograph bund breaches and overflow levels safely.", "Report via Vaayu and call 1070 / 155251.", "Notify your Village Secretariat / VRO and District Fisheries Officer (DFO).", "Cooperate during field measurement and water-level inspection."],
+            "te": ["తెగిన గట్లు మరియు నీటి స్థాయిని సురక్షితంగా ఫోటో తీయండి.", "Vaayu లో నమోదు చేసి 1070 / 155251 కి కాల్ చేయండి.", "గ్రామ సచివాలయం / VRO మరియు జిల్లా మత్స్యశాఖ అధికారి (DFO) కు తెలియజేయండి.", "క్షేత్ర కొలత మరియు పరిశీలన సమయంలో సహకరించండి."],
+            "hi": ["सुरक्षित रूप से टूटी मेड़ और जल स्तर की फोटो लें।", "Vaayu में दर्ज करें और 1070 / 155251 पर कॉल करें।", "ग्राम सचिवालय / VRO और जिला मत्स्य अधिकारी (DFO) को सूचित करें।", "स्थल निरीक्षण और माप के दौरान सहयोग करें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / VRO / District Fisheries Officer (DFO) — AP Fisheries Dept. / APSADA", "te": "గ్రామ సచివాలయం / VRO / జిల్లా మత్స్యశాఖ అధికారి (DFO) — AP మత్స్యశాఖ / APSADA", "hi": "ग्राम सचिवालय / VRO / जिला मत्स्य अधिकारी (DFO) — AP मत्स्य विभाग / APSADA"},
+          "helplines": ["1070", "155251", "1800-425-0101"],
+          "typical_process_timeline": {
+            "en": "Intake → DFO/VRO inspection & registration check → District sanction; timelines vary by district and active AP GO.",
+            "te": "నమోదు → DFO/VRO పరిశీలన & రిజిస్ట్రేషన్ తనిఖీ → జిల్లా మంజూరు; గడువు జిల్లా మరియు AP GO బట్టి మారుతుంది.",
+            "hi": "रिपोर्ट दर्ज → DFO/VRO निरीक्षण व पंजीकरण जांच → जिला स्वीकृति; समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "Do not walk on undercut wet pond bunds at night or near active overflow drains.", "te": "రాత్రి సమయంలో తడిసిన, బలహీనమైన చెరువు గట్లపై నడవవద్దు.", "hi": "रात में कटे हुए गीले तालाब की मेड़ पर या तेज नाले के पास न चलें।"},
+          "auto_urgent": false,
+          "source": "AP Department of Fisheries / APSADA / CAA",
+          "verify": true
+        },
+        {
+          "id": "stock_washout",
+          "title": {"en": "Shrimp / fish stock washout", "te": "రొయ్యలు / చేపల స్టాక్ కొట్టుకుపోవడం", "hi": "झींगा / मछली स्टॉक बह जाना"},
+          "keywords": ["shrimp", "prawn", "fish", "stock", "washout", "mortality", "రొయ్యలు", "చేపలు", "స్టాక్", "కొట్టుకుపోయింది", "झींगा", "मछली", "स्टॉक"],
+          "govt_relief_type": {
+            "en": "You may be eligible for stock-loss relief consideration subject to AP Fisheries/APSADA registration and official verification norms. No amount or date is guaranteed.",
+            "te": "AP మత్స్యశాఖ/APSADA రిజిస్ట్రేషన్ మరియు అధికారిక పరిశీలన నిబంధనలకు లోబడి స్టాక్ నష్ట సహాయానికి మీరు అర్హత ఉండవచ్చు. ఎలాంటి మొత్తం లేదా తేదీకి హామీ లేదు.",
+            "hi": "AP मत्स्य विभाग/APSADA पंजीकरण और आधिकारिक सत्यापन के अधीन आप स्टॉक नुकसान राहत के लिए पात्र हो सकते हैं। किसी राशि या तारीख की गारंटी नहीं है।"
+          },
+          "required_documents": {
+            "en": ["APSADA / CAA licence or pond registration record (carry to office only)", "Seed stocking bills / hatcheries receipts if available", "Photos of flooded pond and dead/washed-out stock"],
+            "te": ["APSADA / CAA లైసెన్స్ లేదా చెరువు రిజిస్ట్రేషన్ (కార్యాలయానికి మాత్రమే)", "అందుబాటులో ఉంటే సీడ్/హేచరీ బిల్లులు", "మునిగిన చెరువు మరియు స్టాక్ నష్ట ఫోటోలు"],
+            "hi": ["APSADA / CAA लाइसेंस या तालाब पंजीकरण (केवल कार्यालय ले जाएं)", "उपलब्ध होने पर बीज/हैचरी रसीदें", "बाढ़ प्रभावित तालाब और स्टॉक नुकसान की फोटो"]
+          },
+          "citizen_steps": {
+            "en": ["Document affected ponds and remaining stock immediately with photos.", "Report via Vaayu and inform 1070 / 155251.", "Visit the Village Secretariat / Fisheries Assistant / DFO with registration records.", "Wait for official panchanama before restocking or clearing if safe."],
+            "te": ["ప్రభావిత చెరువులు మరియు నష్టపోయిన స్టాక్ ఫోటోలను వెంటనే తీయండి.", "Vaayu లో నమోదు చేసి 1070 / 155251 కి తెలియజేయండి.", "రిజిస్ట్రేషన్ పత్రాలతో గ్రామ సచివాలయం / మత్స్యశాఖ అధికారి / DFO ను కలవండి.", "వీలైతే అధికారిక పంచనామా పూర్తయ్యే వరకు వేచి ఉండండి."],
+            "hi": ["प्रभावित तालाब और स्टॉक नुकसान की तुरंत फोटो लें।", "Vaayu में दर्ज करें और 1070 / 155251 पर सूचना दें।", "पंजीकरण कागजों के साथ ग्राम सचिवालय / मत्स्य सहायक / DFO से मिलें।", "सुरक्षित होने पर आधिकारिक पंचनामे तक इंतजार करें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / Fisheries Assistant / DFO — AP Department of Fisheries", "te": "గ్రామ సచివాలయం / మత్స్య సహాయకులు / DFO — AP మత్స్యశాఖ", "hi": "ग्राम सचिवालय / मत्स्य सहायक / DFO — AP मत्स्य विभाग"},
+          "helplines": ["1070", "155251"],
+          "typical_process_timeline": {
+            "en": "Intake → DFO/Fisheries Assistant field verification → District review & sanction; timelines vary by district and active AP GO.",
+            "te": "నమోదు → DFO/మత్స్య సహాయకుల పరిశీలన → జిల్లా సమీక్ష & మంజూరు; గడువు జిల్లా మరియు AP GO బట్టి మారుతుంది.",
+            "hi": "रिपोर्ट दर्ज → DFO/मत्स्य सहायक सत्यापन → जिला समीक्षा और स्वीकृति; समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "Avoid direct skin contact with spoiled floodwater; wash hands thoroughly after checking ponds.", "te": "కలుషిత వరద నీటిలో ఎక్కువ సేపు ఉండవద్దు; పరిశీలన తర్వాత చేతులు శుభ్రంగా కడుక్కోండి.", "hi": "दूषित बाढ़ के पानी के सीधे संपर्क से बचें; निरीक्षण के बाद हाथ अच्छे से धोएं।"},
+          "auto_urgent": false,
+          "source": "AP Department of Fisheries / APSADA",
+          "verify": true
+        },
+        {
+          "id": "aerator_equipment",
+          "title": {"en": "Aerator / generator / shed damage", "te": "ఏరేటర్ / జనరేటర్ / షెడ్ నష్టం", "hi": "एरेटर / जनरेटर / शेड नुकसान"},
+          "keywords": ["aerator", "generator", "transformer", "shed", "motor", "wiring", "ఏరేటర్", "జనరేటర్", "షెడ్", "మోటార్", "एरेटर", "जनरेटर", "शेड"],
+          "govt_relief_type": {
+            "en": "You may be eligible for aquaculture infrastructure damage review subject to active AP Fisheries/APSADA relief norms. No amount or date is guaranteed.",
+            "te": "సక్రియ AP మత్స్యశాఖ/APSADA నిబంధనలకు లోబడి ఏరేటర్/షెడ్ నష్ట సమీక్షకు మీరు అర్హత ఉండవచ్చు. ఎలాంటి మొత్తం లేదా తేదీకి హామీ లేదు.",
+            "hi": "सक्रिय AP मत्स्य विभाग/APSADA मानदंडों के अधीन आप एरेटर/शेड क्षति समीक्षा के लिए पात्र हो सकते हैं। किसी राशि या तारीख की गारंटी नहीं है।"
+          },
+          "required_documents": {
+            "en": ["APSADA / CAA registration or lease proof (carry to office only)", "Photos of damaged aerators, generators, or pond sheds", "Purchase/repair bills if available"],
+            "te": ["APSADA / CAA రిజిస్ట్రేషన్ లేదా లీజు ఆధారం (కార్యాలయానికి మాత్రమే)", "దెబ్బతిన్న ఏరేటర్లు, జనరేటర్లు లేదా షెడ్ ఫోటోలు", "అందుబాటులో ఉంటే కొనుగోలు/మరమ్మతు బిల్లులు"],
+            "hi": ["APSADA / CAA पंजीकरण या पट्टा प्रमाण (केवल कार्यालय ले जाएं)", "क्षतिग्रस्त एरेटर, जनरेटर या शेड की फोटो", "उपलब्ध होने पर खरीद/मरम्मत बिल"]
+          },
+          "citizen_steps": {
+            "en": ["Disconnect power before inspecting any wet aerator or generator.", "Take safe-distance photos of damaged equipment and fallen lines.", "Call 1912 if pond power poles/wires are down; report damage in Vaayu.", "Submit documents at your Village Secretariat / DFO office."],
+            "te": ["తడి ఏరేటర్ లేదా జనరేటర్‌ను తనిఖీ చేసే ముందు కరెంట్ డిస్‌కనెక్ట్ చేయండి.", "దెబ్బతిన్న పరికరాల ఫోటోలను సురక్షితంగా తీయండి.", "విద్యుత్ స్తంభాలు/వైర్లు పడితే 1912 కి కాల్ చేసి Vaayu లో నమోదు చేయండి.", "గ్రామ సచివాలయం / DFO కార్యాలయంలో పత్రాలు సమర్పించండి."],
+            "hi": ["भीगे एरेटर या जनरेटर को देखने से पहले बिजली काटें।", "क्षतिग्रस्त उपकरण की सुरक्षित फोटो लें।", "खंभे/तार गिरे हों तो 1912 पर कॉल करें; Vaayu में रिपोर्ट दर्ज करें।", "ग्राम सचिवालय / DFO कार्यालय में कागजात दिखाएं।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / DFO / APEPDCL (for poles) — AP Fisheries & Energy Depts.", "te": "గ్రామ సచివాలయం / DFO / APEPDCL — AP మత్స్య & విద్యుత్ శాఖలు", "hi": "ग्राम सचिवालय / DFO / APEPDCL — AP मत्स्य एवं ऊर्जा विभाग"},
+          "helplines": ["1912", "1070", "155251"],
+          "typical_process_timeline": {
+            "en": "Intake & hazard check → DFO inspection (plus DISCOM restoration if line fault) → Review per active AP GO.",
+            "te": "నమోదు & ప్రమాద తనిఖీ → DFO పరిశీలన → AP GO ప్రకారం సమీక్ష.",
+            "hi": "रिपोर्ट और सुरक्षा जांच → DFO निरीक्षण → सक्रिय AP GO के अनुसार समीक्षा।"
+          },
+          "safety_note": {"en": "Never touch submerged aerator motors or wet generator cables — risk of fatal electric shock.", "te": "నీటిలో మునిగిన ఏరేటర్ మోటార్లు లేదా తడి కేబుళ్లను ఎప్పుడూ తాకవద్దు.", "hi": "पानी में डूबे एरेटर मोटर या गीले जनरेटर तार को कभी न छुएं।"},
+          "auto_urgent": false,
+          "source": "AP Department of Fisheries / APEPDCL",
+          "verify": true
+        }
+      ]
+    },
+    "fisheries": {
+      "labels": {"en": "Fisheries", "te": "మత్స్యకారులు (పడవలు, వలలు)", "hi": "मत्स्य पालन (नाव व जाल)", "hi_verify": true},
+      "aliases": {
+        "en": ["fisheries", "boat", "boats", "net", "nets", "fisherman", "fishermen", "harbour", "harbor"],
+        "te": ["మత్స్యకారులు", "మత్స్యకారుడు", "పడవ", "వలలు", "హార్బర్"],
+        "hi": ["मत्स्य", "नाव", "जाल", "मछुआरे"]
+      },
+      "urgent_default": false,
+      "address_questions": {
+        "house_no": {"en": "What is your house or berth number?", "te": "మీ ఇంటి లేదా బెర్త్ నంబర్ ఏమిటి?", "hi": "आपका मकान या बर्थ नंबर क्या है?", "hi_verify": true},
+        "area_locality": {"en": "What is your harbour or coastal locality?", "te": "మీ తీర ప్రాంతం లేదా హార్బర్ పేరు ఏమిటి?", "hi": "आपका हार्बर या तटीय इलाका कौन सा है?", "hi_verify": true},
+        "village_mandal": {"en": "What is your village and mandal name?", "te": "మీ గ్రామం మరియు మండలం పేరు ఏమిటి?", "hi": "आपके गांव और मंडल का नाम क्या है?", "hi_verify": true}
+      },
+      "damage_questions": [
+        {"field": "damage_details", "en": "Were boats or nets damaged or lost?", "te": "పడవలు లేదా వలలు దెబ్బతిన్నాయా లేదా పోయాయా?", "hi": "क्या नावें या जाल क्षतिग्रस्त हुए हैं या खो गए हैं?", "hi_verify": true},
+        {"field": "affected_area", "en": "How many boats or nets were affected?", "te": "ఎన్ని పడవలు లేదా వలలు నష్టపోయాయి?", "hi": "कितनी नावें या जाल प्रभावित हुए हैं?", "hi_verify": true}
+      ],
+      "relief_guidance": {
+        "eligibility_note": {
+          "en": "You may be eligible for boat and net relief assistance after official verification.",
+          "te": "అధికారిక పరిశీలన తర్వాత పడవలు మరియు వలల సహాయానికి మీరు అర్హత ఉండవచ్చు.",
+          "hi": "आधिकारिक सत्यापन के बाद आप नाव और जाल राहत सहायता के लिए पात्र हो सकते हैं।",
+          "hi_verify": true
+        },
+        "office": "Village Secretariat / VRO / District Fisheries Officer (DFO)",
+        "helplines": ["1070", "155251"],
+        "documents_owner": [
+          {"text": "ReALCraft / Merchant Shipping Act vessel registration, AP Marine Fishing Regulation Act 1995 licence, and Marine Fisher ID (for official inspection only)", "verify": true},
+          "Photos of damaged boats or nets"
+        ],
+        "immediate_action": {
+          "en": "Report boat and net loss at your Village Secretariat / VRO or DFO with photos.",
+          "te": "పడవలు మరియు వలల నష్టాన్ని ఫోటోలతో మీ గ్రామ సచివాలయం / వీఆర్ఓ లేదా డీఎఫ్ఓకు నివేదించండి.",
+          "hi": "नाव और जाल के नुकसान की रिपोर्ट फोटो सहित ग्राम सचिवालय / वीआरओ या डीएफओ को दें।",
+          "hi_verify": true
+        }
+      },
+      "sub_cases": [
+        {
+          "id": "boat_damage",
+          "title": {"en": "Fishing boat damage (partial or total)", "te": "చేపల పడవ నష్టం (పాక్షిక లేదా పూర్తి)", "hi": "मछली पकड़ने की नाव क्षति (आंशिक या पूर्ण)"},
+          "keywords": ["boat", "boats", "vessel", "craft", "hull", "craft", "పడవ", "బోటు", "నావ", "नाव", "बोट"],
+          "govt_relief_type": {
+            "en": "You may be eligible for partial or total fishing-boat damage assistance under SDRF/AP Fisheries norms after official verification. Final eligibility, amount, and timeline depend on the active AP GO.",
+            "te": "అధికారిక పరిశీలన తర్వాత SDRF/AP మత్స్యశాఖ నిబంధనల ప్రకారం పాక్షిక లేదా పూర్తి పడవ నష్ట సహాయానికి మీరు అర్హత ఉండవచ్చు. తుది అర్హత మరియు గడువు AP GO పై ఆధారపడి ఉంటాయి.",
+            "hi": "आधिकारिक सत्यापन के बाद SDRF/AP मत्स्य मानदंडों के तहत आप आंशिक या पूर्ण नाव क्षति राहत के लिए पात्र हो सकते हैं। अंतिम पात्रता, राशि और समय सीमा सक्रिय AP GO पर निर्भर करती है।"
+          },
+          "required_documents": {
+            "en": ["ReALCraft / Merchant Shipping Act vessel registration & AP Marine Fishing Regulation Act 1995 licence (carry to office only)", "Marine Fisher ID for official inspection", "Clear photos of boat registration number and hull damage"],
+            "te": ["ReALCraft / నౌక రిజిస్ట్రేషన్ & AP మెరైన్ ఫిషింగ్ రెగ్యులేషన్ యాక్ట్ 1995 లైసెన్స్ (కార్యాలయానికి మాత్రమే)", "మెరైన్ ఫిషర్ ID", "పడవ నంబర్ మరియు నష్టం ఫోటోలు"],
+            "hi": ["ReALCraft / नाव पंजीकरण और AP मरीन फिशिंग रेगुलेशन एक्ट 1995 लाइसेंस (केवल कार्यालय ले जाएं)", "मरीन फिशर ID", "नाव संख्या और क्षति की स्पष्ट फोटो"]
+          },
+          "citizen_steps": {
+            "en": ["Keep safe photos showing the vessel number and damaged area.", "Do not launch damaged boats into rough sea.", "Report via Vaayu and call 1070 / 155251.", "Submit verification copies at your Village Secretariat / DFO office."],
+            "te": ["పడవ నంబర్ మరియు నష్టం స్పష్టంగా కనిపించే ఫోటోలు తీయండి.", "దెబ్బతిన్న పడవను సముద్రంలోకి తీసుకెళ్ళవద్దు.", "Vaayu లో నమోదు చేసి 1070 / 155251 కి కాల్ చేయండి.", "గ్రామ సచివాలయం / DFO కార్యాలయంలో ధృవీకరణ పత్రాలు ఇవ్వండి."],
+            "hi": ["नाव नंबर और क्षति दिखाने वाली स्पष्ट फोटो लें।", "क्षतिग्रस्त नाव को अशांत समुद्र में न ले जाएं।", "Vaayu में दर्ज करें और 1070 / 155251 पर कॉल करें।", "ग्राम सचिवालय / DFO कार्यालय में सत्यापन प्रतियां दें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / VRO / District Fisheries Officer (DFO) — AP Department of Fisheries", "te": "గ్రామ సచివాలయం / VRO / జిల్లా మత్స్యశాఖ అధికారి (DFO) — AP మత్స్యశాఖ", "hi": "ग्राम सचिवालय / VRO / जिला मत्स्य अधिकारी (DFO) — AP मत्स्य विभाग"},
+          "helplines": ["1070", "155251", "112"],
+          "typical_process_timeline": {
+            "en": "Intake → DFO/Marine Police verification & panchanama → District sanction; exact timelines vary by district and active AP GO.",
+            "te": "నమోదు → DFO/మెరైన్ తనిఖీ & పంచనామా → జిల్లా మంజూరు; గడువు జిల్లా మరియు AP GO బట్టి మారుతుంది.",
+            "hi": "रिपोर्ट दर्ज → DFO/मरीन सत्यापन और पंचनामा → जिला स्वीकृति; समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "Follow official cyclone sea-entry warnings and never venture out until Coast Guard/APSDMA clears navigation.", "te": "తుఫాను సమయంలో సముద్రంలోకి వెళ్ళవద్దనే అధికారిక హెచ్చరికలను పాటించండి.", "hi": "चक्रवात के दौरान समुद्र में न जाने की सरकारी चेतावनी का सख्ती से पालन करें।"},
+          "auto_urgent": false,
+          "source": "AP Dept. of Fisheries (ReALCraft / AP Marine Fishing Regulation Act 1995)",
+          "verify": true
+        },
+        {
+          "id": "engine_damage",
+          "title": {"en": "Boat engine / OBM damage", "te": "పడవ ఇంజిన్ / OBM నష్టం", "hi": "नाव इंजन / OBM क्षति"},
+          "keywords": ["engine", "obm", "outboard", "motor", "propeller", "ఇంజిన్", "మోటార్", "ఓబీఎం", "इंजन", "मोटर"],
+          "govt_relief_type": {
+            "en": "You may be eligible for engine/OBM repair or replacement assistance review under active AP Fisheries/SDRF norms after official inspection. No amount or date is guaranteed.",
+            "te": "అధికారిక పరిశీలన తర్వాత సక్రియ AP మత్స్యశాఖ/SDRF నిబంధనల ప్రకారం ఇంజిన్/OBM నష్ట సహాయ సమీక్షకు మీరు అర్హత ఉండవచ్చు. ఎలాంటి మొత్తం లేదా తేదీకి హామీ లేదు.",
+            "hi": "आधिकारिक निरीक्षण के बाद सक्रिय AP मत्स्य/SDRF मानदंडों के तहत आप इंजन/OBM क्षति सहायता समीक्षा के लिए पात्र हो सकते हैं। किसी राशि या तारीख की गारंटी नहीं है।"
+          },
+          "required_documents": {
+            "en": ["Vessel registration & Marine Fishing Licence showing OBM details (carry to office only)", "Photos of damaged engine serial plate / submerged engine", "Marine Fisher ID & workshop estimate if requested by DFO"],
+            "te": ["OBM వివరాలతో కూడిన పడవ రిజిస్ట్రేషన్ & మెరైన్ ఫిషింగ్ లైసెన్స్ (కార్యాలయానికి మాత్రమే)", "దెబ్బతిన్న ఇంజిన్/సీరియల్ ప్లేట్ ఫోటోలు", "మెరైన్ ఫిషర్ ID & DFO కోరితే వర్క్‌షాప్ అంచనా"],
+            "hi": ["OBM विवरण सहित नाव पंजीकरण व लाइसेंस (केवल कार्यालय ले जाएं)", "क्षतिग्रस्त इंजन/सीरियल प्लेट की फोटो", "मरीन फिशर ID और मांगने पर मरम्मत अनुमान"]
+          },
+          "citizen_steps": {
+            "en": ["Do not crank a seawater-submerged engine before rinsing/mechanic inspection.", "Photograph engine number and storm damage.", "Report via Vaayu and call 1070 / 155251.", "Present documents to your DFO / Fisheries Assistant."],
+            "te": ["ఉప్పునీటిలో మునిగిన ఇంజిన్‌ను మెకానిక్ తనిఖీకి ముందు స్టార్ట్ చేయవద్దు.", "ఇంజిన్ నంబర్ మరియు నష్టం ఫోటోలు తీయండి.", "Vaayu లో నమోదు చేసి 1070 / 155251 కి కాల్ చేయండి.", "DFO / మత్స్య సహాయకులకు పత్రాలు చూపించండి."],
+            "hi": ["खारे पानी में डूबे इंजन को मैकेनिक जांच से पहले चालू न करें।", "इंजन नंबर और क्षति की फोटो लें।", "Vaayu में दर्ज करें और 1070 / 155251 पर कॉल करें।", "DFO / मत्स्य सहायक को कागजात दिखाएं।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / Fisheries Assistant / District Fisheries Officer (DFO)", "te": "గ్రామ సచివాలయం / మత్స్య సహాయకులు / జిల్లా మత్స్యశాఖ అధికారి (DFO)", "hi": "ग्राम सचिवालय / मत्स्य सहायक / जिला मत्स्य अधिकारी (DFO)"},
+          "helplines": ["1070", "155251"],
+          "typical_process_timeline": {
+            "en": "Intake → DFO mechanical/field verification → District sanction; exact timelines vary by district and active AP GO.",
+            "te": "నమోదు → DFO పరిశీలన → జిల్లా మంజూరు; గడువు జిల్లా మరియు AP GO బట్టి మారుతుంది.",
+            "hi": "रिपोर्ट दर्ज → DFO सत्यापन → जिला स्वीकृति; समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "Store leaking fuel drums safely away from sparks and open flames.", "te": "లీకయ్యే ఇంధన డబ్బాలను మంటలు మరియు స్పార్క్‌లకు దూరంగా ఉంచండి.", "hi": "लीक हो रहे ईंधन के ड्रम को आग और चिंगारी से दूर रखें।"},
+          "auto_urgent": false,
+          "source": "AP Department of Fisheries",
+          "verify": true
+        },
+        {
+          "id": "net_loss",
+          "title": {"en": "Fishing net loss (registered & unregistered paths)", "te": "చేపల వలల నష్టం (రిజిస్టర్డ్ & నాన్-రిజిస్టర్డ్)", "hi": "मछली पकड़ने के जाल का नुकसान (पंजीकृत व अपंजीकृत)"},
+          "keywords": ["net", "nets", "gear", "twine", "lost net", "unregistered", "వల", "వలలు", "జాల", "जाल", "खो गया"],
+          "govt_relief_type": {
+            "en": "You may be eligible for fishing-gear/net loss relief after official verification. Registered fishers are verified via Fisher ID/licence; unregistered traditional fishers may request local VRO/DFO field verification subject to active AP GO norms.",
+            "te": "అధికారిక పరిశీలన తర్వాత మీరు వలల నష్ట సహాయానికి అర్హత ఉండవచ్చు. రిజిస్టర్డ్ మత్స్యకారులు ఫిషర్ ID ద్వారా, రిజిస్టర్ కాని వారు VRO/DFO స్థానిక ధృవీకరణ ద్వారా పరిశీలన కోరవచ్చు (AP GO ప్రకారం).",
+            "hi": "आधिकारिक सत्यापन के बाद आप जाल नुकसान राहत के लिए पात्र हो सकते हैं। पंजीकृत मछुआरों का सत्यापन फिशर ID से तथा अपंजीकृत मछुआरों का स्थानीय VRO/DFO निरीक्षण से सक्रिय AP GO के अनुसार हो सकता है।"
+          },
+          "required_documents": {
+            "en": ["Registered: Marine Fisher ID / ReALCraft registration (carry to office only)", "Unregistered: Local VRO / Fisheries Assistant spot panchanama & community verification (confirm locally with DFO)", "Photos of torn nets or empty jetty berth"],
+            "te": ["రిజిస్టర్డ్: మెరైన్ ఫిషర్ ID / ReALCraft రిజిస్ట్రేషన్ (కార్యాలయానికి మాత్రమే)", "రిజిస్టర్ కానివారు: స్థానిక VRO / మత్స్య సహాయకుల పంచనామా (DFO వద్ద నిర్ధారించుకోండి)", "చిరిగిన వలల ఫోటోలు"],
+            "hi": ["पंजीकृत: मरीन फिशर ID / ReALCraft पंजीकरण (केवल कार्यालय ले जाएं)", "अपंजीकृत: स्थानीय VRO / मत्स्य सहायक पंचनामा (DFO से पुष्टि करें)", "फटे हुए जाल की फोटो"]
+          },
+          "citizen_steps": {
+            "en": ["Photograph any remaining torn nets safely.", "Report net type/count via Vaayu and call 1070 / 155251.", "Visit your Village Secretariat / Fisheries Assistant / DFO (registered or local verification path).", "Cooperate during coastal enumeration."],
+            "te": ["చిరిగిన వలల ఫోటోలను సురక్షితంగా తీయండి.", "వలల రకం/సంఖ్యను Vaayu లో నమోదు చేసి 1070 / 155251 కి కాల్ చేయండి.", "గ్రామ సచివాలయం / మత్స్య సహాయకులు / DFO ను సంప్రదించండి.", "తీరప్రాంత పరిశీలనలో సహకరించండి."],
+            "hi": ["बचे हुए फटे जाल की फोटो लें।", "जाल का प्रकार/संख्या Vaayu में दर्ज करें और 1070 / 155251 पर कॉल करें।", "ग्राम सचिवालय / मत्स्य सहायक / DFO से संपर्क करें।", "तटीय सर्वेक्षण में सहयोग करें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / Fisheries Assistant / District Fisheries Officer (DFO)", "te": "గ్రామ సచివాలయం / మత్స్య సహాయకులు / జిల్లా మత్స్యశాఖ అధికారి (DFO)", "hi": "ग्राम सचिवालय / मत्स्य सहायक / जिला मत्स्य अधिकारी (DFO)"},
+          "helplines": ["1070", "155251"],
+          "typical_process_timeline": {
+            "en": "Intake → DFO/VRO enumeration (ID check or local panchanama) → District sanction; timelines vary by district and active AP GO.",
+            "te": "నమోదు → DFO/VRO పరిశీలన (ID లేదా స్థానిక పంచనామా) → జిల్లా మంజూరు; గడువు జిల్లా మరియు AP GO బట్టి మారుతుంది.",
+            "hi": "रिपोर्ट दर्ज → DFO/VRO सर्वेक्षण (ID या स्थानीय पंचनामा) → जिला स्वीकृति; समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "Avoid retrieving tangled nets from flooded creeks or submerged poles during high currents.", "te": "ఉధృత ప్రవాహంలో చిక్కుకున్న వలలను బయటకు తీసే ప్రయత్నం చేయవద్దు.", "hi": "तेज बहाव वाले नालों या खंभों में फंसे जाल निकालने की कोशिश न करें।"},
+          "auto_urgent": false,
+          "source": "AP Department of Fisheries / SDRF Norms",
+          "verify": true
+        }
+      ]
+    },
+    "livestock": {
+      "labels": {"en": "Livestock", "te": "పశుసంపద", "hi": "पशुधन", "hi_verify": true},
+      "aliases": {
+        "en": ["livestock", "cattle", "cow", "buffalo", "goat", "sheep", "poultry", "animal", "animals"],
+        "te": ["పశుసంపద", "పశువులు", "ఆవులు", "గేదెలు", "మేకలు", "కోళ్ళు"],
+        "hi": ["पशुधन", "मवेशी", "गाय", "भैंस", "बकरी", "मुर्गी"]
+      },
+      "urgent_default": false,
+      "address_questions": {
+        "house_no": {"en": "What is your house or shed number?", "te": "మీ ఇంటి లేదా షెడ్ నంబర్ ఏమిటి?", "hi": "आपका मकान या शेड नंबर क्या है?", "hi_verify": true},
+        "area_locality": {"en": "What is your area or street name?", "te": "మీ ప్రాంతం లేదా వీధి పేరు ఏమిటి?", "hi": "आपके इलाके या गली का नाम क्या है?", "hi_verify": true},
+        "village_mandal": {"en": "What is your village and mandal name?", "te": "మీ గ్రామం మరియు మండలం పేరు ఏమిటి?", "hi": "आपके गांव और मंडल का नाम क्या है?", "hi_verify": true}
+      },
+      "damage_questions": [
+        {"field": "damage_details", "en": "Which animals or poultry were injured or lost?", "te": "ఏ పశువులు లేదా కోళ్ళు గాయపడ్డాయి లేదా చనిపోయాయి?", "hi": "कौन से पशु या मुर्गियां घायल हुई हैं या मरी हैं?", "hi_verify": true},
+        {"field": "affected_area", "en": "How many animals were affected?", "te": "ఎన్ని పశువులు ప్రభావితమయ్యాయి?", "hi": "कितने पशु प्रभावित हुए हैं?", "hi_verify": true}
+      ],
+      "relief_guidance": {
+        "eligibility_note": {
+          "en": "You may be eligible for livestock loss assistance after official veterinary verification.",
+          "te": "అధికారిక పశువైద్య పరిశీలన తర్వాత పశునష్ట సహాయానికి మీరు అర్హత ఉండవచ్చు.",
+          "hi": "आधिकारिक पशु चिकित्सा सत्यापन के बाद आप पशुधन नुकसान सहायता के लिए पात्र हो सकते हैं।",
+          "hi_verify": true
+        },
+        "office": "Village Secretariat / VRO & Veterinary Assistant Surgeon (VAS)",
+        "helplines": ["1070", "155251"],
+        "documents_owner": [
+          "Photos of affected livestock or shed damage",
+          {"text": "Post-mortem certificate (VAS), spot panchanama, and ear-tag number if tagged", "verify": true}
+        ],
+        "immediate_action": {
+          "en": "Inform your Village Secretariat / VRO and Veterinary Assistant Surgeon (VAS) immediately.",
+          "te": "వెంటనే మీ గ్రామ సచివాలయం / వీఆర్ఓ మరియు పశువైద్య సహాయ శస్త్రచికిత్సకులకు (VAS) తెలియజేయండి.",
+          "hi": "तुरंत अपने ग्राम सचिवालय / वीआरओ और पशु चिकित्सा सहायक सर्जन (VAS) को सूचित करें।",
+          "hi_verify": true
+        }
+      },
+      "sub_cases": [
+        {
+          "id": "milch_animal_loss",
+          "title": {"en": "Loss / injury of milch animals (cow / buffalo)", "te": "పాడి పశువుల నష్టం / గాయం (ఆవు / గేదె)", "hi": "दुधारू पशु हानि / चोट (गाय / भैंस)"},
+          "keywords": ["cow", "buffalo", "milch", "cattle", "calf", "ఆవు", "గేదె", "పాడి", "పశువు", "గాయం", "गाय", "भैंस", "दुधारू", "मवेशी"],
+          "govt_relief_type": {
+            "en": "You may be eligible for milch-animal loss assistance under SDRF/State Animal Husbandry norms after official VAS post-mortem/panchanama verification. Final eligibility, amount, and timeline depend on the active AP GO.",
+            "te": "అధికారిక VAS పోస్ట్‌మార్టం/పంచనామా ధృవీకరణ తర్వాత SDRF/పశుసంవర్ధక శాఖ నిబంధనల ప్రకారం పాడి పశునష్ట సహాయానికి మీరు అర్హత ఉండవచ్చు. తుది అర్హత మరియు గడువు AP GO పై ఆధారపడి ఉంటాయి.",
+            "hi": "आधिकारिक VAS पोस्ट-मार्टम/पंचनामा सत्यापन के बाद SDRF/पशुपालन मानदंडों के तहत आप दुधारू पशु हानि राहत के लिए पात्र हो सकते हैं। अंतिम पात्रता, राशि और समय सीमा सक्रिय AP GO पर निर्भर करती है।"
+          },
+          "required_documents": {
+            "en": ["Post-mortem certificate from Veterinary Assistant Surgeon (VAS) & spot panchanama (carry to office only)", "Ear-tag number if animal is tagged", "Clear photos of affected animal before safe disposal"],
+            "te": ["పశువైద్య సహాయ సర్జన్ (VAS) పోస్ట్‌మార్టం సర్టిఫికెట్ & పంచనామా (కార్యాలయానికి మాత్రమే)", "చెవి ట్యాగ్ నంబర్ (ఉంటే)", "భద్రమైన ఖననం కంటే ముందు తీసిన ఫోటోలు"],
+            "hi": ["पशु चिकित्सा सहायक सर्जन (VAS) पोस्ट-मार्टम प्रमाण पत्र और पंचनामा (केवल कार्यालय ले जाएं)", "ईयर-टैग नंबर (यदि लगा हो)", "सुरक्षित निपटान से पहले ली गई फोटो"]
+          },
+          "citizen_steps": {
+            "en": ["Do NOT bury or dispose of carcass before VAS/VRO photo & post-mortem (if safe).", "Call 1070 / 155251 and submit your report in Vaayu.", "Notify your Veterinary Assistant Surgeon (VAS) and Village Secretariat immediately.", "Keep ear-tag details and photos ready for verification."],
+            "te": ["సురక్షితంగా ఉంటే VAS/VRO ఫోటో & పోస్ట్‌మార్టం పూర్తి అయ్యే వరకు ఖననం చేయవద్దు.", "1070 / 155251 కి కాల్ చేసి Vaayu లో నమోదు చేయండి.", "వెంటనే VAS మరియు గ్రామ సచివాలయానికి తెలియజేయండి.", "పరిశీలన కోసం చెవి ట్యాగ్ మరియు ఫోటోలను సిద్ధంగా ఉంచండి."],
+            "hi": ["सुरक्षित होने पर VAS/VRO फोटो व पोस्ट-मार्टम से पहले शव न दफनाएं।", "1070 / 155251 पर कॉल करें और Vaayu में रिपोर्ट दर्ज करें।", "तुरंत VAS और ग्राम सचिवालय को सूचित करें।", "सत्यापन के लिए ईयर-टैग और फोटो तैयार रखें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / VRO & Veterinary Assistant Surgeon (VAS) — AP Animal Husbandry Dept.", "te": "గ్రామ సచివాలయం / VRO & VAS — AP పశుసంవర్ధక శాఖ", "hi": "ग्राम सचिवालय / VRO एवं VAS — AP पशुपालन विभाग"},
+          "helplines": ["1070", "155251"],
+          "typical_process_timeline": {
+            "en": "Immediate VAS alert → Post-mortem & panchanama → AD(AH)/Collectorate sanction; timelines vary by district and active AP GO.",
+            "te": "తక్షణ VAS సమాచారం → పోస్ట్‌మార్టం & పంచనామా → AD(AH)/కలెక్టరేట్ మంజూరు; గడువు జిల్లా మరియు AP GO బట్టి మారుతుంది.",
+            "hi": "तुरंत VAS सूचना → पोस्ट-मार्टम और पंचनामा → AD(AH)/कलेक्टरेट स्वीकृति; समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "For injured animals, call VAS promptly; keep children away from carcasses to prevent disease spread.", "te": "గాయపడిన పశువులకు వెంటనే పశువైద్యుడిని పిలవండి; చనిపోయిన పశువుల దగ్గరకు పిల్లలను వెళ్ళనివ్వవద్దు.", "hi": "घायल पशुओं के लिए तुरंत VAS को बुलाएं; बीमारी से बचाव हेतु बच्चों को मृत पशुओं से दूर रखें।"},
+          "auto_urgent": false,
+          "source": "AP Department of Animal Husbandry / SDRF Norms",
+          "verify": true
+        },
+        {
+          "id": "small_ruminant_loss",
+          "title": {"en": "Loss of goats / sheep", "te": "మేకలు / గొర్రెల నష్టం", "hi": "बकरी / भेड़ हानि"},
+          "keywords": ["goat", "goats", "sheep", "lamb", "మేక", "మేకలు", "గొర్రె", "గొర్రెలు", "बकरी", "भेड़"],
+          "govt_relief_type": {
+            "en": "You may be eligible for small-ruminant loss assistance under SDRF/State Animal Husbandry norms after VAS/VRO verification. Final eligibility, amount, and timeline depend on the active AP GO.",
+            "te": "VAS/VRO పరిశీలన తర్వాత SDRF/పశుసంవర్ధక నిబంధనల ప్రకారం మేకలు/గొర్రెల నష్ట సహాయానికి మీరు అర్హత ఉండవచ్చు. తుది అర్హత మరియు గడువు AP GO పై ఆధారపడి ఉంటాయి.",
+            "hi": "VAS/VRO सत्यापन के बाद SDRF/पशुपालन मानदंडों के तहत आप बकरी/भेड़ हानि राहत के लिए पात्र हो सकते हैं। अंतिम पात्रता, राशि और समय सीमा सक्रिय AP GO पर निर्भर करती है।"
+          },
+          "required_documents": {
+            "en": ["VAS post-mortem / certification & spot panchanama (carry to office only)", "Clear photos showing affected count", "Ear-tag numbers if tagged"],
+            "te": ["VAS పోస్ట్‌మార్టం / ధృవీకరణ & పంచనామా (కార్యాలయానికి మాత్రమే)", "నష్టపోయిన సంఖ్య కనిపించే ఫోటోలు", "ట్యాగ్ ఉంటే నంబర్లు"],
+            "hi": ["VAS पोस्ट-मार्टम / प्रमाण पत्र और पंचनामा (केवल कार्यालय ले जाएं)", "प्रभावित संख्या दिखाने वाली फोटो", "टैग हो तो नंबर"]
+          },
+          "citizen_steps": {
+            "en": ["Keep safe photos of affected animals before disposal.", "Report via Vaayu and call 1070 / 155251.", "Alert your local VAS and Village Secretariat immediately.", "Follow vet guidance for surviving flock vaccination/shelter."],
+            "te": ["నష్టపోయిన జీవాల ఫోటోలను భద్రపరుచుకోండి.", "Vaayu లో నమోదు చేసి 1070 / 155251 కి కాల్ చేయండి.", "స్థానిక VAS మరియు గ్రామ సచివాలయానికి వెంటనే తెలియజేయండి.", "మిగిలిన జీవాల టీకాలు/రక్షణ కోసం పశువైద్య సలహా పాటించండి."],
+            "hi": ["निपटान से पहले प्रभावित पशुओं की सुरक्षित फोटो लें।", "Vaayu में दर्ज करें और 1070 / 155251 पर कॉल करें।", "स्थानीय VAS और ग्राम सचिवालय को तुरंत सूचित करें।", "बचे पशुओं के टीकाकरण/आश्रय के लिए पशु चिकित्सा सलाह मानें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / VRO & VAS — AP Animal Husbandry Dept.", "te": "గ్రామ సచివాలయం / VRO & VAS — AP పశుసంవర్ధక శాఖ", "hi": "ग्राम सचिवालय / VRO एवं VAS — AP पशुपालन विभाग"},
+          "helplines": ["1070", "155251"],
+          "typical_process_timeline": {
+            "en": "Intake → VAS verification & panchanama → AD(AH)/District sanction; exact timelines vary by district and active AP GO.",
+            "te": "నమోదు → VAS పరిశీలన & పంచనామా → AD(AH)/జిల్లా మంజూరు; గడువు జిల్లా మరియు AP GO బట్టి మారుతుంది.",
+            "hi": "रिपोर्ट दर्ज → VAS सत्यापन और पंचनामा → AD(AH)/जिला स्वीकृति; समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "Keep surviving goats/sheep on dry raised ground and provide clean drinking water.", "te": "మిగిలిన మేకలు/గొర్రెలను పొడిగా ఉన్న ఎత్తైన ప్రదేశంలో ఉంచి శుభ్రమైన నీరు ఇవ్వండి.", "hi": "बची हुई बकरियों/भेड़ों को सूखे ऊंचे स्थान पर रखें और साफ पानी दें।"},
+          "auto_urgent": false,
+          "source": "AP Department of Animal Husbandry / SDRF Norms",
+          "verify": true
+        },
+        {
+          "id": "poultry_loss",
+          "title": {"en": "Poultry mortality / shed loss", "te": "కోళ్ళ మరణాలు / పౌల్ట్రీ షెడ్ నష్టం", "hi": "मुर्गी पालन क्षति / शेड नुकसान"},
+          "keywords": ["poultry", "chicken", "hen", "broiler", "layer", "కోళ్ళు", "కోడి", "పౌల్ట్రీ", "मुर्गी", "पोल्ट्री"],
+          "govt_relief_type": {
+            "en": "You may be eligible for poultry-loss assistance subject to SDRF/State Animal Husbandry norms and official field inspection. Final eligibility, amount, and timeline depend on the active AP GO.",
+            "te": "SDRF/పశుసంవర్ధక శాఖ నిబంధనలు మరియు క్షేత్ర పరిశీలన తర్వాత కోళ్ళ నష్ట సహాయానికి మీరు అర్హత ఉండవచ్చు. తుది అర్హత మరియు గడువు AP GO పై ఆధారపడి ఉంటాయి.",
+            "hi": "SDRF/पशुपालन मानदंडों और आधिकारिक निरीक्षण के बाद आप मुर्गी पालन क्षति राहत के लिए पात्र हो सकते हैं। अंतिम पात्रता, राशि और समय सीमा सक्रिय AP GO पर निर्भर करती है।"
+          },
+          "required_documents": {
+            "en": ["Photos of poultry mortality and damaged shed", "VAS verification certificate / panchanama (carry to office only)", "Flock/feed/farm records if commercial unit"],
+            "te": ["కోళ్ళ నష్టం మరియు దెబ్బతిన్న షెడ్ ఫోటోలు", "VAS ధృవీకరణ / పంచనామా (కార్యాలయానికి మాత్రమే)", "వ్యాపార పౌల్ట్రీ అయితే ఫ్లాక్/ఫీడ్ రికార్డులు"],
+            "hi": ["मुर्गी नुकसान और क्षतिग्रस्त शेड की फोटो", "VAS प्रमाण पत्र / पंचनामा (केवल कार्यालय ले जाएं)", "वाणिज्यिक इकाई होने पर स्टॉक/फीड रिकॉर्ड"]
+          },
+          "citizen_steps": {
+            "en": ["Take clear photos of mortality count and shed damage before cleanup.", "Report via Vaayu and call 1070 / 155251.", "Notify your local VAS and Village Secretariat for quick inspection.", "Dispose of carcasses safely using lime as advised by VAS."],
+            "te": ["శుభ్రం చేయడానికి ముందు నష్టపోయిన కోళ్ళ మరియు షెడ్ ఫోటోలు తీయండి.", "Vaayu లో నమోదు చేసి 1070 / 155251 కి కాల్ చేయండి.", "త్వరిత పరిశీలన కోసం VAS మరియు గ్రామ సచివాలయానికి తెలియజేయండి.", "VAS సలహా ప్రకారం సురక్షితంగా ఖననం చేయండి."],
+            "hi": ["सफाई से पहले नुकसान और शेड क्षति की स्पष्ट फोटो लें।", "Vaayu में दर्ज करें और 1070 / 155251 पर कॉल करें।", "शीघ्र निरीक्षण हेतु स्थानीय VAS और ग्राम सचिवालय को सूचित करें।", "VAS की सलाह अनुसार सुरक्षित निपटान करें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / VAS / AD(AH) — AP Animal Husbandry Dept.", "te": "గ్రామ సచివాలయం / VAS / AD(AH) — AP పశుసంవర్ధక శాఖ", "hi": "ग्राम सचिवालय / VAS / AD(AH) — AP पशुपालन विभाग"},
+          "helplines": ["1070", "155251"],
+          "typical_process_timeline": {
+            "en": "Intake → VAS enumeration & certification → District sanction; timelines vary by district and active AP GO.",
+            "te": "నమోదు → VAS పరిశీలన & ధృవీకరణ → జిల్లా మంజూరు; గడువు జిల్లా మరియు AP GO బట్టి మారుతుంది.",
+            "hi": "रिपोर्ट दर्ज → VAS सर्वेक्षण और प्रमाणन → जिला स्वीकृति; समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "Wear gloves/masks and wash thoroughly when handling dead poultry to prevent infections.", "te": "వ్యాధులు రాకుండా చనిపోయిన కోళ్ళను తాకేటప్పుడు గ్లౌజులు/మాస్క్ వాడి చేతులు కడుక్కోండి.", "hi": "संक्रमण से बचाव के लिए मृत मुर्गियों को हटाते समय दस्ताने और मास्क पहनें।"},
+          "auto_urgent": false,
+          "source": "AP Department of Animal Husbandry / SDRF Norms",
+          "verify": true
+        },
+        {
+          "id": "cattle_shed_damage",
+          "title": {"en": "Cattle shed damage", "te": "పశువుల షెడ్ / పాక నష్టం", "hi": "पशु शेड नुकसान"},
+          "keywords": ["cattle shed", "shed", "shelter", "barn", "షెడ్", "పాక", "కొట్టం", "शेड", "बाड़ा"],
+          "govt_relief_type": {
+            "en": "You may be eligible for cattle-shed damage assistance under SDRF/State norms after official VRO/VAS verification. Final eligibility, amount, and timeline depend on the active AP GO.",
+            "te": "అధికారిక VRO/VAS పరిశీలన తర్వాత SDRF/రాష్ట్ర నిబంధనల ప్రకారం పశువుల షెడ్ నష్ట సహాయానికి మీరు అర్హత ఉండవచ్చు. తుది అర్హత మరియు గడువు AP GO పై ఆధారపడి ఉంటాయి.",
+            "hi": "आधिकारिक VRO/VAS सत्यापन के बाद SDRF/राज्य मानदंडों के तहत आप पशु शेड क्षति राहत के लिए पात्र हो सकते हैं। अंतिम पात्रता, राशि और समय सीमा सक्रिय AP GO पर निर्भर करती है।"
+          },
+          "required_documents": {
+            "en": ["Clear photos of damaged shed roof/pillars", "Household/farm proof for VRO & VAS inspection (carry to office only)"],
+            "te": ["దెబ్బతిన్న షెడ్ పైకప్పు/స్తంభాల ఫోటోలు", "VRO & VAS పరిశీలన కోసం నివాస/ఫామ్ ధృవీకరణ (కార్యాలయానికి మాత్రమే)"],
+            "hi": ["क्षतिग्रस्त शेड छत/खंभों की फोटो", "VRO और VAS निरीक्षण हेतु निवास/फार्म प्रमाण (केवल कार्यालय ले जाएं)"]
+          },
+          "citizen_steps": {
+            "en": ["Move cattle out of any leaning or broken shed immediately.", "Take safe photos of the damage.", "Submit a report via Vaayu and call 1070.", "Request VRO/VAS verification at the Village Secretariat."],
+            "te": ["వంగిన లేదా కూలిన షెడ్ నుండి పశువులను వెంటనే బయటకు తరలించండి.", "సురక్షితంగా నష్టం ఫోటోలు తీయండి.", "Vaayu ద్వారా నివేదిక నమోదు చేసి 1070 కి కాల్ చేయండి.", "గ్రామ సచివాలయంలో VRO/VAS పరిశీలన కోరండి."],
+            "hi": ["झुके या टूटे शेड से पशुओं को तुरंत बाहर निकालें।", "सुरक्षित फोटो लें।", "Vaayu में रिपोर्ट दर्ज करें और 1070 पर कॉल करें।", "ग्राम सचिवालय में VRO/VAS निरीक्षण का अनुरोध करें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / VRO & VAS — AP Revenue & Animal Husbandry Depts.", "te": "గ్రామ సచివాలయం / VRO & VAS — AP రెవెన్యూ & పశుసంవర్ధక శాఖలు", "hi": "ग्राम सचिवालय / VRO एवं VAS — AP राजस्व व पशुपालन विभाग"},
+          "helplines": ["1070", "155251"],
+          "typical_process_timeline": {
+            "en": "Intake → VRO/VAS field check → Mandal/District sanction; timelines vary by district and active AP GO.",
+            "te": "నమోదు → VRO/VAS పరిశీలన → మండల/జిల్లా మంజూరు; గడువు జిల్లా మరియు AP GO బట్టి మారుతుంది.",
+            "hi": "रिपोर्ट दर्ज → VRO/VAS निरीक्षण → मंडल/जिला स्वीकृति; समय सीमा जिले और AP GO पर निर्भर करती है।"
+          },
+          "safety_note": {"en": "Do not tie livestock under wet hanging sheets or broken electric poles.", "te": "తడి రేకులు లేదా విరిగిన కరెంట్ స్తంభాల కింద పశువులను కట్టవద్దు.", "hi": "भीगी हुई टिन चादरों या टूटे बिजली खंभों के नीचे पशु न बांधें।"},
+          "auto_urgent": false,
+          "source": "SDRF Norms / AP Animal Husbandry Dept.",
+          "verify": true
+        }
+      ]
+    },
+    "water_supply": {
+      "labels": {"en": "Water Supply", "te": "తాగునీరు", "hi": "पेयजल आपूर्ति", "hi_verify": true},
+      "aliases": {
+        "en": ["water", "drinking water", "water supply", "pipe", "borewell", "contaminated water"],
+        "te": ["తాగునీరు", "నీరు", "పైపు", "బోరు"],
+        "hi": ["पानी", "पेयजल", "पाइप", "बोरवेल"]
+      },
+      "urgent_default": false,
+      "address_questions": {
+        "house_no": {"en": "What is the nearest house number or landmark?", "te": "దగ్గరలోని ఇంటి నంబర్ లేదా ల్యాండ్‌మార్క్ ఏమిటి?", "hi": "नजदीकी मकान नंबर या पहचान चिह्न क्या है?", "hi_verify": true},
+        "area_locality": {"en": "What is your street or locality?", "te": "మీ వీధి లేదా ప్రాంతం పేరు ఏమిటి?", "hi": "आपकी गली या इलाके का नाम क्या है?", "hi_verify": true},
+        "village_mandal": {"en": "What is your village and mandal name?", "te": "మీ గ్రామం మరియు మండలం పేరు ఏమిటి?", "hi": "आपके गांव और मंडल का नाम क्या है?", "hi_verify": true}
+      },
+      "damage_questions": [
+        {"field": "damage_details", "en": "Is the drinking water supply broken or contaminated?", "te": "తాగునీటి సరఫరా ఆగిపోయిందా లేక నీరు కలుషితమైందా?", "hi": "क्या पीने के पानी की आपूर्ति बंद है या पानी दूषित है?", "hi_verify": true},
+        {"field": "affected_area", "en": "Roughly how many houses are affected?", "te": "సుమారు ఎన్ని ఇళ్ళు ప్రభావితమయ్యాయి?", "hi": "लगभग कितने घर प्रभावित हैं?", "hi_verify": true}
+      ],
+      "relief_guidance": {
+        "eligibility_note": {
+          "en": "You may be eligible for emergency water tanker and repair support through local officials.",
+          "te": "స్థానిక అధికారుల ద్వారా అత్యవసర నీటి ట్యాంకర్ మరియు మరమ్మతు సహాయానికి మీరు అర్హత ఉండవచ్చు.",
+          "hi": "स्थानीय अधिकारियों के माध्यम से आपातकालीन पानी के टैंकर और मरम्मत सहायता के लिए आप पात्र हो सकते हैं।",
+          "hi_verify": true
+        },
+        "office": "Village Secretariat / VRO (escalation: RWS&S / Panchayat / Municipal Water)",
+        "helplines": ["1070"],
+        "documents_owner": ["Photo and location of the broken pipe or contaminated source"],
+        "immediate_action": {
+          "en": "Boil drinking water before use and call 1070 if safe water is unavailable.",
+          "te": "తాగునీటిని మరిగించి తాగండి మరియు సురక్షిత నీరు లేకపోతే 1070 కి కాల్ చేయండి.",
+          "hi": "पीने से पहले पानी उबालें और सुरक्षित पानी न मिलने पर 1070 पर कॉल करें।",
+          "hi_verify": true
+        }
+      },
+      "sub_cases": [
+        {
+          "id": "contaminated_water",
+          "title": {"en": "Contaminated drinking water / submerged borewell", "te": "కలుషిత తాగునీరు / మునిగిన బోరు", "hi": "दूषित पेयजल / डूबा हुआ बोरवेल"},
+          "keywords": ["contaminated", "dirty", "muddy", "smell", "borewell", "well", "tank", "కలుషితం", "మురికి", "బోరు", "తాగునీరు", "दूषित", "गंदा", "बोरवेल"],
+          "govt_relief_type": {
+            "en": "You may be eligible for emergency safe water tanker supply, chlorination, and water-testing/restoration support coordinated by local officials.",
+            "te": "స్థానిక అధికారుల ద్వారా అత్యవసర సురక్షిత నీటి ట్యాంకర్, క్లోరినేషన్ మరియు నీటి పరీక్ష సహాయానికి మీరు అర్హత ఉండవచ్చు.",
+            "hi": "स्थानीय अधिकारियों के माध्यम से आप आपातकालीन पानी टैंकर, क्लोरीनीकरण और जल परीक्षण/मरम्मत सहायता के लिए पात्र हो सकते हैं।"
+          },
+          "required_documents": {
+            "en": ["Location & photo of affected borewell, well, or tap source (no personal IDs required for public water complaints)"],
+            "te": ["కలుషిత బోరు, బావి లేదా కుళాయి ఫోటో & లొకేషన్ (వ్యక్తిగత గుర్తింపు పత్రాలు అవసరం లేదు)"],
+            "hi": ["प्रभावित बोरवेल, कुएं या नल की फोटो और लोकेशन (सार्वजनिक जल शिकायत हेतु निजी दस्तावेज जरूरी नहीं)"]
+          },
+          "citizen_steps": {
+            "en": ["Stop drinking untreated flood-exposed water immediately.", "Boil water for 1+ minute or use chlorine tablets.", "Report via Vaayu and call 1070 for emergency tanker supply.", "Alert your Village Secretariat / RWS&S / Municipal Water team."],
+            "te": ["వరద నీరు కలిసిన నీటిని వెంటనే తాగడం ఆపండి.", "నీటిని కనీసం 1 నిమిషం మరిగించండి లేదా క్లోరిన్ మాత్రలు వాడండి.", "ట్యాంకర్ కోసం Vaayu లో నమోదు చేసి 1070 కి కాల్ చేయండి.", "గ్రామ సచివాలయం / RWS&S / మున్సిపల్ నీటి బృందానికి తెలియజేయండి."],
+            "hi": ["बाढ़ प्रभावित बिना उबाला पानी पीना तुरंत बंद करें।", "पानी को 1 मिनट उबालें या क्लोरीन की गोली इस्तेमाल करें।", "टैंकर के लिए Vaayu में दर्ज करें और 1070 पर कॉल करें।", "ग्राम सचिवालय / RWS&S / नगर निगम जल टीम को सूचित करें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / Panchayat / Municipal Water — AP RWS&S Dept.", "te": "గ్రామ సచివాలయం / పంచాయతీ / మున్సిపల్ వాటర్ — AP RWS&S శాఖ", "hi": "ग्राम सचिवालय / पंचायत / नगर निगम — AP RWS&S विभाग"},
+          "helplines": ["1070", "104", "1800-425-0101"],
+          "typical_process_timeline": {
+            "en": "Immediate tanker/chlorination alert → RWS&S testing & flushing → Normal supply restoration; timelines vary by locality.",
+            "te": "తక్షణ ట్యాంకర్/క్లోరినేషన్ → RWS&S పరీక్ష & శుభ్రం చేయడం → సరఫరా పునరుద్ధరణ; ప్రాంతాన్ని బట్టి సమయం మారుతుంది.",
+            "hi": "तुरंत टैंकर/क्लोरीनीकरण → RWS&S जांच व सफाई → आपूर्ति बहाली; समय स्थानीय स्थिति पर निर्भर करता है।"
+          },
+          "safety_note": {"en": "If anyone develops diarrhea or vomiting after drinking water, call 104 / 108 immediately.", "te": "నీరు తాగిన తర్వాత విరేచనాలు లేదా వాంతులు అయితే వెంటనే 104 / 108 కి కాల్ చేయండి.", "hi": "पानी पीने से दस्त या उल्टी होने पर तुरंत 104 / 108 पर कॉल करें।"},
+          "auto_urgent": false,
+          "source": "AP RWS&S Dept. / APSDMA",
+          "verify": true
+        },
+        {
+          "id": "broken_pipeline_pump",
+          "title": {"en": "Broken village pipeline / damaged handpump", "te": "పగిలిన నీటి పైపు / దెబ్బతిన్న హ్యాండ్‌పంప్", "hi": "टूटी पाइपलाइन / खराब हैंडपंप"},
+          "keywords": ["pipe", "pipeline", "handpump", "leak", "burst", "valve", "tap", "పైపు", "హ్యాండ్‌పంప్", "లీక్", "కుళాయి", "पाइप", "हैंडपंप", "लीकेज"],
+          "govt_relief_type": {
+            "en": "You may be eligible for public water-supply repair restoration and interim emergency tanker service through Panchayat/RWS&S/Municipal teams.",
+            "te": "పంచాయతీ/RWS&S/మున్సిపల్ బృందాల ద్వారా పైపు మరమ్మతు మరియు తాత్కాలిక ట్యాంకర్ సేవకు మీరు అర్హత ఉండవచ్చు.",
+            "hi": "पंचायत/RWS&S/नगर निगम टीमों के माध्यम से आप पाइपलाइन मरम्मत और अस्थायी टैंकर सेवा के लिए पात्र हो सकते हैं।"
+          },
+          "required_documents": {
+            "en": ["Photo and GPS/landmark of the broken pipeline or handpump (no personal IDs required)"],
+            "te": ["పగిలిన పైపు లేదా హ్యాండ్‌పంప్ ఫోటో & ల్యాండ్‌మార్క్ (వ్యక్తిగత పత్రాలు అవసరం లేదు)"],
+            "hi": ["टूटी पाइपलाइन या हैंडपंप की फोटो और पहचान चिह्न (निजी दस्तावेज जरूरी नहीं)"]
+          },
+          "citizen_steps": {
+            "en": ["Photograph the burst pipe or damaged handpump safely.", "Report affected street and approx. houses in Vaayu.", "Call 1070 if safe drinking water is unavailable.", "Follow up with your Village Secretariat / Panchayat / Municipal Water Engineer."],
+            "te": ["పగిలిన పైపు లేదా హ్యాండ్‌పంప్ ఫోటో తీయండి.", "ప్రభావిత వీధి మరియు ఇళ్ళ సంఖ్యను Vaayu లో నమోదు చేయండి.", "తాగునీరు లేకపోతే 1070 కి కాల్ చేయండి.", "గ్రామ సచివాలయం / పంచాయతీ / మున్సిపల్ వాటర్ ఇంజనీర్‌ను సంప్రదించండి."],
+            "hi": ["टूटे पाइप या हैंडपंप की फोटो लें।", "प्रभावित गली व घरों की संख्या Vaayu में दर्ज करें।", "पीने का पानी न हो तो 1070 पर कॉल करें।", "ग्राम सचिवालय / पंचायत / नगर निगम जल अभियंता से संपर्क करें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / Panchayat Raj / Municipal Engineering — AP RWS&S", "te": "గ్రామ సచివాలయం / పంచాయతీరాజ్ / మున్సిపల్ ఇంజనీరింగ్ — AP RWS&S", "hi": "ग्राम सचिवालय / पंचायती राज / नगर निगम — AP RWS&S"},
+          "helplines": ["1070", "1902"],
+          "typical_process_timeline": {
+            "en": "Intake & triage → RWS&S/Municipal technician inspection → Pipe repair & water resumption; timelines vary by damage extent.",
+            "te": "నమోదు → RWS&S/మున్సిపల్ టెక్నీషియన్ పరిశీలన → మరమ్మతు & సరఫరా పునరుద్ధరణ; నష్టం స్థాయిని బట్టి సమయం మారుతుంది.",
+            "hi": "रिपोर्ट दर्ज → तकनीशियन निरीक्षण → मरम्मत व आपूर्ति बहाली; समय क्षति की गंभीरता पर निर्भर करता है।"
+          },
+          "safety_note": {"en": "Stay clear of broken underground pipes near collapsed roads or exposed electric cables.", "te": "కూలిన రోడ్లు లేదా విద్యుత్ కేబుళ్ల దగ్గర పగిలిన పైపుల వద్ద జాగ్రత్తగా ఉండండి.", "hi": "टूटी सड़कों या खुले बिजली के तारों के पास टूटे पाइपों से दूर रहें।"},
+          "auto_urgent": false,
+          "source": "AP RWS&S Dept. / Panchayat Raj",
+          "verify": true
+        }
+      ]
+    },
+    "roads_infra": {
+      "labels": {"en": "Roads & Infrastructure", "te": "రోడ్లు మరియు వంతెనలు", "hi": "सड़कें और बुनियादी ढांचा", "hi_verify": true},
+      "aliases": {
+        "en": ["roads", "road", "bridge", "tree", "fallen tree", "blocked road", "infrastructure"],
+        "te": ["రోడ్లు", "రోడ్డు", "వంతెన", "చెట్లు"],
+        "hi": ["सड़क", "पुल", "पेड़", "रास्ता बंद"]
+      },
+      "urgent_default": false,
+      "address_questions": {
+        "house_no": {"en": "What is the nearest landmark or milestone?", "te": "దగ్గరలోని ల్యాండ్‌మార్క్ లేదా మైలురాయి ఏమిటి?", "hi": "नजदीकी पहचान चिह्न या मील का पत्थर क्या है?", "hi_verify": true},
+        "area_locality": {"en": "Which road or locality is blocked?", "te": "ఏ రోడ్డు లేదా ప్రాంతం మూసుకుపోయింది?", "hi": "कौन सी सड़क या इलाका बंद है?", "hi_verify": true},
+        "village_mandal": {"en": "What is the village and mandal name?", "te": "గ్రామం మరియు మండలం పేరు ఏమిటి?", "hi": "गांव और मंडल का नाम क्या है?", "hi_verify": true}
+      },
+      "damage_questions": [
+        {"field": "damage_details", "en": "Are trees blocking the road, or is a road or bridge damaged?", "te": "చెట్లు పడిపోయాయా లేక రోడ్డు లేదా వంతెన దెబ్బతిన్నదా?", "hi": "क्या पेड़ सड़क पर गिरे हैं या सड़क या पुल क्षतिग्रस्त है?", "hi_verify": true},
+        {"field": "affected_area", "en": "Is vehicle access completely cut off?", "te": "రాకపోకలు పూర్తిగా ఆగిపోయాయా?", "hi": "क्या वाहनों की आवाजाही पूरी तरह बंद है?", "hi_verify": true}
+      ],
+      "relief_guidance": {
+        "eligibility_note": {
+          "en": "Location-tagged infrastructure reports help officials prioritize clearance and repair.",
+          "te": "లొకేషన్‌తో కూడిన మౌలిక వసతుల నివేదికలు క్లియరెన్స్ మరియు మరమ్మతులకు ప్రాధాన్యత ఇవ్వడానికి అధికారులకు సహాయపడతాయి.",
+          "hi": "लोकेशन के साथ दर्ज रिपोर्ट अधिकारियों को रास्ता खोलने और मरम्मत की प्राथमिकता तय करने में मदद करती है।",
+          "hi_verify": true
+        },
+        "office": "Village Secretariat / VRO (escalation: R&B / Panchayat Raj / Municipal Engineering)",
+        "helplines": ["1070", "112"],
+        "documents_owner": ["GPS location and photo of the blockage or damaged road"],
+        "immediate_action": {
+          "en": "Do not cross flooded roads or damaged bridges. Call 112 if anyone is trapped.",
+          "te": "మునిగిన రోడ్లు లేదా దెబ్బతిన్న వంతెనలను దాటవద్దు. ఎవరైనా చిక్కుకుంటే 112 కి కాల్ చేయండి.",
+          "hi": "बाढ़ वाली सड़कों या टूटे पुलों को पार न करें। कोई फंसा हो तो 112 पर कॉल करें।",
+          "hi_verify": true
+        }
+      },
+      "sub_cases": [
+        {
+          "id": "blocked_road",
+          "title": {"en": "Flooded / blocked village road or fallen trees", "te": "మునిగిన / మూసుకుపోయిన రోడ్డు లేదా పడిపోయిన చెట్లు", "hi": "बाढ़ग्रस्त / बंद गांव की सड़क या गिरे पेड़"},
+          "keywords": ["tree", "trees", "blocked", "road", "debris", "mud", "waterlogged", "చెట్టు", "చెట్లు", "రోడ్డు", "మూసుకుపోయింది", "पेड़", "रास्ता", "सड़क"],
+          "govt_relief_type": {
+            "en": "Location-tagged road-blockage reports may be eligible for prioritized public clearance and restoration by R&B / Panchayat Raj / Municipal teams.",
+            "te": "లొకేషన్‌తో కూడిన నివేదికల ద్వారా R&B / పంచాయతీరాజ్ / మున్సిపల్ బృందాల ప్రాధాన్యతా రోడ్డు క్లియరెన్స్ సహాయానికి అర్హత ఉండవచ్చు.",
+            "hi": "लोकेशन सहित रिपोर्ट से R&B / पंचायती राज / नगर निगम टीमों द्वारा सड़क सफाई व बहाली की प्राथमिकता मिल सकती है।"
+          },
+          "required_documents": {
+            "en": ["Safe-distance photo & GPS/milestone of the blocked road (no personal IDs required)"],
+            "te": ["మూసుకుపోయిన రోడ్డు ఫోటో & GPS/మైలురాయి (వ్యక్తిగత పత్రాలు అవసరం లేదు)"],
+            "hi": ["बंद सड़क की सुरक्षित फोटो और GPS/मील का पत्थर (निजी दस्तावेज जरूरी नहीं)"]
+          },
+          "citizen_steps": {
+            "en": ["Do NOT attempt to clear large trees entangled with electric wires.", "Take a safe photo and log GPS in Vaayu.", "Call 1912 if wires are tangled, or 112 if anyone is trapped.", "Notify your Village Secretariat / R&B / Municipal team."],
+            "te": ["కరెంట్ వైర్లతో ఉన్న పెద్ద చెట్లను మీరే తొలగించవద్దు.", "సురక్షిత ఫోటో తీసి Vaayu లో GPS నమోదు చేయండి.", "వైర్లు ఉంటే 1912 కి, ఎవరైనా చిక్కుకుంటే 112 కి కాల్ చేయండి.", "గ్రామ సచివాలయం / R&B / మున్సిపల్ బృందానికి తెలియజేయండి."],
+            "hi": ["बिजली तारों में फंसे बड़े पेड़ों को खुद न हटाएं।", "सुरक्षित फोटो लें और Vaayu में GPS दर्ज करें।", "तार उलझे हों तो 1912 और कोई फंसा हो तो 112 पर कॉल करें।", "ग्राम सचिवालय / R&B / नगर निगम टीम को सूचित करें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / R&B / Panchayat Raj / Municipal Engineering", "te": "గ్రామ సచివాలయం / R&B / పంచాయతీరాజ్ / మున్సిపల్ ఇంజనీరింగ్", "hi": "ग्राम सचिवालय / R&B / पंचायती राज / नगर निगम"},
+          "helplines": ["1070", "112", "1912"],
+          "typical_process_timeline": {
+            "en": "Intake & hazard check → DISCOM check if wires present → Clearance crew dispatch; timelines vary by district conditions.",
+            "te": "నమోదు & ప్రమాద తనిఖీ → వైర్లు ఉంటే విద్యుత్ తనిఖీ → క్లియరెన్స్ బృందం; జిల్లా పరిస్థితులను బట్టి సమయం మారుతుంది.",
+            "hi": "रिपोर्ट व सुरक्षा जांच → तार होने पर बिजली जांच → सफाई टीम तैनाती; समय स्थानीय स्थिति पर निर्भर करता है।"
+          },
+          "safety_note": {"en": "Check carefully for snapped live wires hidden under fallen branches before walking near trees.", "te": "పడిపోయిన కొమ్మల కింద కరెంట్ వైర్లు ఉన్నాయేమో జాగ్రత్తగా గమనించండి.", "hi": "गिरी हुई टहनियों के नीचे छिपे बिजली के तारों से सावधान रहें।"},
+          "auto_urgent": false,
+          "source": "AP R&B / Panchayat Raj / APSDMA",
+          "verify": true
+        },
+        {
+          "id": "culvert_bridge_damage",
+          "title": {"en": "Washed-out culvert / damaged bridge", "te": "తెగిన కల్వర్టు / దెబ్బతిన్న వంతెన", "hi": "बहा हुआ पुलिया / क्षतिग्रस्त पुल"},
+          "keywords": ["bridge", "culvert", "washed out", "cut off", "breach", "isolated", "వంతెన", "కల్వర్టు", "తెగింది", "రాకపోకలు", "पुल", "पुलिया", "कट गया"],
+          "govt_relief_type": {
+            "en": "You may be eligible for urgent public road/bridge barricading, emergency connectivity, and restoration triage by R&B / Panchayat Raj / NDRF/SDRF teams.",
+            "te": "R&B / పంచాయతీరాజ్ / NDRF/SDRF బృందాల ద్వారా అత్యవసర బ్యారికేడింగ్, ప్రత్యామ్నాయ రాకపోకలు మరియు వంతెన పునరుద్ధరణకు ప్రాధాన్యత ఉండవచ్చు.",
+            "hi": "R&B / पंचायती राज / NDRF/SDRF टीमों द्वारा तत्काल बैरिकेडिंग, वैकल्पिक संपर्क और पुल मरम्मत की प्राथमिकता मिल सकती है।"
+          },
+          "required_documents": {
+            "en": ["Safe-distance photo & GPS coordinates/milestone (no personal IDs required)"],
+            "te": ["సురక్షిత దూరం నుండి ఫోటో & GPS/మైలురాయి (వ్యక్తిగత పత్రాలు అవసరం లేదు)"],
+            "hi": ["सुरक्षित दूरी से फोटो और GPS/मील का पत्थर (निजी दस्तावेज जरूरी नहीं)"]
+          },
+          "citizen_steps": {
+            "en": ["Stop traffic immediately and warn approaching vehicles/pedestrians safely.", "Call 112 and 1070 right away if the village is cut off.", "Log GPS location and mark urgent in Vaayu.", "Wait for engineering inspection before crossing."],
+            "te": ["వెంటనే వాహనాలు మరియు పాదచారులను సురక్షితంగా హెచ్చరించండి.", "గ్రామం పూర్తిగా కట్ ఆఫ్ అయితే 112 మరియు 1070 కి వెంటనే కాల్ చేయండి.", "Vaayu లో GPS లొకేషన్ నమోదు చేయండి.", "ఇంజనీరింగ్ తనిఖీ పూర్తయ్యే వరకు దాటవద్దు."],
+            "hi": ["आने वाले वाहनों और पैदल यात्रियों को तुरंत सुरक्षित रूप से रोकें।", "गांव कट जाने पर अभी 112 और 1070 पर कॉल करें।", "Vaayu में GPS और अत्यावश्यक चिह्नित करें।", "इंजीनियरिंग जांच तक पुल पार न करें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / R&B / Panchayat Raj / District Collectorate — APSDMA", "te": "గ్రామ సచివాలయం / R&B / పంచాయతీరాజ్ / కలెక్టరేట్ — APSDMA", "hi": "ग्राम सचिवालय / R&B / पंचायती राज / कलेक्टरेट — APSDMA"},
+          "helplines": ["112", "1070", "1800-425-0101"],
+          "typical_process_timeline": {
+            "en": "Immediate safety barricade → Engineering assessment & emergency detour → Restoration sanction; timelines depend on water levels and AP GO.",
+            "te": "తక్షణ భద్రతా హెచ్చరిక → ఇంజనీరింగ్ తనిఖీ & ప్రత్యామ్నాయ మార్గం → మరమ్మతు మంజూరు; నీటి మట్టం మరియు AP GO పై ఆధారపడి ఉంటుంది.",
+            "hi": "तुरंत बैरिकेडिंग → इंजीनियरिंग जांच व वैकल्पिक मार्ग → मरम्मत स्वीकृति; समय जल स्तर और AP GO पर निर्भर करता है।"
+          },
+          "safety_note": {"en": "Never walk or drive across submerged or cracked culverts — hidden scour can collapse instantly.", "te": "మునిగిన లేదా పగుళ్లు ఉన్న కల్వర్టు/వంతెనపై ఎప్పుడూ నడవవద్దు లేదా వాహనాలు నడపవద్దు.", "hi": "पानी में डूबे या चटके पुल/पुलिया पर कभी पैदल या वाहन से न गुजरें।"},
+          "auto_urgent": true,
+          "source": "AP R&B / Panchayat Raj / APSDMA",
+          "verify": true
+        }
+      ]
+    },
+    "electricity_comm": {
+      "labels": {"en": "Electricity & Communication", "te": "విద్యుత్ మరియు సిగ్నల్", "hi": "बिजली और संचार", "hi_verify": true},
+      "aliases": {
+        "en": ["electricity", "power", "pole", "wire", "wires", "current", "no signal", "communication"],
+        "te": ["విద్యుత్", "కరెంట్", "స్తంభం", "వైర్లు", "సిగ్నల్"],
+        "hi": ["बिजली", "खंभा", "तार", "सिग्नल"]
+      },
+      "urgent_default": true,
+      "address_questions": {
+        "house_no": {"en": "What is the nearest house number or pole landmark?", "te": "దగ్గరలోని ఇంటి నంబర్ లేదా స్తంభం ల్యాండ్‌మార్క్ ఏమిటి?", "hi": "नजदीकी मकान नंबर या खंभे का पहचान चिह्न क्या है?", "hi_verify": true},
+        "area_locality": {"en": "What is the street or locality name?", "te": "వీధి లేదా ప్రాంతం పేరు ఏమిటి?", "hi": "गली या इलाके का नाम क्या है?", "hi_verify": true},
+        "village_mandal": {"en": "What is your village and mandal name?", "te": "మీ గ్రామం మరియు మండలం పేరు ఏమిటి?", "hi": "आपके गांव और मंडल का नाम क्या है?", "hi_verify": true}
+      },
+      "damage_questions": [
+        {"field": "damage_details", "en": "Is a pole fallen, are wires snapped, or is power/signal out?", "te": "స్తంభం పడిపోయిందా, వైర్లు తెగిపోయాయా లేక కరెంట్/సిగ్నల్ లేదా?", "hi": "क्या खंभा गिरा है, तार टूटे हैं या बिजली/सिग्नल बंद है?", "hi_verify": true},
+        {"field": "affected_area", "en": "How large is the affected street or area?", "te": "ఎంత ప్రాంతంలో కరెంట్ లేదు?", "hi": "कितने बड़े इलाके या गली में बिजली बंद है?", "hi_verify": true}
+      ],
+      "relief_guidance": {
+        "eligibility_note": {
+          "en": "Power hazard reports are flagged urgent for local restoration teams.",
+          "te": "విద్యుత్ ప్రమాద నివేదికలను స్థానిక పునరుద్ధరణ బృందాల కోసం అత్యవసరంగా గుర్తిస్తారు.",
+          "hi": "बिजली के खतरे की रिपोर्ट स्थानीय मरम्मत टीमों के लिए अत्यावश्यक के रूप में चिह्नित की जाती हैं।",
+          "hi_verify": true
+        },
+        "office": "Village Secretariat / VRO / APEPDCL or APSPDCL",
+        "helplines": ["1912", "1070", "112"],
+        "documents_owner": ["Safe-distance photo and GPS location of the fallen pole or wire"],
+        "immediate_action": {
+          "en": "Stay well away from fallen poles and wet wires. Call 1912 (APEPDCL/APSPDCL), 112, or 1070 immediately if wires are live.",
+          "te": "పడిపోయిన స్తంభాలు మరియు తడి వైర్లకు దూరంగా ఉండండి. వైర్లలో కరెంట్ ఉంటే వెంటనే 1912 (APEPDCL/APSPDCL), 112 లేదా 1070 కి కాల్ చేయండి.",
+          "hi": "गिरे खंभों और गीले तारों से दूर रहें। अगर तार चालू हों तो तुरंत 1912 (APEPDCL/APSPDCL), 112 या 1070 पर कॉल करें।",
+          "hi_verify": true
+        }
+      },
+      "sub_cases": [
+        {
+          "id": "live_wire_pole",
+          "title": {"en": "Fallen pole / snapped live wire", "te": "పడిపోయిన స్తంభం / తెగిన లైవ్ వైర్లు", "hi": "गिरा बिजली खंभा / टूटा चालू तार"},
+          "keywords": ["live wire", "snapped wire", "wire", "wires", "pole", "shock", "spark", "వైర్లు", "స్తంభం", "కరెంట్", "షాక్", "तार", "खंभा", "करंट"],
+          "govt_relief_type": {
+            "en": "Fallen live-wire and pole reports are flagged urgent for emergency power isolation and restoration by APEPDCL/APSPDCL teams.",
+            "te": "పడిపోయిన లైవ్ వైర్లు మరియు స్తంభాల నివేదికలకు APEPDCL/APSPDCL బృందాల తక్షణ విద్యుత్ నిలిపివేత మరియు పునరుద్ధరణలో అత్యవసర ప్రాధాన్యత ఉంటుంది.",
+            "hi": "गिरे चालू तार व खंभे की रिपोर्ट को APEPDCL/APSPDCL टीमों द्वारा तत्काल बिजली बंद करने और बहाली हेतु अत्यावश्यक चिह्नित किया जाता है।"
+          },
+          "required_documents": {
+            "en": ["Safe-distance photo (10+ meters away) & GPS/pole landmark (no personal IDs required)"],
+            "te": ["కనీసం 10 మీటర్ల దూరం నుండి ఫోటో & GPS/స్తంభం ల్యాండ్‌మార్క్ (వ్యక్తిగత పత్రాలు అవసరం లేదు)"],
+            "hi": ["10+ मीटर सुरक्षित दूरी से फोटो और GPS/खंभा पहचान चिह्न (निजी दस्तावेज जरूरी नहीं)"]
+          },
+          "citizen_steps": {
+            "en": ["Stay at least 10 meters away and warn neighbors and children.", "Call 1912 (APEPDCL/APSPDCL) and 112 immediately.", "Log GPS & nearest house/pole landmark in Vaayu (flagged URGENT).", "Do not approach until utility crew declares the line dead."],
+            "te": ["కనీసం 10 మీటర్ల దూరంలో ఉండి పిల్లలు, పొరుగువారిని హెచ్చరించండి.", "వెంటనే 1912 (APEPDCL/APSPDCL) మరియు 112 కి కాల్ చేయండి.", "Vaayu లో GPS & ల్యాండ్‌మార్క్ నమోదు చేయండి (URGENT గా గుర్తించబడుతుంది).", "విద్యుత్ సిబ్బంది సురక్షితమని చెప్పే వరకు దగ్గరకు వెళ్ళవద్దు."],
+            "hi": ["कम से कम 10 मीटर दूर रहें और बच्चों व पड़ोसियों को चेतावनी दें।", "तुरंत 1912 (APEPDCL/APSPDCL) और 112 पर कॉल करें।", "Vaayu में GPS व पहचान चिह्न दर्ज करें (URGENT चिह्नित)।", "बिजली टीम द्वारा सुरक्षित घोषित करने तक पास न जाएं।"]
+          },
+          "office_and_dept": {"en": "APEPDCL / APSPDCL Fuse-Off Call Centre (1912) & Village Secretariat", "te": "APEPDCL / APSPDCL ఫ్యూజ్-ఆఫ్ కాల్ సెంటర్ (1912) & గ్రామ సచివాలయం", "hi": "APEPDCL / APSPDCL कॉल सेंटर (1912) एवं ग्राम सचिवालय"},
+          "helplines": ["1912", "112", "1070"],
+          "typical_process_timeline": {
+            "en": "Immediate feeder isolation alert → Lineman safety clearance → Pole replacement & restoration; timelines vary by storm damage.",
+            "te": "తక్షణ ఫీడర్ కట్ → లైన్‌మన్ తనిఖీ → స్తంభం మార్పు & పునరుద్ధరణ; నష్టం స్థాయిని బట్టి సమయం మారుతుంది.",
+            "hi": "तुरंत फीडर बंद → लाइनमैन सुरक्षा जांच → खंभा बदलना व बहाली; समय क्षति की गंभीरता पर निर्भर करता है।"
+          },
+          "safety_note": {"en": "Treat EVERY fallen wire as live — NEVER touch wet fences, puddles, or metal roofs near it.", "te": "పడిపోయిన ప్రతి వైర్‌లో కరెంట్ ఉందని భావించండి — తడి కంచెలు లేదా నీటి గుంటలను తాకవద్దు.", "hi": "हर गिरे तार को चालू मानें — उसके पास गीली बाड़, पानी या धातु की छत को कभी न छुएं।"},
+          "auto_urgent": true,
+          "source": "APEPDCL / APSPDCL / APSDMA",
+          "verify": false
+        },
+        {
+          "id": "transformer_outage",
+          "title": {"en": "Transformer failure / prolonged power outage", "te": "ట్రాన్స్‌ఫార్మర్ వైఫల్యం / దీర్ఘకాల కరెంట్ అంతరాయం", "hi": "ट्रांसफॉर्मर खराबी / लंबी बिजली कटौती"},
+          "keywords": ["transformer", "outage", "blackout", "no power", "no electricity", "fuse", "ట్రాన్స్‌ఫార్మర్", "కరెంట్ లేదు", "పవర్ లేదు", "ट्रांसफॉर्मर", "बिजली नहीं"],
+          "govt_relief_type": {
+            "en": "You may be eligible for prioritized utility restoration and transformer repair/replacement through APEPDCL/APSPDCL maintenance teams.",
+            "te": "APEPDCL/APSPDCL బృందాల ద్వారా ట్రాన్స్‌ఫార్మర్ మరమ్మతు మరియు విద్యుత్ పునరుద్ధరణకు మీరు ప్రాధాన్యత పొందవచ్చు.",
+            "hi": "APEPDCL/APSPDCL टीमों के माध्यम से आपको ट्रांसफॉर्मर मरम्मत और बिजली बहाली की प्राथमिकता मिल सकती है।"
+          },
+          "required_documents": {
+            "en": ["Service number (optional — carry to DISCOM office only) & transformer pole landmark / photo"],
+            "te": ["సర్వీస్ నంబర్ (ఐచ్ఛికం — కార్యాలయానికి మాత్రమే) & ట్రాన్స్‌ఫార్మర్ ల్యాండ్‌మార్క్ / ఫోటో"],
+            "hi": ["सर्विस नंबर (वैकल्पिक — केवल कार्यालय हेतु) और ट्रांसफॉर्मर पहचान चिह्न / फोटो"]
+          },
+          "citizen_steps": {
+            "en": ["Call 1912 and note the complaint docket number.", "Log street/area and affected houses in Vaayu.", "Check if medical-equipment users need backup power/camp transfer (call 108/1070).", "Switch off heavy appliances before supply returns."],
+            "te": ["1912 కి కాల్ చేసి ఫిర్యాదు నంబర్ నమోదు చేసుకోండి.", "వీధి/ప్రాంతం మరియు ఇళ్ళ సంఖ్యను Vaayu లో నమోదు చేయండి.", "వైద్య పరికరాలు వాడేవారు ఉంటే 108/1070 కి తెలియజేయండి.", "కరెంట్ తిరిగి రాకముందు భారీ పరికరాల స్విచ్‌లు ఆపండి."],
+            "hi": ["1912 पर कॉल करें और शिकायत नंबर नोट करें।", "प्रभावित गली/घरों का विवरण Vaayu में दर्ज करें।", "मेडिकल उपकरण वाले मरीजों के लिए 108/1070 पर संपर्क करें।", "बिजली आने से पहले भारी उपकरण बंद रखें।"]
+          },
+          "office_and_dept": {"en": "APEPDCL / APSPDCL Section Office (AE/DE) — 1912", "te": "APEPDCL / APSPDCL సెక్షన్ కార్యాలయం (AE/DE) — 1912", "hi": "APEPDCL / APSPDCL अनुभाग कार्यालय (AE/DE) — 1912"},
+          "helplines": ["1912", "1070"],
+          "typical_process_timeline": {
+            "en": "1912 docket & triage → Feeder/transformer inspection → Repair/replacement & power restoration; timelines vary by grid damage.",
+            "te": "1912 ఫిర్యాదు → ఫీడర్/ట్రాన్స్‌ఫార్మర్ తనిఖీ → మరమ్మతు & పునరుద్ధరణ; నష్టం స్థాయిని బట్టి సమయం మారుతుంది.",
+            "hi": "1912 शिकायत → फीडर/ट्रांसफॉर्मर जांच → मरम्मत व बिजली बहाली; समय क्षति की गंभीरता पर निर्भर करता है।"
+          },
+          "safety_note": {"en": "Do not climb poles or touch open distribution boxes after rain.", "te": "వర్షం తర్వాత స్తంభాలు ఎక్కవద్దు లేదా తెరిచిన విద్యుత్ బాక్సులను తాకవద్దు.", "hi": "बारिश के बाद खंभों पर न चढ़ें और खुले बिजली बॉक्स न छुएं।"},
+          "auto_urgent": false,
+          "source": "APEPDCL / APSPDCL",
+          "verify": true
+        },
+        {
+          "id": "telecom_blackout",
+          "title": {"en": "Mobile tower / communication signal loss", "te": "మొబైల్ టవర్ / సిగ్నల్ అంతరాయం", "hi": "मोबाइल टावर / सिग्नल बंद"},
+          "keywords": ["signal", "tower", "network", "telecom", "mobile", "internet", "communication", "సిగ్నల్", "టవర్", "నెట్‌వర్క్", "सिग्नल", "टावर", "नेटवर्क"],
+          "govt_relief_type": {
+            "en": "Location-tagged blackout reports help officials escalate tower restoration and emergency communication routing (such as COW/intra-circle roaming) where notified.",
+            "te": "లొకేషన్‌తో కూడిన సిగ్నల్ నివేదికలు టవర్ పునరుద్ధరణ మరియు అత్యవసర కమ్యూనికేషన్ ఏర్పాట్లకు అధికారులకు సహాయపడతాయి.",
+            "hi": "लोकेशन सहित रिपोर्ट अधिकारियों को टावर बहाली और आपातकालीन संचार व्यवस्था बढ़ाने में मदद करती है।"
+          },
+          "required_documents": {
+            "en": ["Village/mandal name, GPS, and approximate blackout start time (no personal IDs required)"],
+            "te": ["గ్రామం/మండలం, GPS మరియు సిగ్నల్ ఆగిన సమయం (వ్యక్తిగత పత్రాలు అవసరం లేదు)"],
+            "hi": ["गांव/मंडल नाम, GPS और सिग्नल बंद होने का समय (निजी दस्तावेज जरूरी नहीं)"]
+          },
+          "citizen_steps": {
+            "en": ["Switch phone to battery-saving / 2G mode to preserve power.", "Save your report offline in Vaayu and generate a Volunteer QR Slip or 2G SMS packet.", "Relay the packet via a volunteer moving to a signal zone.", "Check for official APSDMA/Village Secretariat announcements."],
+            "te": ["ఫోన్ బ్యాటరీ కాపాడుకోవడానికి బ్యాటరీ సేవర్ / 2G మోడ్ పెట్టండి.", "Vaayu లో ఆఫ్‌లైన్ నివేదిక సేవ్ చేసి వాలంటీర్ QR స్లిప్ లేదా 2G SMS ప్యాకెట్ తయారు చేయండి.", "సిగ్నల్ ఉన్న ప్రాంతానికి వెళ్ళే వాలంటీర్ ద్వారా పంపండి.", "APSDMA / గ్రామ సచివాలయ ప్రకటనలను గమనించండి."],
+            "hi": ["बैटरी बचाने के लिए फोन को बैटरी सेवर / 2G मोड में रखें।", "Vaayu में ऑफ़लाइन रिपोर्ट सहेजकर वॉलंटियर QR स्लिप या 2G SMS पैकेट बनाएं।", "सिग्नल क्षेत्र में जाने वाले वॉलंटियर के माध्यम से भेजें।", "APSDMA / ग्राम सचिवालय की सूचनाओं पर ध्यान दें।"]
+          },
+          "office_and_dept": {"en": "Village Secretariat / District Disaster Control Room (1070) — Telecom Coordination", "te": "గ్రామ సచివాలయం / జిల్లా విపత్తు కంట్రోల్ రూమ్ (1070)", "hi": "ग्राम सचिवालय / जिला आपदा कंट्रोल रूम (1070)"},
+          "helplines": ["1070", "112", "1800-425-0101"],
+          "typical_process_timeline": {
+            "en": "Report aggregation → Collectorate escalation to telecom operators → Generator/tower restoration; timelines vary by power and access.",
+            "te": "నివేదికల సేకరణ → కలెక్టరేట్ ద్వారా టెలికాం సంస్థలకు సమాచారం → జనరేటర్/టవర్ పునరుద్ధరణ; సమయం పరిస్థితులను బట్టి మారుతుంది.",
+            "hi": "रिपोर्ट संकलन → कलेक्टरेट से टेलीकॉम कंपनियों को सूचना → जनरेटर/टावर बहाली; समय पहुंच व बिजली पर निर्भर करता है।"
+          },
+          "safety_note": {"en": "Stay clear of leaning rooftop mobile towers and hanging guy-wires during high winds.", "te": "బలమైన గాలుల్లో వంగిన మొబైల్ టవర్లు మరియు వైర్లకు దూరంగా ఉండండి.", "hi": "तेज हवा में झुके हुए मोबाइल टावरों और तारों से दूर रहें।"},
+          "auto_urgent": false,
+          "source": "APSDMA / DoT Disaster Restoration Norms",
+          "verify": true
+        }
+      ]
+    }
+  },
+  "offline_faq": {
+    "unmatched_message": "No offline answer. Please try when you are online.",
+    "helplines": {
+      "crop_loss": "155251",
+      "disaster_control": "1070",
+      "emergency": "112",
+      "apsdma_tollfree": "1800-425-0101",
+      "electricity": "1912",
+      "ambulance": "108",
+      "health_advice": "104",
+      "pgrs_grievance": "1902"
+    },
+    "entries": [
+      {
+        "id": "what_is_cyclone",
+        "keywords": ["cyclone", "tufan", "storm", "తుఫాను", "चक्रवात", "तूफान"],
+        "question": {
+          "en": "What is a cyclone?",
+          "te": "తుఫాను అంటే ఏమిటి?",
+          "hi": "चक्रवात क्या होता है?",
+          "hi_verify": true
+        },
+        "answer": {
+          "en": "A cyclone is a strong rotating storm with heavy wind, rain, and storm surge. Stay indoors away from glass windows and follow official warnings.",
+          "te": "తుఫాను అనేది బలమైన గాలులు, భారీ వర్షాలు మరియు అలలతో వచ్చే తీవ్రమైన వాతావరణ మార్పు. ఇంట్లో సురక్షితంగా ఉండండి మరియు ప్రభుత్వ హెచ్చరికలను పాటించండి.",
+          "hi": "चक्रवात तेज हवा, भारी बारिश और समुद्री लहरों वाला तेज तूफान है। घर के अंदर सुरक्षित रहें और सरकारी चेतावनियों का पालन करें।",
+          "hi_verify": true
+        }
+      },
+      {
+        "id": "injury_prevention",
+        "keywords": ["precaution", "injury", "safe", "safety", "జాగ్రత్తలు", "గాయాలు", "सुरक्षा", "बचाव"],
+        "question": {
+          "en": "How can I prevent injuries during and after a cyclone?",
+          "te": "తుఫాను సమయంలో మరియు తర్వాత గాయాల నుండి ఎలా రక్షించుకోవాలి?",
+          "hi": "चक्रवात के दौरान और बाद में चोट से कैसे बचें?",
+          "hi_verify": true
+        },
+        "answer": {
+          "en": "Stay inside a strong shelter, turn off main power if water enters, wear footwear outside, and avoid flooded roads, fallen trees, and loose wires. Call 112 in immediate danger.",
+          "te": "బలమైన ఇంట్లో లేదా శిబిరంలో ఉండండి, నీరు చేరితే మెయిన్ పవర్ ఆపండి, బయట చెప్పులు వేసుకోండి మరియు మునిగిన రోడ్లు, పడిపోయిన చెట్లు, వైర్లకు దూరంగా ఉండండి. తక్షణ ప్రమాదంలో 112 కు కాల్ చేయండి.",
+          "hi": "मजबूत आश्रय में रहें, पानी घुसने पर मेन बिजली बंद करें, बाहर चप्पल पहनें और बाढ़ वाले रास्तों व गिरे तारों से दूर रहें। तुरंत खतरे में 112 पर कॉल करें।",
+          "hi_verify": true
+        }
+      },
+      {
+        "id": "broken_roof",
+        "keywords": ["roof", "rooftop", "broken", "sheet", "పైకప్పు", "ఇల్లు", "छत", "टूटी"],
+        "question": {
+          "en": "What should I do if my roof is broken or sheets blow off?",
+          "te": "ఇంటి పైకప్పు దెబ్బతింటే లేదా రేకులు ఎగిరిపోతే ఏం చేయాలి?",
+          "hi": "अगर घर की छत टूट जाए या चादर उड़ जाए तो क्या करें?",
+          "hi_verify": true
+        },
+        "answer": {
+          "en": "Do not climb onto a wet roof in strong winds. Move your family to a safer room or relief shelter, switch off electricity, and take photos only after it is safe. Call 112 or 1070 if unsafe.",
+          "te": "బలమైన గాలుల్లో తడి పైకప్పు పైకి ఎక్కవద్దు. కుటుంబాన్ని సురక్షిత గదికి లేదా శిబిరానికి తరలించండి, కరెంట్ ఆపండి, సురక్షితంగా ఉన్నప్పుడే ఫోటోలు తీయండి. ప్రమాదమైతే 112 లేదా 1070 కు కాల్ చేయండి.",
+          "hi": "तेज हवा में गीली छत पर न चढ़ें। परिवार को सुरक्षित कमरे या राहत शिविर में ले जाएं, बिजली बंद करें और सुरक्षित होने पर ही फोटो लें। खतरे में 112 या 1070 पर कॉल करें।",
+          "hi_verify": true
+        }
+      },
+      {
+        "id": "water_leakage",
+        "keywords": ["leak", "leakage", "water entering", "flooding house", "లీకేజ్", "నీరు కారుతోంది", "रिसाव", "पानी टपकना"],
+        "question": {
+          "en": "What should I do if there is water leakage or water entering the house?",
+          "te": "ఇంట్లో నీరు కారుతుంటే లేదా వరద నీరు చేరుతుంటే ఏం చేయాలి?",
+          "hi": "घर में पानी टपक रहा हो या भर रहा हो तो क्या करें?",
+          "hi_verify": true
+        },
+        "answer": {
+          "en": "Turn off the main electrical switch immediately, move medicines and documents to high shelves, and avoid standing in water near sockets. Move to higher ground if water rises.",
+          "te": "వెంటనే మెయిన్ కరెంట్ స్విచ్ ఆపండి, మందులు మరియు పత్రాలను ఎత్తైన చోట పెట్టండి, స్విచ్ బోర్డుల దగ్గర నీటిలో నిలబడవద్దు. నీరు పెరిగితే ఎత్తైన ప్రదేశానికి వెళ్ళండి.",
+          "hi": "तुरंत मेन बिजली स्विच बंद करें, दवाइयां और कागजात ऊंची जगह रखें और स्विच बोर्ड के पास पानी में खड़े न हों। पानी बढ़ने पर ऊंचे स्थान पर जाएं।",
+          "hi_verify": true
+        }
+      },
+      {
+        "id": "fallen_electric_wires",
+        "keywords": ["wire", "wires", "pole", "electric", "shock", "వైర్లు", "స్తంభం", "కరెంట్", "तार", "बिजली", "खंभा"],
+        "question": {
+          "en": "What should I do if I see fallen electric wires or poles?",
+          "te": "పడిపోయిన కరెంట్ వైర్లు లేదా స్తంభాలు కనిపిస్తే ఏం చేయాలి?",
+          "hi": "गिरे हुए बिजली के तार या खंभे दिखें तो क्या करें?",
+          "hi_verify": true
+        },
+        "answer": {
+          "en": "Treat every fallen wire as live. Keep at least 10 meters away, warn neighbors and children, never touch wet poles, and report immediately to 1912 (APEPDCL/APSPDCL), 112, or 1070.",
+          "te": "పడిపోయిన ప్రతి వైర్‌లో కరెంట్ ఉందని భావించండి. కనీసం 10 మీటర్ల దూరంలో ఉండండి, పిల్లలను దూరంగా ఉంచండి, తడి స్తంభాలను తాకవద్దు మరియు వెంటనే 1912, 112 లేదా 1070 కు తెలియజేయండి.",
+          "hi": "हर गिरे तार को चालू मानें। कम से कम 10 मीटर दूर रहें, बच्चों को दूर रखें, गीले खंभे न छुएं और तुरंत 1912, 112 या 1070 पर सूचना दें।",
+          "hi_verify": true
+        }
+      },
+      {
+        "id": "unsafe_water",
+        "keywords": ["drinking water", "unsafe water", "dirty water", "boil", "తాగునీరు", "కలుషిత", "गंदा पानी", "पीने का पानी"],
+        "question": {
+          "en": "What should I do if drinking water looks dirty or unsafe?",
+          "te": "తాగునీరు మురికిగా లేదా కలుషితంగా ఉంటే ఏం చేయాలి?",
+          "hi": "पीने का पानी गंदा या असुरक्षित लगे तो क्या करें?",
+          "hi_verify": true
+        },
+        "answer": {
+          "en": "Do not drink untreated flood-affected water. Boil water for at least 1 minute or use chlorination tablets, store in clean covered vessels, and call 1070 for emergency tanker supply.",
+          "te": "వరద నీరు కలిసిన నీటిని నేరుగా తాగవద్దు. నీటిని కనీసం 1 నిమిషం మరిగించండి లేదా క్లోరిన్ మాత్రలు వాడండి, శుభ్రమైన పాత్రలో మూత పెట్టి ఉంచండి మరియు ట్యాంకర్ కోసం 1070 కు కాల్ చేయండి.",
+          "hi": "बाढ़ प्रभावित पानी सीधे न पिएं। पानी कम से कम 1 मिनट उबालें या क्लोरीन की गोली इस्तेमाल करें, ढककर रखें और टैंकर के लिए 1070 पर कॉल करें।",
+          "hi_verify": true
+        }
+      }
+    ]
+  },
+  "locality_coords": {
+    "Gajuwaka": {"lat": 17.6905, "lng": 83.2089, "mandal": "Gajuwaka", "district": "Visakhapatnam", "verify": true},
+    "Duvvada": {"lat": 17.7056, "lng": 83.1497, "mandal": "Gajuwaka", "district": "Visakhapatnam", "verify": true},
+    "Pendurthi": {"lat": 17.8012, "lng": 83.2035, "mandal": "Pendurthi", "district": "Visakhapatnam", "verify": true},
+    "Bheemunipatnam": {"lat": 17.8906, "lng": 83.4525, "mandal": "Bheemunipatnam", "district": "Visakhapatnam", "verify": true},
+    "Anakapalli": {"lat": 17.6913, "lng": 83.0039, "mandal": "Anakapalli", "district": "Anakapalli", "verify": true},
+    "Kalingapatnam": {"lat": 18.3375, "lng": 84.1325, "mandal": "Gara", "district": "Srikakulam", "verify": true},
+    "Visakhapatnam": {"lat": 17.6868, "lng": 83.2185, "mandal": "Maharanipeta", "district": "Visakhapatnam", "verify": true},
+    "Kakinada": {"lat": 16.9891, "lng": 82.2475, "mandal": "Kakinada Rural", "district": "Kakinada", "verify": true}
+  },
+  "emergency_shelters": [
+    {"id": "sh_gaj_01", "name": "Gajuwaka Multipurpose Cyclone Shelter", "name_te": "గాజువాక తుఫాను సహాయ శిబిరం", "name_hi": "गाजुवाका चक्रवात आश्रय स्थल", "type": "shelter", "locality": "Gajuwaka", "lat": 17.6928, "lng": 83.2141, "phone": "1070", "verify": true},
+    {"id": "ph_gaj_01", "name": "Gajuwaka Community Health Centre (PHC)", "name_te": "గాజువాక ప్రాథమిక ఆరోగ్య కేంద్రం", "name_hi": "गाजुवाका प्राथमिक स्वास्थ्य केंद्र", "type": "phc", "locality": "Gajuwaka", "lat": 17.6864, "lng": 83.2042, "phone": "108", "verify": true},
+    {"id": "vs_gaj_01", "name": "Gajuwaka Ward Secretariat", "name_te": "గాజువాక వార్డు సచివాలయం", "name_hi": "गाजुवाका वार्ड सचिवालय", "type": "secretariat", "locality": "Gajuwaka", "lat": 17.6951, "lng": 83.2055, "phone": "1070", "verify": true},
+    {"id": "sh_duv_01", "name": "Duvvada ZP School Relief Shelter", "name_te": "దువ్వాడ జెడ్‌పీ పాఠశాల సహాయ శిబిరం", "name_hi": "दुव्वाडा जेडपी स्कूल राहत शिविर", "type": "shelter", "locality": "Duvvada", "lat": 17.7072, "lng": 83.1534, "phone": "1070", "verify": true},
+    {"id": "ph_duv_01", "name": "Duvvada Urban PHC", "name_te": "దువ్వాడ అర్బన్ పీహెచ్‌సీ", "name_hi": "दुव्वाडा शहरी पीएचसी", "type": "phc", "locality": "Duvvada", "lat": 17.7021, "lng": 83.1462, "phone": "108", "verify": true},
+    {"id": "vs_duv_01", "name": "Duvvada Sector Ward Secretariat", "name_te": "దువ్వాడ వార్డు సచివాలయం", "name_hi": "दुव्वाडा वार्ड सचिवालय", "type": "secretariat", "locality": "Duvvada", "lat": 17.7094, "lng": 83.1478, "phone": "1070", "verify": true},
+    {"id": "sh_pen_01", "name": "Pendurthi Cyclone Relief Hall", "name_te": "పెందుర్తి తుఫాను సహాయ భవనం", "name_hi": "पेंदुर्ती चक्रवात राहत भवन", "type": "shelter", "locality": "Pendurthi", "lat": 17.8045, "lng": 83.2080, "phone": "1070", "verify": true},
+    {"id": "ph_pen_01", "name": "Pendurthi Primary Health Centre", "name_te": "పెందుర్తి ప్రాథమిక ఆరోగ్య కేంద్రం", "name_hi": "पेंदुर्ती प्राथमिक स्वास्थ्य केंद्र", "type": "phc", "locality": "Pendurthi", "lat": 17.7984, "lng": 83.1995, "phone": "108", "verify": true},
+    {"id": "vs_pen_01", "name": "Pendurthi Grama/Ward Secretariat", "name_te": "పెందుర్తి గ్రామ/వార్డు సచివాలయం", "name_hi": "पेंदुर्ती ग्राम/वार्ड सचिवालय", "type": "secretariat", "locality": "Pendurthi", "lat": 17.8029, "lng": 83.2010, "phone": "1070", "verify": true},
+    {"id": "sh_bhe_01", "name": "Bheemunipatnam Coastal Cyclone Shelter", "name_te": "భీమునిపట్నం తీరప్రాంత తుఫాను శిబిరం", "name_hi": "भीमुनिपट्टनम तटीय चक्रवात आश्रय", "type": "shelter", "locality": "Bheemunipatnam", "lat": 17.8935, "lng": 83.4551, "phone": "1070", "verify": true},
+    {"id": "ph_bhe_01", "name": "Bheemunipatnam Area Hospital / PHC", "name_te": "భీమునిపట్నం ఏరియా ఆసుపత్రి / పీహెచ్‌సీ", "name_hi": "भीमुनिपट्टनम क्षेत्र अस्पताल / पीएचसी", "type": "phc", "locality": "Bheemunipatnam", "lat": 17.8878, "lng": 83.4498, "phone": "108", "verify": true},
+    {"id": "vs_bhe_01", "name": "Bheemunipatnam Tagarapuvalasa Secretariat", "name_te": "భీమునిపట్నం తగరపువలస సచివాలయం", "name_hi": "भीमुनिपट्टनम तगरपुवलसा सचिवालय", "type": "secretariat", "locality": "Bheemunipatnam", "lat": 17.8962, "lng": 83.4430, "phone": "1070", "verify": true},
+    {"id": "sh_ana_01", "name": "Anakapalli Govt High School Shelter", "name_te": "అనకాపల్లి ప్రభుత్వ పాఠశాల సహాయ శిబిరం", "name_hi": "अनाकापल्ली सरकारी स्कूल राहत शिविर", "type": "shelter", "locality": "Anakapalli", "lat": 17.6944, "lng": 83.0085, "phone": "1070", "verify": true},
+    {"id": "ph_ana_01", "name": "Anakapalli District / Area Hospital", "name_te": "అనకాపల్లి ఏరియా ఆసుపత్రి", "name_hi": "अनाकापल्ली क्षेत्र अस्पताल", "type": "phc", "locality": "Anakapalli", "lat": 17.6881, "lng": 83.0012, "phone": "108", "verify": true},
+    {"id": "vs_ana_01", "name": "Anakapalli Village/Ward Secretariat", "name_te": "అనకాపల్లి గ్రామ/వార్డు సచివాలయం", "name_hi": "अनाकापल्ली ग्राम/वार्ड सचिवालय", "type": "secretariat", "locality": "Anakapalli", "lat": 17.6929, "lng": 82.9991, "phone": "1070", "verify": true},
+    {"id": "sh_kal_01", "name": "Kalingapatnam Beach Cyclone Shelter", "name_te": "కళింగపట్నం బీచ్ తుఫాను శిబిరం", "name_hi": "कलिंगपट्टनम बीच चक्रवात आश्रय", "type": "shelter", "locality": "Kalingapatnam", "lat": 18.3396, "lng": 84.1342, "phone": "1070", "verify": true},
+    {"id": "ph_kal_01", "name": "Kalingapatnam Primary Health Centre", "name_te": "కళింగపట్నం ప్రాథమిక ఆరోగ్య కేంద్రం", "name_hi": "कलिंगपट्टनम प्राथमिक स्वास्थ्य केंद्र", "type": "phc", "locality": "Kalingapatnam", "lat": 18.3348, "lng": 84.1290, "phone": "108", "verify": true},
+    {"id": "vs_kal_01", "name": "Kalingapatnam Grama Secretariat (Gara)", "name_te": "కళింగపట్నం గ్రామ సచివాలయం", "name_hi": "कलिंगपट्टनम ग्राम सचिवालय", "type": "secretariat", "locality": "Kalingapatnam", "lat": 18.3361, "lng": 84.1264, "phone": "1070", "verify": true},
+    {"id": "sh_vsk_01", "name": "Visakhapatnam Maharanipeta Cyclone Shelter", "name_te": "విశాఖపట్నం మహారాణిపేట తుఫాను శిబిరం", "name_hi": "विशाखापत्तनम महारानीपेटा चक्रवात आश्रय", "type": "shelter", "locality": "Visakhapatnam", "lat": 17.7105, "lng": 83.3102, "phone": "1070", "verify": true},
+    {"id": "ph_vsk_01", "name": "King George Hospital / Urban PHC", "name_te": "కింగ్ జార్జ్ ఆసుపత్రి / అర్బన్ పీహెచ్‌సీ", "name_hi": "किंग जॉर्ज अस्पताल / शहरी पीएचसी", "type": "phc", "locality": "Visakhapatnam", "lat": 17.7073, "lng": 83.3046, "phone": "108", "verify": true},
+    {"id": "vs_vsk_01", "name": "Maharanipeta Ward Secretariat", "name_te": "మహారాణిపేట వార్డు సచివాలయం", "name_hi": "महारानीपेटा वार्ड सचिवालय", "type": "secretariat", "locality": "Visakhapatnam", "lat": 17.7091, "lng": 83.3078, "phone": "1070", "verify": true},
+    {"id": "sh_kak_01", "name": "Kakinada Coastal Relief Cyclone Shelter", "name_te": "కాకినాడ తీరప్రాంత సహాయ శిబిరం", "name_hi": "काकीनाडा तटीय राहत चक्रवात आश्रय", "type": "shelter", "locality": "Kakinada", "lat": 16.9924, "lng": 82.2531, "phone": "1070", "verify": true},
+    {"id": "ph_kak_01", "name": "Kakinada Government General Hospital / PHC", "name_te": "కాకినాడ ప్రభుత్వ జనరల్ ఆసుపత్రి", "name_hi": "काकीनाडा सरकारी सामान्य अस्पताल", "type": "phc", "locality": "Kakinada", "lat": 16.9862, "lng": 82.2448, "phone": "108", "verify": true},
+    {"id": "vs_kak_01", "name": "Kakinada Rural Grama Secretariat", "name_te": "కాకినాడ రూరల్ గ్రామ సచివాలయం", "name_hi": "काकीनाडा ग्रामीण ग्राम सचिवालय", "type": "secretariat", "locality": "Kakinada", "lat": 16.9908, "lng": 82.2412, "phone": "1070", "verify": true}
+  ]
+}

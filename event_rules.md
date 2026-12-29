@@ -11,7 +11,7 @@
 ## General Rules (All Phases)
 - **Mandatory Telugu + English Support:** Must accept natural spoken Telugu (and English/Tenglish) requests from everyday citizens of Andhra Pradesh.
 - **Problem-First Storytelling:** Anchor every pitch in a concrete problem faced by citizens in a specific village, town, district, or region. Lead with the human hook, not the technology.
-- **Strict 1–4 Slide Deck Rule:** All pitch decks must be **strictly 1 to 4 slides** covering: (1) Problem, (2) Solution, (3) Demo, and (4) Impact. Images inside slides are welcome; 20-slide decks or videos replacing slides are not permitted.
+- **Strict 1–6 Slide Deck Rule:** All pitch decks must be **strictly 1 to 6 slides** covering: (1) Problem, (2) Solution, (3) Impact. Images inside slides are welcome; 20-slide decks or videos replacing slides are not permitted.
 - **No Tool Restrictions:** Free to use any AI coding assistants, app builders, or voice APIs — including **Sarvam AI** (`saaras` STT & `bulbul` TTS), Replit, Bolt.new, Emergent, Antigravity (Vercel deployment), Cursor, Claude Code, GitHub Copilot, Codex, or AWS Kiro. Using 2–3 accounts to maximize free prototyping credits is permitted.
 - **Strict Time Discipline:** Submission portals close automatically at announced deadlines.
 
@@ -21,10 +21,10 @@
 |---|---|---|
 | **Submission Window** | **11:00 AM – 4:00 PM** (Strict Cutoff) | **4:00 PM – 11:00 AM** (Hard Close) |
 | **Team Funnel** | 126 Teams → up to 120 advance | Up to 120 Teams → Top 15 selected (12:00 PM – 2:00 PM) |
-| **Slide Deck** | **1–4 slides \| PDF only \| Max 1 MB** | **1–4 slides \| `.PPT` / `.PPTX` / `.PDF` \| Max 2 MB** |
+| **Slide Deck** | **1–6 slides \| PDF only \| Max 1 MB** | **1–6 slides \| `.PPT` / `.PPTX` / `.PDF` \| Max 2 MB** |
 | **Written Fields** | Problem (<= 200 words, no tech), Solution (<= 200 words), Impact & Planned Tech Stack, optional 20–25 word one-liner | Exact Phase 1 Team ID & Team Name, Tech Stack, optional 20–25 word one-liner |
 | **Required Links** | None (Idea discovery & lock only) | **YouTube Demo** (Public/Unlisted, team voiceover) + **GitHub Repo** + Optional Live Demo URL |
-| **Disqualification Triggers** | Missing PDF, non-PDF format, > 1 MB, Problem or Solution > 200 words, or late (> 4:00 PM) | Private/broken YouTube or GitHub links, no team voiceover, > 4 slides or > 2 MB, or late (> 11:00 AM) |
+| **Disqualification Triggers** | Missing PDF, non-PDF format, > 6 slides, > 1 MB, Problem or Solution > 200 words, or late (> 4:00 PM) | Private/broken YouTube or GitHub links, no team voiceover, > 6 slides or > 2 MB, or late (> 11:00 AM) |
 
 ### Phase 1 Mandatory Form Details
 - **Team Identity:** Team ID, Team Name, Team Lead Name, Email, WhatsApp Phone Number, all Team Members (Names & Roll Numbers).

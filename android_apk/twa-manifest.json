@@ -1,0 +1,59 @@
+{
+  "packageId": "in.vaayu.app",
+  "host": "REPLACE_WITH_YOUR_DEPLOYED_DOMAIN.onrender.com",
+  "name": "Vaayu (వాయు) — AP Cyclone Recovery",
+  "launcherName": "Vaayu",
+  "display": "standalone",
+  "themeColor": "#0B3D5C",
+  "themeColorDark": "#0B1520",
+  "navigationColor": "#0B3D5C",
+  "navigationColorDark": "#0B1520",
+  "navigationDividerColor": "#0B3D5C",
+  "navigationDividerColorDark": "#0B1520",
+  "backgroundColor": "#0B3D5C",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://REPLACE_WITH_YOUR_DEPLOYED_DOMAIN.onrender.com/static/icons/icon-512.png",
+  "maskableIconUrl": "https://REPLACE_WITH_YOUR_DEPLOYED_DOMAIN.onrender.com/static/icons/icon-maskable-512.png",
+  "monochromeIconUrl": "",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "vaayu"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Report Damage",
+      "shortName": "Report",
+      "url": "/#home",
+      "chosenIconUrl": "https://REPLACE_WITH_YOUR_DEPLOYED_DOMAIN.onrender.com/static/icons/icon-192.png"
+    },
+    {
+      "name": "Relief Guide",
+      "shortName": "Guide",
+      "url": "/#relief_guide",
+      "chosenIconUrl": "https://REPLACE_WITH_YOUR_DEPLOYED_DOMAIN.onrender.com/static/icons/icon-192.png"
+    },
+    {
+      "name": "Offline FAQ & Shelters",
+      "shortName": "Offline",
+      "url": "/#offline_faq",
+      "chosenIconUrl": "https://REPLACE_WITH_YOUR_DEPLOYED_DOMAIN.onrender.com/static/icons/icon-192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://REPLACE_WITH_YOUR_DEPLOYED_DOMAIN.onrender.com/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://REPLACE_WITH_YOUR_DEPLOYED_DOMAIN.onrender.com/",
+  "minSdkVersion": 23,
+  "orientation": "portrait"
+}

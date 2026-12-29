@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: vaayu-voice-recovery
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MOCK
+        value: "0"
+      - key: STT_PROVIDER
+        value: sarvam
+      - key: SARVAM_BASE_URL
+        value: https://api.sarvam.ai
+      - key: SARVAM_STT_MODEL
+        value: saaras:v4
+      - key: SARVAM_TTS_MODEL
+        value: bulbul:v4-flash
+      - key: SARVAM_DEFAULT_LANG
+        value: te-IN
+      - key: LLM_CHAIN
+        value: p1,p2,p3,p4
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: SARVAM_TTS_SPEAKER
+        sync: false
+      - key: OFFICIAL_CODE
+        sync: false
+      - key: ACCESS_CODE
+        sync: false
+      - key: LLM_P1_API_KEY
+        sync: false
+      - key: LLM_P2_API_KEY
+        sync: false
+      - key: LLM_P3_API_KEY
+        sync: false
+      - key: LLM_P4_API_KEY
+        sync: false

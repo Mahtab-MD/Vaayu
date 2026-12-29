@@ -17,7 +17,7 @@
   - `model`: `SARVAM_STT_MODEL` (default `"saaras:v4"`)
   - `mode`: `"transcribe"` *(other API modes: `"translate"`, `"verbatim"`, `"translit"`, `"codemix"`)*
   - `language_code` *(optional)*: BCP-47 code (`te-IN`, `hi-IN`, `en-IN`, etc.; omitted when `"unknown"`)
-  - `keyterms` *(optional, `saaras:v4` only)*: up to 50 domain terms to bias recognition (useful for AP village names, crops, and `Toofan Mitra` terms).
+  - `keyterms` *(optional, `saaras:v4` only)*: up to 50 domain terms to bias recognition (useful for AP village names, crops, and `Vaayu` terms).
 
 ### Text-to-Speech (`bulbul:v3` / `bulbul:v4-flash`) — Telugu (`te-IN`) Supported
 - **REST Endpoint:** `POST https://api.sarvam.ai/text-to-speech` (`application/json`, up to 2,500 chars, returns `audios` base64 WAV array).

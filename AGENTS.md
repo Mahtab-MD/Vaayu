@@ -2,7 +2,7 @@
 
 ## Project Context
 - **Hackathon:** Vignan Vizag Voice AI Hackathon / AGENTRON 2026 (Dec 29–30, 2026). See `event_rules.md`.
-- **Project:** **Toofan Mitra (తుఫాను మిత్ర)** — Telugu + English voice app for post-cyclone recovery in Andhra Pradesh. See `idea.md`.
+- **Project:** **Vaayu (వాయు)** — Telugu + English voice app for post-cyclone recovery in Andhra Pradesh. See `idea.md`.
 - **Languages:** Telugu (`te-IN`), English (`en-IN`), and Tenglish/code-mixed speech (Hindi `hi-IN` also supported by starter).
 - **Existing Starter Codebase (root folder):** Python FastAPI (`server.py`, `llm.py`, `speech.py`, `tools.py`, `system_prompt.txt`, `mock_data.json`) + plain HTML/CSS/JS (`static/index.html`, no build step) + Sarvam AI (`saaras:v4` STT, `bulbul:v3` / `bulbul:v4-flash` TTS) + env-driven Gemini/Groq fallback chain. *(Legacy `voice-template/` subfolder is an earlier Dec 24 draft; keep root as the active codebase unless pivoting to Android.)*
 - **Platform Note (DECISION NEEDED):** `Toofan_Mitra_Project_Plan.docx` describes an Android APK, while the root starter is a FastAPI browser web app (both mobile apps and web apps are permitted by the official rules). Confirm with the user whether to build a mobile-first web app/PWA on top of the root FastAPI starter, wrap it in Android WebView/TWA, or build a native Android app.
@@ -11,7 +11,7 @@
 - **Secrets:** API keys stay in `.env` on the server only. Never print, log, or commit `.env`.
 - **Tests:** Never call paid or rate-limited APIs in automated tests (`python -m pytest -v tests/test_template.py`).
 - **Errors:** Show every error on screen in plain language; never fail silently. Always keep the text-input fallback working.
-- **Safety & Privacy (Toofan Mitra):** Never collect Aadhaar or bank details; request consent before recording; use "may be eligible" phrasing (never promise payout amounts/dates); route crop loss to `155251` and emergencies to `112` / `1070`; mark saved reports as not an official claim.
+- **Safety & Privacy (Vaayu):** Never collect Aadhaar or bank details; request consent before recording; use "may be eligible" phrasing (never promise payout amounts/dates); route crop loss to `155251` and emergencies to `112` / `1070`; mark saved reports as not an official claim.
 - **After every step:** Run tests, check server logs, commit cleanly, and update `STATUS.md`. Never invent API parameters; mark unverified details `VERIFY`.
 
 ## Official Deadlines & Targets (Dec 29–30, 2026)
