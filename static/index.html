@@ -2447,6 +2447,14 @@
       return { turnToken, ac, idleReset, clear };
     }
 
+    async function extractHttpErrorDetail(resp) {
+      try {
+        const j = await resp.json();
+        if (j && j.detail) return String(j.detail);
+      } catch {}
+      return "";
+    }
+
     async function sendTextTurn(text) {
       const clean = (text || "").trim();
       if (!clean) return;
@@ -2461,7 +2469,7 @@
       try {
         await ensureSession();
         if (turn.turnToken !== STATE.turnSeq) return;
-        const resp = await apiFetch("/api/text/stream", {
+        const doPost = () => apiFetch("/api/text/stream", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -2472,9 +2480,20 @@
           }),
           signal: turn.ac.signal,
         });
+        let resp = await doPost();
         if (turn.turnToken !== STATE.turnSeq) return;
+        if (resp.status === 404) {
+          STATE.sessionToken = "";
+          const ok = await initSession();
+          if (turn.turnToken !== STATE.turnSeq) return;
+          if (ok) {
+            resp = await doPost();
+            if (turn.turnToken !== STATE.turnSeq) return;
+          }
+        }
         if (!resp.ok) {
-          showBanner("Server error: HTTP " + resp.status, "red");
+          const detail = await extractHttpErrorDetail(resp);
+          showBanner(`Server error: HTTP ${resp.status}${detail ? " — " + detail : ""}`, "red");
           return;
         }
         await consumeSseResponse(resp, turn.turnToken, turn.ac.signal, turn.idleReset);
@@ -2504,16 +2523,29 @@
       try {
         await ensureSession();
         if (turn.turnToken !== STATE.turnSeq) return;
-        const fd = new FormData();
         const mimeLow = (blob.type || "").toLowerCase();
         const ext = mimeLow.includes("ogg") ? "ogg" : (mimeLow.includes("mp4") || mimeLow.includes("m4a") ? "m4a" : "webm");
-        fd.append("audio", blob, `turn.${ext}`);
-        fd.append("session_id", STATE.sessionId);
-        fd.append("language_code", STATE.lang);
-        const resp = await apiFetch("/api/voice/stream", { method: "POST", body: fd, signal: turn.ac.signal });
+        const doUpload = () => {
+          const fd = new FormData();
+          fd.append("audio", blob, `turn.${ext}`);
+          fd.append("session_id", STATE.sessionId);
+          fd.append("language_code", STATE.lang);
+          return apiFetch("/api/voice/stream", { method: "POST", body: fd, signal: turn.ac.signal });
+        };
+        let resp = await doUpload();
         if (turn.turnToken !== STATE.turnSeq) return;
+        if (resp.status === 404) {
+          STATE.sessionToken = "";
+          const ok = await initSession();
+          if (turn.turnToken !== STATE.turnSeq) return;
+          if (ok) {
+            resp = await doUpload();
+            if (turn.turnToken !== STATE.turnSeq) return;
+          }
+        }
         if (!resp.ok) {
-          showBanner("Voice upload failed: HTTP " + resp.status, "red");
+          const detail = await extractHttpErrorDetail(resp);
+          showBanner(`Voice upload failed: HTTP ${resp.status}${detail ? " — " + detail : ""}`, "red");
           return;
         }
         await consumeSseResponse(resp, turn.turnToken, turn.ac.signal, turn.idleReset);
@@ -4083,15 +4115,23 @@
       showBanner("Transcribing saved offline voice note...", "blue");
       try {
         await ensureSession();
-        const fd = new FormData();
         const mimeLow = (draft.audio_blob.type || "").toLowerCase();
         const ext = mimeLow.includes("ogg") ? "ogg" : (mimeLow.includes("mp4") || mimeLow.includes("m4a") ? "m4a" : "webm");
-        fd.append("audio", draft.audio_blob, `vault_note.${ext}`);
-        fd.append("session_id", STATE.sessionId);
-        fd.append("language_code", draft.language || STATE.lang);
-        const resp = await apiFetch("/api/voice/stream", { method: "POST", body: fd });
+        const doUpload = () => {
+          const fd = new FormData();
+          fd.append("audio", draft.audio_blob, `vault_note.${ext}`);
+          fd.append("session_id", STATE.sessionId);
+          fd.append("language_code", draft.language || STATE.lang);
+          return apiFetch("/api/voice/stream", { method: "POST", body: fd });
+        };
+        let resp = await doUpload();
+        if (resp.status === 404) {
+          STATE.sessionToken = "";
+          if (await initSession()) resp = await doUpload();
+        }
         if (!resp.ok || !resp.body) {
-          showBanner(`Transcription failed (HTTP ${resp.status}).`, "red");
+          const detail = await extractHttpErrorDetail(resp);
+          showBanner(`Transcription failed (HTTP ${resp.status}${detail ? " — " + detail : ""}).`, "red");
           return;
         }
         const reader = resp.body.getReader();

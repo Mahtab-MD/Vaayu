@@ -840,7 +840,7 @@ def test_possible_duplicate_village_and_closed_scoping(isolated_storage):
 
 def test_sw_js_version_precache_and_api_bypass():
     sw_text = (ROOT / "static" / "sw.js").read_text(encoding="utf-8")
-    assert '"vaayu-v17"' in sw_text
+    assert '"vaayu-v18"' in sw_text
     m_precache = re.search(r"const\s+PRECACHE_URLS\s*=\s*\[(.*?)\];", sw_text, re.DOTALL)
     assert m_precache is not None
     assert "/api/rules" not in m_precache.group(1)
@@ -1069,7 +1069,7 @@ def test_qr_minimal_asset_and_sw_precache():
     assert "http://" not in qr_js_no_xmlns and "https://" not in qr_js_no_xmlns, "qr_minimal.js must have zero CDN dependencies"
 
     sw_js = (ROOT / "static" / "sw.js").read_text(encoding="utf-8")
-    assert '"vaayu-v17"' in sw_js
+    assert '"vaayu-v18"' in sw_js
     assert '"/static/js/qr_minimal.js"' in sw_js
 
     html = (ROOT / "static" / "index.html").read_text(encoding="utf-8")
