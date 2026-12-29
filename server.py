@@ -65,6 +65,39 @@ _MAX_PHOTO_BYTES = 60 * 1024
 _SESSION_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,100}$")
 _IMG_DATA_URI_RE = re.compile(r"^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$")
 
+_DOUBT_GUIDE_RE = re.compile(
+    r"(?:"
+    r"\b(?:documents?|docs?|doubts?|requirements?|paperwork|need to submit|what papers|"
+    r"which papers|relief guide|open guide|eligibility|eligible|subsidy|what should i do|"
+    r"how to apply|process|timeline|how long|what relief|what help|checklist)\b"
+    r"|పత్రాలు|డాక్యుమెంట్లు|డాక్యుమెంట్|సందేహం|అవసరాలు|అర్హత|సహాయం వివరాలు|మార్గదర్శకం|ఏ పేపర్లు"
+    r"|दस्तावेज|दस्तावेज़|कागज|कागजात|कागज़ात|संदेह|शक|जरूरत|आवश्यकता|पात्रता|प्रक्रिया|गाइड|सब्सिडी"
+    r")",
+    re.IGNORECASE,
+)
+
+
+def _localized_relief_redirect_reply(lang: str, sector_label: str, guidance: dict[str, Any]) -> str:
+    docs = guidance.get("documents") or guidance.get("required_documents") or []
+    first_doc = str(docs[0]).strip() if docs else ""
+    hls = guidance.get("helplines") or []
+    hl_txt = ", ".join(str(x) for x in hls[:2]) if hls else "1070"
+    if lang == "te-IN":
+        base = f"సరే, మీరు ఇప్పుడు ఫిర్యాదు కాకుండా {sector_label} కు అవసరమైన పత్రాలు మరియు వివరాల గురించి అడుగుతున్నారని అర్థమైంది. నేను మీ కోసం Relief Guide లో {sector_label} విభాగాన్ని తెరిచాను."
+        if first_doc:
+            base += f" ముఖ్య పత్రం: {first_doc}."
+        return base + f" హెల్ప్‌లైన్: {hl_txt}."
+    if lang == "hi-IN":
+        base = f"ठीक है, मैं समझ गया कि आप अभी शिकायत नहीं बल्कि {sector_label} के दस्तावेजों और आवश्यकताओं की जानकारी चाहते हैं। मैंने आपके लिए राहत मार्गदर्शिका में {sector_label} अनुभाग खोल दिया है।"
+        if first_doc:
+            base += f" मुख्य दस्तावेज: {first_doc}."
+        return base + f" हेल्पलाइन: {hl_txt}."
+    base = f"Okay, I understand you don't have a complaint right now and have a question about requirements for {sector_label}. I've opened the {sector_label} section in the Relief Guide for you."
+    if first_doc:
+        base += f" Key requirement: {first_doc}."
+    return base + f" Helpline: {hl_txt}."
+
+
 _LANG_FAST_MAP: dict[str, str] = {
     "te": "te-IN",
     "te-in": "te-IN",
@@ -844,6 +877,45 @@ def _execute_turn(
             return out, [], sess
         readback_cancelled_this_turn = True
 
+    # 2b. Deterministic Relief Guide auto-redirect for document / doubt / requirement queries (all 9 sectors)
+    if not readback_cancelled_this_turn and _DOUBT_GUIDE_RE.search(user_text):
+        rules_now = tools.load_rules()
+        matched_sec, disamb_info = tools._resolve_sector(user_text, rules_now)
+        if not matched_sec and not disamb_info:
+            matched_sec = sess.get("sector") or ""
+        if matched_sec and matched_sec in (rules_now.get("sectors") or {}):
+            is_tenant_hint = bool(re.search(r"\b(?:tenant|leased?|ccrc|sharecropper)\b|కౌలు|किरायेदार|बटाईदार", user_text, re.IGNORECASE))
+            guidance = tools.get_relief_guidance(
+                sector=matched_sec,
+                is_tenant_farmer=True if (matched_sec == "agriculture" and is_tenant_hint) else None,
+                query=user_text,
+                language=lang,
+                session_id=session_id,
+            )
+            sec_label = sess_mod._sector_label(matched_sec, lang, rules_now)
+            guide_action: dict[str, Any] = {
+                "type": "open_relief_guide",
+                "sector": matched_sec,
+                "sector_label": sec_label,
+                "sub_case_id": guidance.get("sub_case_id", ""),
+            }
+            executed = [{
+                "tool_name": "get_relief_guidance",
+                "arguments": {"sector": matched_sec, "query": user_text, "open_guide": True},
+                "result": {**guidance, "ui_action": guide_action},
+            }]
+            reply = _localized_relief_redirect_reply(lang, sec_label, guidance)
+            out = {
+                "reply_text": reply,
+                "tool_calls": executed,
+                "provider_used": "fast-path",
+                "llm_first_token_ms": 1.0,
+                "fallback_errors": [],
+                "fallback_notice": "",
+                "cacheable_tts": False,
+            }
+            return out, [guide_action], sess
+
     # 3. Deterministic fast-path for exact 9-sector card taps (works identically in MOCK=1 & live mode)
     _sector_keys = set((tools.load_rules().get("sectors") or {}).keys())
     if low_clean in _sector_keys and not readback_cancelled_this_turn:
@@ -1318,6 +1390,34 @@ def health():
 @app.get("/api/rules")
 def get_rules():
     return tools.load_rules()
+
+
+_TRILINGUAL_LANG_PROMPTS = (
+    ("en-IN", "Welcome to Vaayu. What is your preferred language: English, Hindi, or Telugu?"),
+    ("hi-IN", "वायु में आपका स्वागत है। आपकी पसंदीदा भाषा कौन सी है — हिंदी, अंग्रेजी या तेलुगु?"),
+    ("te-IN", "వాయుకు స్వాగతం. మీకు ఏ భాష అనుకూలంగా ఉంటుంది — తెలుగు, ఇంగ్లీష్ లేదా హిందీ?"),
+)
+
+
+@app.get("/api/lang-prompt")
+async def get_trilingual_lang_prompt():
+    """Return the trilingual language-selection prompt with cached Sarvam TTS audio when available."""
+    items: list[dict[str, Any]] = []
+    for lang_code, text in _TRILINGUAL_LANG_PROMPTS:
+        audio_b64: str | None = None
+        if not is_mock_mode():
+            try:
+                audio_b64, _, _ = await asyncio.to_thread(
+                    speech.synthesize_tts, text, lang_code, True
+                )
+            except Exception:
+                audio_b64 = None
+        items.append({
+            "language_code": lang_code,
+            "text": text,
+            "audio_base64": audio_b64,
+        })
+    return {"prompts": items}
 
 
 @app.post("/api/session/init")

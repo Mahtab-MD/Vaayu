@@ -1,11 +1,12 @@
 // Vaayu Service Worker — Offline-first cache for app shell and safety audio
-const CACHE_NAME = "vaayu-v15";
+const CACHE_NAME = "vaayu-v16";
 
 const PRECACHE_URLS = [
   "/",
   "/manifest.json",
   "/static/index.html",
   "/static/js/qr_minimal.js",
+  "/static/icons/vaayu-logo.png",
   "/static/icons/vaayu-icon.svg",
   "/static/icons/icon-192.png",
   "/static/icons/icon-512.png",

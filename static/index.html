@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Vaayu" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Cpath d='M4 5C4 3.3 5.3 2 7 2h18c1.7 0 3 1.3 3 3v10.5C28 23.5 16 30 16 30S4 23.5 4 15.5V5z'/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath d='M4 5C4 3.3 5.3 2 7 2h18c1.7 0 3 1.3 3 3v10.5C28 23.5 16 30 16 30S4 23.5 4 15.5V5z' fill='%230B3D5C'/%3E%3Cpath d='M2 20q8-3.5 14-1t14-1.5V31H2z' fill='%230F766E' clip-path='url(%23c)'/%3E%3Crect x='13' y='6' width='6' height='9' rx='3' fill='%23F59E0B'/%3E%3Cpath d='M10.5 12.5a5.5 5.5 0 0 0 11 0M16 18v2.5M13 20.5h6' fill='none' stroke='%23F59E0B' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/vaayu-logo.png" />
+  <link rel="icon" type="image/png" href="/static/icons/vaayu-logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -225,22 +225,9 @@
   <!-- B. MAIN NAVIGATION HEADER -->
   <header id="main-header" class="bg-surface-card dark:bg-dark-surface-card border-b border-border-subtle dark:border-dark-border-subtle">
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-      <!-- Brand Identity (Exact Stitch Shield + Wave + Mic Mark) -->
+      <!-- Brand Identity (Vaayu Cyclone Swirl Logo) -->
       <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none focus:ring-2 focus:ring-coastal-civic-navy rounded-md pr-1">
-        <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <defs>
-            <clipPath id="hdrShieldClip">
-              <path d="M12 12 C12 8.7 14.7 6 18 6 H46 C49.3 6 52 8.7 52 12 V31 C52 47.5 32 60 32 60 C32 60 12 47.5 12 31 Z" />
-            </clipPath>
-          </defs>
-          <path d="M12 12 C12 8.7 14.7 6 18 6 H46 C49.3 6 52 8.7 52 12 V31 C52 47.5 32 60 32 60 C32 60 12 47.5 12 31 Z" fill="#0B3D5C" />
-          <path d="M6 41 Q20 34 32 39 T58 36 V64 H6 Z" fill="#0F766E" clip-path="url(#hdrShieldClip)" />
-          <rect x="27.5" y="14" width="9" height="15" rx="4.5" fill="#F59E0B" />
-          <path d="M23.5 24.5 A8.5 8.5 0 0 0 40.5 24.5" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" />
-          <path d="M32 33 V37 M27 37 H37" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" />
-          <path d="M19.5 18 A9.5 9.5 0 0 0 19.5 29" fill="none" stroke="#F59E0B" stroke-width="2.3" stroke-linecap="round" />
-          <path d="M44.5 18 A9.5 9.5 0 0 1 44.5 29" fill="none" stroke="#F59E0B" stroke-width="2.3" stroke-linecap="round" />
-        </svg>
+        <img src="/static/icons/vaayu-logo.png" alt="Vaayu logo" class="w-10 h-10 object-contain shrink-0" />
         <div class="flex flex-col leading-tight">
           <span class="text-lg sm:text-xl font-extrabold tracking-tight text-coastal-civic-navy dark:text-dark-coastal-text-accent">Vaayu</span>
           <span class="text-sm font-semibold text-recovery-teal dark:text-[#5EEAD4] font-te">వాయు</span>
@@ -262,7 +249,7 @@
           <span class="material-symbols-outlined text-base" aria-hidden="true">help</span>
           <span class="font-te" data-nav-label="offline_faq">Offline FAQ</span>
         </button>
-        <button type="button" data-nav="relief_guide" class="nav-btn inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-full text-[13px] font-semibold text-text-secondary dark:text-dark-text-secondary hover:text-text-primary transition-colors">
+        <button type="button" data-nav="relief_guide" class="nav-btn inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full text-[13px] font-bold text-recovery-teal dark:text-[#5EEAD4] bg-recovery-teal-tint/80 dark:bg-dark-recovery-teal-tint border border-recovery-teal/40 hover:bg-recovery-teal-tint transition-colors">
           <span class="material-symbols-outlined text-base" aria-hidden="true">menu_book</span>
           <span class="font-te" data-nav-label="relief_guide">Relief Guide</span>
         </button>
@@ -277,13 +264,8 @@
         <div role="group" aria-label="Language selection" class="inline-flex items-center rounded-full bg-surface-muted dark:bg-dark-surface-muted p-0.5 border border-border-subtle dark:border-dark-border-subtle">
           <button type="button" data-lang="te-IN" class="lang-btn min-h-[34px] px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold font-te transition-colors">తెలుగు</button>
           <button type="button" data-lang="en-IN" class="lang-btn min-h-[34px] px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition-colors">English</button>
-          <button type="button" data-lang="hi-IN" class="lang-btn min-h-[34px] px-2 sm:px-2.5 py-1 rounded-full text-xs font-semibold transition-colors" title="Hindi (VERIFY)">हिंदी <span class="hidden sm:inline text-[9px] text-signal-amber font-bold">VERIFY</span></button>
+          <button type="button" data-lang="hi-IN" class="lang-btn min-h-[34px] px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition-colors" title="Hindi">हिंदी</button>
         </div>
-
-        <button id="installAppBtn" type="button" class="hidden inline-flex items-center gap-1 min-h-[34px] px-2.5 py-1 rounded-full bg-recovery-teal hover:bg-recovery-teal-dark text-white text-xs font-bold transition-colors" title="Install Vaayu as an app">
-          <span class="material-symbols-outlined text-base" aria-hidden="true">download</span>
-          <span id="installAppLabel">Install App</span>
-        </button>
 
         <button id="themeToggleBtn" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode" class="inline-flex items-center gap-1 min-h-[34px] px-2.5 py-1 rounded-full bg-surface-muted dark:bg-dark-surface-muted border border-border-subtle dark:border-dark-border-subtle text-text-primary dark:text-dark-text-primary text-xs font-semibold hover:border-coastal-civic-navy transition-colors">
           <span id="themeToggleIcon" class="material-symbols-outlined text-base" aria-hidden="true">dark_mode</span>
@@ -637,11 +619,7 @@
       <div class="civic-card rounded-lg border-t-4 border-t-coastal-civic-navy p-5 sm:p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border-subtle dark:border-dark-border-subtle">
           <div class="flex items-center gap-3">
-            <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <path d="M12 12 C12 8.7 14.7 6 18 6 H46 C49.3 6 52 8.7 52 12 V31 C52 47.5 32 60 32 60 C32 60 12 47.5 12 31 Z" fill="#0B3D5C" />
-              <path d="M12 39 Q22 33 32 38 T52 36 V60 H12 Z" fill="#0F766E" opacity="0.9" />
-              <rect x="27.5" y="14" width="9" height="15" rx="4.5" fill="#F59E0B" />
-            </svg>
+            <img src="/static/icons/vaayu-logo.png" alt="Vaayu logo" class="w-10 h-10 object-contain shrink-0" />
             <div>
               <div class="text-xs font-semibold text-text-muted font-te">Citizen Damage Intake Slip · నష్ట నమోదు స్లిప్</div>
               <h2 id="slipReportId" class="text-2xl sm:text-3xl font-extrabold text-coastal-civic-navy dark:text-dark-coastal-text-accent tracking-tight tabular-nums">VY-AP-2026-0000</h2>
@@ -973,7 +951,6 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <h2 class="text-xl sm:text-2xl font-bold text-coastal-civic-navy dark:text-dark-coastal-text-accent">Coastal AP Cyclone Triage Dashboard</h2>
-          <span class="bg-coastal-civic-navy text-white text-xs font-semibold px-3 py-1 rounded-full">Mapped to Dept #16 Revenue (verify)</span>
           <span class="bg-offline-amber-bg border border-offline-amber-border text-offline-amber-text text-xs font-semibold px-3 py-1 rounded-full">Sample Demo Data · demo access</span>
         </div>
         <button id="officialLogoutBtn" type="button" class="hidden text-xs font-semibold text-emergency-red dark:text-red-400 hover:underline">Sign out</button>
@@ -1545,8 +1522,17 @@
         } else {
           btn.classList.toggle("bg-coastal-civic-navy", on);
           btn.classList.toggle("text-white", on);
-          btn.classList.toggle("text-text-secondary", !on);
-          btn.classList.toggle("dark:text-dark-text-secondary", !on);
+          if (btn.dataset.nav === "relief_guide") {
+            btn.classList.toggle("text-recovery-teal", !on);
+            btn.classList.toggle("dark:text-[#5EEAD4]", !on);
+            btn.classList.toggle("bg-recovery-teal-tint/80", !on);
+            btn.classList.toggle("dark:bg-dark-recovery-teal-tint", !on);
+            btn.classList.toggle("border-recovery-teal/40", !on);
+            btn.classList.toggle("border-coastal-civic-navy", on);
+          } else {
+            btn.classList.toggle("text-text-secondary", !on);
+            btn.classList.toggle("dark:text-dark-text-secondary", !on);
+          }
         }
       });
 
@@ -1737,6 +1723,14 @@
           targetCard.classList.remove("hidden");
           break;
         }
+
+        case "open_relief_guide":
+          if (action.sector) STATE.rgSector = action.sector;
+          STATE.rgSubCaseId = action.sub_case_id || "";
+          if ($("reliefGuideSearch")) $("reliefGuideSearch").value = "";
+          showScreen("relief_guide");
+          renderReliefGuide();
+          break;
 
         case "open_sector":
           STATE.sector = action.sector;
@@ -2903,7 +2897,38 @@
         );
       }
       updateMicUI();
-      if (STATE.screen === "consent") showScreen("home");
+      if (STATE.screen === "consent") {
+        showScreen("home");
+        // Immediately ask preferred language in English, Hindi, and Telugu (mic stays OFF while speaking, ON right after)
+        speakTrilingualLanguagePrompt();
+      }
+    }
+
+    async function speakTrilingualLanguagePrompt() {
+      const fallbackPrompts = [
+        { language_code: "en-IN", text: "Welcome to Vaayu. What is your preferred language: English, Hindi, or Telugu?", audio_base64: null },
+        { language_code: "hi-IN", text: "वायु में आपका स्वागत है। आपकी पसंदीदा भाषा कौन सी है — हिंदी, अंग्रेजी या तेलुगु?", audio_base64: null },
+        { language_code: "te-IN", text: "వాయుకు స్వాగతం. మీకు ఏ భాష అనుకూలంగా ఉంటుంది — తెలుగు, ఇంగ్లీష్ లేదా హిందీ?", audio_base64: null },
+      ];
+      let prompts = fallbackPrompts;
+      if (!isOffline()) {
+        try {
+          const resp = await apiFetch("/api/lang-prompt");
+          if (resp.ok) {
+            const d = await resp.json();
+            if (Array.isArray(d.prompts) && d.prompts.length) prompts = d.prompts;
+          }
+        } catch {}
+      }
+      showBanner("Please say or tap your preferred language: English / हिंदी / తెలుగు", "blue");
+      stopAllAudio();
+      prompts.forEach((p) => {
+        enqueueAudioSentence({
+          text: p.text,
+          language_code: p.language_code,
+          audio_base64: p.audio_base64 || null,
+        });
+      });
     }
 
     function toggleRecordingTurn() {
@@ -4586,7 +4611,8 @@
           body: JSON.stringify({ code }),
         });
         if (!resp.ok) {
-          $("officialLoginErr").textContent = "Invalid official access code.";
+          const errData = await resp.json().catch(() => ({}));
+          $("officialLoginErr").textContent = errData.detail || `Login rejected (HTTP ${resp.status}).`;
           $("officialLoginErr").classList.remove("hidden");
           return;
         }
@@ -4851,8 +4877,10 @@
       stopAllAudio();
       if (STATE.echoTailTimer) { clearTimeout(STATE.echoTailTimer); STATE.echoTailTimer = null; }
       stopUtteranceCapture(false);
-      STATE.micPaused = true;
-      setMicTracksEnabled(false);
+      // Keep continuous hands-free mic ON after consent (only muted while agent speaks or manually paused)
+      if (STATE.micGranted && !STATE.micPaused && STATE.mediaStream && !isOffline()) {
+        setMicTracksEnabled(true);
+      }
       STATE.vadSpeechFrames = 0;
       STATE.noiseFloor = 0.008;
       STATE.noiseWindow = [];
@@ -5184,50 +5212,6 @@
       } else {
         window.addEventListener("resize", syncHeights);
       }
-    }
-
-    // ---------- PWA Install Prompt & Standalone App Behavior ----------
-    let deferredInstallPrompt = null;
-    const isStandaloneApp = () =>
-      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
-      window.navigator.standalone === true;
-    const isIosSafari = () => {
-      const ua = navigator.userAgent || "";
-      return /iPad|iPhone|iPod/.test(ua) && !window.MSStream && !isStandaloneApp();
-    };
-    const installBtn = $("installAppBtn");
-    if (installBtn && !isStandaloneApp()) {
-      window.addEventListener("beforeinstallprompt", (ev) => {
-        ev.preventDefault();
-        deferredInstallPrompt = ev;
-        installBtn.classList.remove("hidden");
-      });
-      if (isIosSafari()) {
-        installBtn.classList.remove("hidden");
-        if ($("installAppLabel")) $("installAppLabel").textContent = "Add App";
-      }
-      installBtn.onclick = async () => {
-        if (deferredInstallPrompt) {
-          deferredInstallPrompt.prompt();
-          try {
-            const choice = await deferredInstallPrompt.userChoice;
-            if (choice && choice.outcome === "accepted") {
-              installBtn.classList.add("hidden");
-              showBanner("Vaayu installed! Launch it anytime from your home screen.", "green");
-            }
-          } catch {}
-          deferredInstallPrompt = null;
-        } else if (isIosSafari()) {
-          showBanner("On iPhone/iPad: tap Share (↑) → Add to Home Screen to install Vaayu.", "blue");
-        } else {
-          showBanner("Use your browser menu (⋮) → Install Vaayu / Add to Home Screen.", "blue");
-        }
-      };
-      window.addEventListener("appinstalled", () => {
-        deferredInstallPrompt = null;
-        installBtn.classList.add("hidden");
-        showBanner("Vaayu installed as an app!", "green");
-      });
     }
 
     // ---------- Register Service Worker ----------

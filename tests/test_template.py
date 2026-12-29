@@ -840,7 +840,7 @@ def test_possible_duplicate_village_and_closed_scoping(isolated_storage):
 
 def test_sw_js_version_precache_and_api_bypass():
     sw_text = (ROOT / "static" / "sw.js").read_text(encoding="utf-8")
-    assert '"vaayu-v15"' in sw_text
+    assert '"vaayu-v16"' in sw_text
     m_precache = re.search(r"const\s+PRECACHE_URLS\s*=\s*\[(.*?)\];", sw_text, re.DOTALL)
     assert m_precache is not None
     assert "/api/rules" not in m_precache.group(1)
@@ -1069,7 +1069,7 @@ def test_qr_minimal_asset_and_sw_precache():
     assert "http://" not in qr_js_no_xmlns and "https://" not in qr_js_no_xmlns, "qr_minimal.js must have zero CDN dependencies"
 
     sw_js = (ROOT / "static" / "sw.js").read_text(encoding="utf-8")
-    assert '"vaayu-v15"' in sw_js
+    assert '"vaayu-v16"' in sw_js
     assert '"/static/js/qr_minimal.js"' in sw_js
 
     html = (ROOT / "static" / "index.html").read_text(encoding="utf-8")
@@ -1111,9 +1111,49 @@ def test_pwa_manifest_icons_and_install_support(isolated_storage):
 
     html = (ROOT / "static" / "index.html").read_text(encoding="utf-8")
     assert 'rel="manifest"' in html
-    assert "beforeinstallprompt" in html
-    assert "installAppBtn" in html
-    assert "apple-touch-icon" in html
+    assert "installAppBtn" not in html
+    assert "beforeinstallprompt" not in html
+    assert "vaayu-logo.png" in html
+    assert "Hindi (VERIFY)" not in html
+    assert "Mapped to Dept #16 Revenue" not in html
+    assert (ROOT / "static" / "icons" / "vaayu-logo.png").is_file()
+
+
+def test_relief_guide_auto_redirect_all_9_sectors_and_lang_prompt(isolated_storage):
+    client = TestClient(server.app)
+
+    # 1. Trilingual language prompt returns EN, HI, TE
+    r_lp = client.get("/api/lang-prompt")
+    assert r_lp.status_code == 200
+    prompts = r_lp.json()["prompts"]
+    assert [p["language_code"] for p in prompts] == ["en-IN", "hi-IN", "te-IN"]
+    assert all(p["text"].strip() for p in prompts)
+
+    # 2. Document / doubt utterances for ALL 9 sectors immediately redirect to Relief Guide with zero extra questions
+    sid, tok_hdr = _init_auth_session(client)
+    cases = [
+        ("I have a doubt regarding the documents I need to submit for the crop loss I have", "agriculture"),
+        ("What documents are needed for housing roof damage?", "housing"),
+        ("I have a doubt about health care relief requirements", "health_relief"),
+        ("What documents are needed for aquaculture pond flooding?", "aquaculture"),
+        ("What papers do I need for fisheries boat damage?", "fisheries"),
+        ("What documents for livestock cattle loss?", "livestock"),
+        ("I have a doubt about water supply borewell repair process", "water_supply"),
+        ("What is the process for roads and blocked bridge?", "roads_infra"),
+        ("What documents for electricity fallen pole outage?", "electricity_comm"),
+    ]
+    for utterance, expected_sector in cases:
+        resp = client.post(
+            "/api/text",
+            json={"session_id": sid, "text": utterance, "language_code": "en-IN", "speak": False},
+            headers=tok_hdr,
+        )
+        assert resp.status_code == 200, f"Failed for {utterance}"
+        data = resp.json()
+        guide_actions = [a for a in data["ui_actions"] if a["type"] == "open_relief_guide"]
+        assert guide_actions, f"Expected open_relief_guide for {expected_sector}: {data['ui_actions']}"
+        assert guide_actions[0]["sector"] == expected_sector
+        assert "?" not in data["reply_text"], f"Should not ask extra question: {data['reply_text']}"
 
 
 # ---------- Hybrid 9-Sector Relief, Documents & Process Guide Tests ----------
