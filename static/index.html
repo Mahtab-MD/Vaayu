@@ -2414,7 +2414,7 @@
         }
         finish();
       };
-      const watchdogMs = Math.max(4000, Math.min(25000, String(text).length * 140 + 3500));
+      const watchdogMs = Math.max(3000, Math.min(9000, String(text).length * 80 + 2500));
       STATE.ttsWatchdog = setTimeout(() => finish(), watchdogMs);
       try {
         if (window.speechSynthesis.paused) window.speechSynthesis.resume();
@@ -2532,11 +2532,11 @@
     }
 
     // ---------- Continuous Hands-Free Echo-Safe Mic & VAD ----------
-    const VAD_SILENCE_STOP_MS = 1150;
-    const VAD_MIN_SPEECH_MS = 350;
+    const VAD_SILENCE_STOP_MS = 1000;
+    const VAD_MIN_SPEECH_MS = 180;
     const VAD_MAX_CLIP_MS = 28000;
     const VAD_TRIGGER_FRAMES = 2;
-    const VAD_ECHO_TAIL_MS = 240;
+    const VAD_ECHO_TAIL_MS = 200;
 
     function setMicTracksEnabled(enabled) {
       if (!STATE.mediaStream) return;
@@ -2636,17 +2636,19 @@
           sumSq += v * v;
         }
         const rms = Math.sqrt(sumSq / STATE.vadBuf.length);
-        // Track rolling ambient RMS (20th percentile adapts softly upward in cyclone wind without resetting on resume)
-        if (!STATE.noiseWindow) STATE.noiseWindow = [];
-        STATE.noiseWindow.push(rms);
-        if (STATE.noiseWindow.length > 45) STATE.noiseWindow.shift();
-        if (STATE.noiseWindow.length >= 20) {
-          const sorted = STATE.noiseWindow.slice().sort((a, b) => a - b);
-          const p20 = sorted[Math.floor(sorted.length * 0.2)];
-          STATE.noiseFloor = Math.max(0.004, Math.min(0.08, STATE.noiseFloor * 0.94 + p20 * 0.06));
+        // Track rolling ambient RMS only while idle (so loud speech never inflates noiseFloor)
+        if (!STATE.isRecording) {
+          if (!STATE.noiseWindow) STATE.noiseWindow = [];
+          STATE.noiseWindow.push(rms);
+          if (STATE.noiseWindow.length > 45) STATE.noiseWindow.shift();
+          if (STATE.noiseWindow.length >= 16) {
+            const sorted = STATE.noiseWindow.slice().sort((a, b) => a - b);
+            const p20 = sorted[Math.floor(sorted.length * 0.2)];
+            STATE.noiseFloor = Math.max(0.003, Math.min(0.06, STATE.noiseFloor * 0.92 + p20 * 0.08));
+          }
         }
 
-        const threshold = Math.max(0.022, Math.min(0.11, STATE.noiseFloor * 2.6));
+        const threshold = Math.max(0.012, Math.min(0.075, STATE.noiseFloor * 2.2));
         const now = Date.now();
 
         if (!STATE.isRecording) {
@@ -2743,9 +2745,9 @@
         if (!capture.chunks.length) return;
         const mime = mr.mimeType || (capture.chunks[0] && capture.chunks[0].type) || "audio/webm";
         const blob = new Blob(capture.chunks, { type: mime });
-        // Require sustained speech unless manually tapped (filters short clicks/noise bursts)
-        if (!capture.manual && speechMs < VAD_MIN_SPEECH_MS) return;
-        if (blob.size < 1200) return;
+        // Allow short single-word replies like "English", "Hindi", "Telugu", "Yes"
+        if (!capture.manual && speechMs < VAD_MIN_SPEECH_MS && blob.size < 1600) return;
+        if (blob.size < 500) return;
         sendVoiceBlob(blob);
       };
 
@@ -2912,14 +2914,20 @@
       ];
       let prompts = fallbackPrompts;
       if (!isOffline()) {
+        const ac = new AbortController();
+        const tId = setTimeout(() => { try { ac.abort(); } catch {} }, 6000);
         try {
-          const resp = await apiFetch("/api/lang-prompt");
+          const resp = await apiFetch("/api/lang-prompt", { signal: ac.signal });
           if (resp.ok) {
             const d = await resp.json();
             if (Array.isArray(d.prompts) && d.prompts.length) prompts = d.prompts;
           }
-        } catch {}
+        } catch {} finally {
+          clearTimeout(tId);
+        }
       }
+      // If user already started speaking or tapped a language while fetching, don't cut them off
+      if (STATE.isRecording || STATE.isTurnInFlight) return;
       showBanner("Please say or tap your preferred language: English / हिंदी / తెలుగు", "blue");
       stopAllAudio();
       prompts.forEach((p) => {
