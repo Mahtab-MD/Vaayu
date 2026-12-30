@@ -19,6 +19,7 @@ import math
 import os
 from pathlib import Path
 import re
+import tempfile
 import threading
 import time
 from typing import Any, Callable
@@ -27,7 +28,13 @@ import unicodedata
 import session as sess_mod
 
 BASE_DIR = Path(__file__).resolve().parent
-DATA_PATH = BASE_DIR / "mock_data.json"
+_SEED_DATA_PATH = BASE_DIR / "mock_data.json"
+_IS_SERVERLESS = bool(os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME"))
+DATA_PATH = (
+    Path(tempfile.gettempdir()) / "vaayu_mock_data.json"
+    if _IS_SERVERLESS
+    else _SEED_DATA_PATH
+)
 RULES_PATH = BASE_DIR / "relief_rules.json"
 _LOCK = threading.Lock()
 _IO_RETRIES = 5
@@ -179,6 +186,10 @@ def _load_data_unlocked() -> list[dict]:
                 raise ValueError(f"{DATA_PATH.name} must contain a JSON array.")
             return data
         except FileNotFoundError:
+            if _IS_SERVERLESS and DATA_PATH != _SEED_DATA_PATH and _SEED_DATA_PATH.is_file():
+                with open(_SEED_DATA_PATH, encoding="utf-8") as f:
+                    data = json.load(f)
+                return data if isinstance(data, list) else []
             return []
         except PermissionError:
             if attempt == _IO_RETRIES - 1:

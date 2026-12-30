@@ -20,13 +20,19 @@ import os
 from pathlib import Path
 import re
 import secrets
+import tempfile
 import threading
 import time
 from typing import Any
 import unicodedata
 
 BASE_DIR = Path(__file__).resolve().parent
-SESSIONS_PATH = BASE_DIR / "sessions.json"
+_IS_SERVERLESS = bool(os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME"))
+SESSIONS_PATH = (
+    Path(tempfile.gettempdir()) / "vaayu_sessions.json"
+    if _IS_SERVERLESS
+    else BASE_DIR / "sessions.json"
+)
 RULES_PATH = BASE_DIR / "relief_rules.json"
 
 VALID_STATES = (
