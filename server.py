@@ -198,6 +198,8 @@ async def access_code_middleware(request: Request, call_next):
     path = request.url.path
     if request.method != "OPTIONS":
         required_code = os.getenv("ACCESS_CODE", "").strip()
+        if required_code.lower() in ("", "0", "false", "none", "off"):
+            required_code = ""
         if required_code and (path == "/api" or path.startswith("/api/")):
             provided = (request.headers.get("X-Access-Code") or "").strip()
             if not provided or not _compare_secret(provided, required_code):
